@@ -30,7 +30,7 @@ The preliminary route uses [fictional provider profiles](../data/providers.json)
 
 ## Farmer repair guide
 
-After the photo or text check, the chat asks which drone it is (if unknown) and what the farmer can see. A fixed rule in [repairs.json](../data/repairs.json) then states where to take the drone, who should do the work, and whether a small local workshop is suitable. The model only decides which findings are listed first. The farmer confirms the finding, and no model output selects a repair level.
+After the photo or text check, the chat asks which drone it is (if unknown) and what the farmer can see. A fixed rule in [repairs.json](../data/repairs.json) then states where to take the drone, who should do the work, and whether a small local workshop is suitable. The model only decides which findings are listed first. The farmer confirms the finding. The technician choice described below can then change the place, within fixed limits.
 
 - 16 findings for the P100 Pro and P100, each with a manual quotation and page. T40 and T50 cases go to DJI. Other models get an inspection referral.
 - The damage conditions come from the manuals. The repair places are project assumptions. "Care" covers routine operator checks and sits outside L1 to L3.
@@ -51,6 +51,12 @@ The answer opens with one instruction and the parts that may be damaged. Details
 The chat first asks which drone it is, unless that is known. It then asks up to two damage questions written by the model for that case ([questions.py](../core/questions.py), one extra text call each, two if the first reply is rejected). It receives the messages, recorded photo notes and earlier answers, not the photo. Each answer maps to a fixed finding, to "inspect" or to nothing. The server rejects unknown findings and questions that ask someone to touch, open, power or fly the drone. The model never writes repair advice. If a question fails, the fixed list appears. Battery warnings skip the questions. `python -m unittest discover tests -p test_questions.py` uses no live calls.
 
 Questions are stored with the case for each answer path, so Back and page refresh do not ask the model again. A new message can lead to new questions.
+
+## Technician choice
+
+[dispatch.py](../core/dispatch.py) assigns a person from the fictional [index](../data/technicians.json) once the damage is settled. Rules check authorisation, current training, drone model, skill and software, and whether the job may be done at the farm. The model then picks one of the remaining people and gives reasons from a list of checked facts. Only "severe" is its own judgement. An unknown person or an untrue reason is rejected, with one retry. If the model fails, the shortest wait is used, or base maintenance when several parts may be damaged. Battery warnings and operator care skip this step. L1 is shown for a farm visit and L2 for base maintenance.
+
+`python -m unittest discover tests -p test_dispatch.py` uses no live calls. `python evaluation/dispatch_pilot.py --live` repeats the 12 written cases and replaces the [saved results](../evaluation/results/dispatch-results.json).
 
 ## Cross-check in Debug
 
@@ -87,7 +93,7 @@ Check the prefilled entries and manual passage, select the missing information a
 | 3. Web interface | Offline manual route, linked local sources, 14 scenarios, editable inputs and JSON export | Observed usability with real operators |
 | 4. Guided intake | Case memory, mixed photo and text, correction and technician handoff | Broader unseen cases and usability |
 | 5. Photos | [Eight benchmark views and a separate browser case](V3-EVALUATION.md) | Independently labelled aircraft photographs |
-| 6. Verification | 70 unit tests, browser checks, offline handoff test and [independent worksheet](REVIEW.md) | Independent reference answers and discrepancy log |
+| 6. Verification | 83 unit tests, browser checks, offline handoff test and [independent worksheet](REVIEW.md) | Independent reference answers and discrepancy log |
 | 7. Comparison | [15 engineering scenarios](../evaluation/results/development.csv) and [Version 3 comparison](../evaluation/results/v3-results.json) | Independent evaluation on held-out cases |
 
 ## Source audit • 18 December 2026

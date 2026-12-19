@@ -1,4 +1,4 @@
-"""Farmer repair guide. Manual rules only, no model output chooses a repair level."""
+"""Farmer repair guide. Manual rules only. See dispatch.py for the technician choice."""
 import json,re
 from pathlib import Path
 

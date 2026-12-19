@@ -286,7 +286,31 @@ const smallShop={
  repair:['Only if XAG agrees, staff are trained on this drone, and parts are XAG-approved','必須獲極飛同意、員工受過此機型訓練，並使用極飛認可零件'],
  no:['No','不可以'],
  other:['Ask your drone’s maker first','請先向製造商查詢']}
+// With a chosen technician, the place follows that choice: a farm visit (L1) or base maintenance (L2).
 function advice(s){
+ const a=fixedAdvice(s),d=a&&s.dispatch?.[jobOf(s)]
+ if(!d?.chosen||!personOf(d.chosen)||!assignable(a))return a
+ return {...a,person:d,...(['L1','L2'].includes(a.level)?{level:d.place==='base'?'L2':'L1',sent:true}:{})}
+}
+const sentPlaces={
+ L1:{title:['A technician can come to your farm','技術員可前往你的農場'],who:['A field technician trained on your drone','受過此機型訓練的現場技術員']},
+ L2:{title:['Send it to base maintenance','送往基地維修中心'],who:['A base maintenance technician trained on your drone','受過此機型訓練的基地維修技術員']}}
+const placeOf=a=>a.sent?sentPlaces[a.level]:places[a.level]
+const jobOf=s=>JSON.stringify([s.pickedModel||s.guide.model,s.finding,(s.asked||[]).map(x=>x.a[0])])
+const assignable=a=>!!peopleIndex&&!a.other&&!a.unnamed&&a.rule?.level!=='L3'&&(['L1','L2','inspect'].includes(a.level)||a.level==='dji'&&!a.rule)
+async function assign(s,done){
+ const c=lastChecks,key=jobOf(s),jobs=assigning.get(s)||new Set()
+ assigning.set(s,jobs);jobs.add(key)
+ let found
+ try{found=await request('/dispatch',{finding:s.finding,model:s.pickedModel||s.guide.model,messages:history,agreed:c?.agreed||[],review:c?.review||[],
+  notes:c?.passes?.flatMap(p=>p.inventory||[])||[],answers:(s.asked||[]).map(x=>x.a[0])})}catch{found={chosen:null}}
+ jobs.delete(key)
+ s.dispatch={...s.dispatch,[key]:found}
+ if(s===draft)persist()
+ done()
+}
+const assigning=new WeakMap()
+function fixedAdvice(s){
  const g=s?.guide
  if(!g)return null
  const rule=id=>g.rules.find(r=>r.id===id)
@@ -311,11 +335,11 @@ function adviceRows(s){
  if(!a)return []
  const shop=a.level==='care'?'care':a.other||a.unnamed?'other':['L3','dji','maker'].includes(a.level)?'no':'repair'
  return [
-  [t('Where','地點'),t(...places[a.level].title)],
+  [t('Where','地點'),t(...placeOf(a).title)],
   a.rule||a.found?[t('What you found','你看到的情況'),t(...(a.rule?.finding||a.found))]:null,
   a.rule?[t('What to do','處理方法'),t(...a.rule.do)]:null,
-  [t('Who','由誰處理'),t(...places[a.level].who)],
-  [t('Small local workshop?','可否交予小型維修店？'),t(...smallShop[shop])]
+  [t('Who','由誰處理'),t(...placeOf(a).who)],
+  a.sent?null:[t('Small local workshop?','可否交予小型維修店？'),t(...smallShop[shop])]
  ].filter(Boolean)
 }
 // Questions are written once per answer path and kept with the case, so going back never asks again.
@@ -401,12 +425,26 @@ function guideCard(parent,s,after){
    if(!picked)node(box,'p',t('These are guesses from your photo or message.','以上是根據相片或訊息的推測。'),'meta')
    return
   }
+  // Find the person before naming the place, so the answer does not change while it is being read.
+  if(s===draft&&assignable(a)&&!s.dispatch?.[jobOf(s)]){
+   if(!assigning.get(s)?.has(jobOf(s)))assign(s,()=>{if(box.isConnected){draw();after()}})
+   delete box.dataset.level
+   node(box,'h2',t('Finding the right person for the job','正在尋找合適的人員'))
+   const ol=node(box,'ol','','plan inner');ol.setAttribute('role','status')
+   const what=a.rule?.finding||a.found
+   if(what)node(ol,'li',t('Damage: ','損壞：')+t(...what),'done')
+   node(ol,'li',t('Removing anyone who is not qualified for this job','排除不符合資格的人員'),'done')
+   node(ol,'li',t('The AI is picking the most suitable person (about 5–10 seconds)','AI 正在挑選最合適的人員（約 5 至 10 秒）'),'active')
+   backButton(t('← Change my last answer','← 更改上一個答案'))
+   return
+  }
   box.dataset.level=a.level
   const [first,...rest]=adviceRows(s)
   node(box,'h2',first[1])
   const dl=node(box,'dl')
   const main=[t('What to do','處理方法'),t('Who','由誰處理')]
   rest.forEach(([k,v])=>{node(dl,'dt',k);node(dl,'dd',v,main.includes(k)?'key':'')})
+  personCard(box,a.person,t,node)
   const cites=[[t('Manual','手冊'),a.source]]
   if(['L1','L2'].includes(a.level)){
    const own=g.support[a.model]||{}
@@ -451,7 +489,7 @@ function report(parent,s,checks){
  })
  const fill=()=>{
   levels.textContent=t('Service contacts · L1 mobile team · L2 specialist workshop · L3 manufacturer support. The inspection may change where repairs take place.','服務聯絡層級 · L1 現場服務 · L2 專業維修中心 · L3 原廠支援。實際維修地點視乎檢查結果。')
-  body.textContent=[t('Service request','維修申請')+' · '+date,notes,(s?.asked||[]).map(x=>t(...x.q)+' — '+t(...x.a)).join('\n'),adviceRows(s).map(r=>r.join(' — ')).join('\n'),replyText(s,checks),[advice(s)?.source].filter(Boolean).map(c=>c.document+' · '+t('p. '+c.printed,'第 '+c.printed+' 頁')).join(''),s?.sources?.map(r=>r.rule+' · '+r.document+' · '+t('p. '+r.printed,'第 '+r.printed+' 頁')).join('\n')].filter(Boolean).join('\n\n')
+  body.textContent=[t('Service request','維修申請')+' · '+date,notes,(s?.asked||[]).map(x=>t(...x.q)+' — '+t(...x.a)).join('\n'),[...adviceRows(s),...(advice(s)?.person?[[t('Person (demo, not real)','人員（示範，非真實）'),personName(advice(s).person,t)]]:[])].map(r=>r.join(' — ')).join('\n'),replyText(s,checks),[advice(s)?.source].filter(Boolean).map(c=>c.document+' · '+t('p. '+c.printed,'第 '+c.printed+' 頁')).join(''),s?.sources?.map(r=>r.rule+' · '+r.document+' · '+t('p. '+r.printed,'第 '+r.printed+' 頁')).join('\n')].filter(Boolean).join('\n\n')
   tools.firstChild.textContent=t('Copy message','複製訊息')
   tools.lastChild.textContent=t('Print / Save PDF','列印或儲存 PDF')
   status.textContent=t('Nothing has been sent to a repair provider.','尚未向服務商發送資料。')
@@ -497,7 +535,8 @@ window.drawProgress=(rows=liveRows)=>{
   subject:checks?.subject,clear:noDamage(checks),failed:!!s?.errors?.length,battery:s?.recommendation?.reason==='battery'||s?.finding==='battery',
   model:(m=>!m||m==='Unknown'?'':m==='other'?t('Another model','其他型號'):(g?.direct[m]?'DJI ':/^P\d/.test(m)?'XAG ':'')+m)(s?.pickedModel||g?.model),picked:!!s?.pickedModel,
   asked:(s?.asked||[]).map(x=>[t(...x.q),t(...x.a)]),question:ready?.question?t(...ready.question):'',writing:!!waiting.get(s)?.has(path),
-  advice:a&&{place:t(...places[a.level].title),who:t(...places[a.level].who),found:(f=>f&&t(...f))(a.rule?.finding||a.found),
+  finding:!!a&&!!assigning.get(s)?.has(jobOf(s)),person:a?.person&&{name:personName(a.person,t),by:a.person.by,able:Object.values(a.person.checked).filter(x=>!x).length},
+  advice:a&&{place:t(...placeOf(a).title),who:t(...placeOf(a).who),found:(f=>f&&t(...f))(a.rule?.finding||a.found),
    level:{L1:'L1',L2:'L2',L3:'L3',dji:'L3',maker:'L3'}[a.level]||'',
    page:a.source&&{...a.source,name:a.source.document.replace(/^\[\d+\]\s*/,'').split(' • ')[0]}},
   tech:last?.kind==='Technician'&&{blocked:!!gate||task==='Review required',text:gate||[task,last.result?.at(-1)?.value].filter(Boolean).join(' · ')}
@@ -506,6 +545,8 @@ window.drawProgress=(rows=liveRows)=>{
  const key=JSON.stringify([state,document.documentElement.lang])
  if(box.dataset.key===key)return
  box.dataset.key=key
+
+ if($('people'))peopleView($('people'),a?s.dispatch?.[jobOf(s)]:null,t,node)
  progressView(box,state,t,node,()=>{switchTab(false);$('notes').focus({preventScroll:true})})
 }
 const manualGap=model=>!model||model==='Unknown'?t('drone model not known yet','未知機型'):
@@ -587,7 +628,7 @@ async function send(again){
    const pages=r?.steps?.['OEM retrieval']
    if(pages)step('manual','done',()=>' · '+(pages.length?pages.length+t(pages.length===1?' page':' pages',' 頁'):manualGap(r.steps['Reported fields']?.model)))
   }
-  const latest=async()=>(await (await fetch('/events',{headers:{'X-Case':session}})).json()).filter(r=>r.kind!=='Question').at(-1)
+  const latest=async()=>(await (await fetch('/events',{headers:{'X-Case':session}})).json()).filter(r=>!['Question','Dispatch'].includes(r.kind)).at(-1)
   const pending=window.setInterval(async()=>{
    try{const r=await latest();if(working&&r?.status==='Running')follow(r)}catch{}
   },1000)
@@ -640,20 +681,23 @@ async function send(again){
 $('make').onclick=()=>send()
 
 
-if(!fromDisk&&sessionStorage.getItem('v3-case')){
- const saved=JSON.parse(sessionStorage.getItem('v3-case'))
- history=saved.history;draft=saved.draft;photo=saved.photo;lastChecks=saved.lastChecks
- $('welcome').hidden=true
- const user=node(messages,'div',history.join('\n'),'user')
- if(photo)node(user,'img').src=photo
- const reply=node(messages,'section','','reply')
- const by=node(reply,'div','','by')
- translated(()=>by.textContent=t('✣  Restored case','✣  已恢復個案'))
- present(reply,draft,lastChecks)
- bottom()
+// The index loads first, so a restored case can show its technician.
+async function restore(){
+ try{peopleIndex=await (await fetch('/technicians')).json()}catch{}
+ if(sessionStorage.getItem('v3-case')){
+  const saved=JSON.parse(sessionStorage.getItem('v3-case'))
+  history=saved.history;draft=saved.draft;photo=saved.photo;lastChecks=saved.lastChecks
+  $('welcome').hidden=true
+  const user=node(messages,'div',history.join('\n'),'user')
+  if(photo)node(user,'img').src=photo
+  const reply=node(messages,'section','','reply')
+  const by=node(reply,'div','','by')
+  translated(()=>by.textContent=t('✣  Restored case','✣  已恢復個案'))
+  present(reply,draft,lastChecks)
+  bottom()
+ }
+ window.drawProgress()
 }
+if(!fromDisk)restore()
 if(!fromDisk&&location.hash==='#debug'){window.history.replaceState(null,'','/');switchTab(true)}
-
-
-
 if(!fromDisk)language()

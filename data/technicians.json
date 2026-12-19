@@ -1,0 +1,375 @@
+{
+ "version": "1.0",
+ "basis": "Fictional people for demonstration. No real person, company, approval or appointment. No manufacturer takes part in this project. Which jobs allow a farm visit, and all times, are project assumptions.",
+ "hours": "Illustrative hours until work could start, including travel or transport and the queue.",
+ "skills": {
+  "propeller": [
+   "Propellers",
+   "螺旋槳"
+  ],
+  "spray": [
+   "Spray system",
+   "噴灑系統"
+  ],
+  "antenna": [
+   "Antennas",
+   "天線"
+  ],
+  "structure": [
+   "Frame and motors",
+   "機架及馬達"
+  ],
+  "electrical": [
+   "Wiring and electronics",
+   "電線及電子系統"
+  ],
+  "inspection": [
+   "Damage inspection",
+   "損壞檢查"
+  ]
+ },
+ "work": {
+  "propeller": {
+   "skill": "propeller",
+   "field": true
+  },
+  "clamp": {
+   "skill": "propeller",
+   "field": true
+  },
+  "antenna": {
+   "skill": "antenna",
+   "field": true
+  },
+  "tube": {
+   "skill": "spray",
+   "field": true
+  },
+  "hose": {
+   "skill": "spray",
+   "field": true
+  },
+  "disc": {
+   "skill": "spray",
+   "field": true
+  },
+  "rod": {
+   "skill": "spray",
+   "field": true
+  },
+  "pump": {
+   "skill": "spray",
+   "field": false
+  },
+  "motor": {
+   "skill": "structure",
+   "field": false
+  },
+  "arm": {
+   "skill": "structure",
+   "field": false
+  },
+  "body": {
+   "skill": "structure",
+   "field": false
+  },
+  "cable": {
+   "skill": "electrical",
+   "field": false
+  },
+  "controller": {
+   "skill": "electrical",
+   "field": false,
+   "software": true
+  },
+  "inspection": {
+   "skill": "inspection",
+   "field": true
+  }
+ },
+ "people": [
+  {
+   "id": "T01",
+   "name": "Alex",
+   "base": false,
+   "role": [
+    "Field technician",
+    "現場技術員"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro"
+   ],
+   "skills": [
+    "propeller",
+    "antenna"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": false,
+   "years": 4,
+   "parts": [
+    "propeller",
+    "clamp"
+   ],
+   "hours": 3
+  },
+  {
+   "id": "T02",
+   "name": "Bo",
+   "base": false,
+   "role": [
+    "Field technician",
+    "現場技術員"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro"
+   ],
+   "skills": [
+    "spray"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": false,
+   "years": 3,
+   "parts": [
+    "tube",
+    "hose",
+    "disc"
+   ],
+   "hours": 2
+  },
+  {
+   "id": "T03",
+   "name": "Casey",
+   "base": false,
+   "role": [
+    "Field technician",
+    "現場技術員"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro"
+   ],
+   "skills": [
+    "propeller",
+    "spray",
+    "antenna",
+    "inspection"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": false,
+   "years": 8,
+   "parts": [
+    "propeller",
+    "clamp",
+    "tube",
+    "rod",
+    "antenna"
+   ],
+   "hours": 6
+  },
+  {
+   "id": "T04",
+   "name": "Drew",
+   "base": false,
+   "role": [
+    "Field inspector",
+    "現場檢查員"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro",
+    "T40",
+    "T50"
+   ],
+   "skills": [
+    "inspection"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": false,
+   "years": 6,
+   "parts": [],
+   "hours": 5
+  },
+  {
+   "id": "T05",
+   "name": "Eden",
+   "base": false,
+   "role": [
+    "Trainee field technician",
+    "見習現場技術員"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro"
+   ],
+   "skills": [
+    "propeller",
+    "spray"
+   ],
+   "authorised": false,
+   "current": true,
+   "software": false,
+   "years": 0,
+   "parts": [
+    "propeller"
+   ],
+   "hours": 1
+  },
+  {
+   "id": "T06",
+   "name": "Finley",
+   "base": false,
+   "role": [
+    "Field technician",
+    "現場技術員"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro"
+   ],
+   "skills": [
+    "propeller",
+    "spray"
+   ],
+   "authorised": true,
+   "current": false,
+   "software": false,
+   "years": 5,
+   "parts": [
+    "propeller",
+    "tube"
+   ],
+   "hours": 1
+  },
+  {
+   "id": "T07",
+   "name": "Gray",
+   "base": false,
+   "role": [
+    "Field technician",
+    "現場技術員"
+   ],
+   "models": [
+    "T40",
+    "T50"
+   ],
+   "skills": [
+    "propeller",
+    "spray",
+    "inspection"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": false,
+   "years": 5,
+   "parts": [
+    "propeller"
+   ],
+   "hours": 4
+  },
+  {
+   "id": "B01",
+   "name": "Harper",
+   "base": true,
+   "role": [
+    "Base maintenance technician",
+    "基地維修技術員"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro"
+   ],
+   "skills": [
+    "propeller",
+    "structure",
+    "spray",
+    "antenna",
+    "inspection"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": false,
+   "years": 7,
+   "parts": [
+    "propeller",
+    "clamp",
+    "arm",
+    "motor",
+    "body",
+    "pump",
+    "disc",
+    "rod",
+    "tube",
+    "hose"
+   ],
+   "hours": 26
+  },
+  {
+   "id": "B02",
+   "name": "Indigo",
+   "base": true,
+   "role": [
+    "Base avionics technician",
+    "基地航電技術員"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro"
+   ],
+   "skills": [
+    "electrical",
+    "antenna",
+    "inspection"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": true,
+   "years": 9,
+   "parts": [
+    "cable",
+    "antenna",
+    "controller"
+   ],
+   "hours": 30
+  },
+  {
+   "id": "B03",
+   "name": "Jules",
+   "base": true,
+   "role": [
+    "Senior base engineer",
+    "高級基地維修工程師"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro",
+    "T40",
+    "T50"
+   ],
+   "skills": [
+    "propeller",
+    "structure",
+    "spray",
+    "electrical",
+    "antenna",
+    "inspection"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": true,
+   "years": 15,
+   "parts": [
+    "arm",
+    "motor",
+    "body",
+    "cable"
+   ],
+   "hours": 50
+  }
+ ]
+}

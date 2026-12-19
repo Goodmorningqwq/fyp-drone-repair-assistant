@@ -23,7 +23,7 @@ def run(case,photo,operation,data,v3=False,kind=None):
              effort=EFFORT,status='Running',calls=[])
     with _lock:
         _events.append(row)
-    def traced(history,name='Follow-up question' if kind else 'Text extraction'):
+    def traced(history,name={'Question':'Follow-up question','Dispatch':'Technician choice'}.get(kind,'Text extraction')):
         if photo and not v3:
             name=['Whole image','Edges and wiring'][ANGLES.index(history[-1]['content'][0]['text'])]
         started=time.time()

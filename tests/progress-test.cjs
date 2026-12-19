@@ -12,6 +12,8 @@ assert.deepEqual(now({model:'XAG P100'}),['damage'])
 assert.deepEqual(now({model:'XAG P100',advice:{place:'x',who:'y',found:'z'}}),[])
 assert.deepEqual(Object.keys(see({stop:{kind:'aircraft'}})),['told','subject'])
 assert.equal(see({battery:true,advice:{place:'x'}}).damage.text,'The battery. This warning comes before everything else.')
+assert.deepEqual(now({model:'XAG P100',finding:true,advice:{place:'x',who:'y',found:'z'}}),['person'])
+assert.match(see({model:'XAG P100',person:{name:'Alex',by:'ai',able:3},advice:{place:'x',who:'y',found:'z'}}).person.note,/AI from 3/)
 // A reply that arrived but was rejected must not look finished.
 const bad=see({failed:true,draft:{errors:['Regional inspection']}}).check
 assert.equal(bad.status,'stop');assert.match(bad.text,/no usable result.*Arm/)

@@ -13,6 +13,7 @@ function progressSteps(c,t){
   add('drone',t('Which drone?','哪款無人機？'),'wait','')
   add('damage',t('What is damaged?','哪裡損壞？'),'wait','')
   add('manual',t('Manual page','手冊頁面'),'wait','')
+  add('person',t('Who to send?','派誰處理？'),'wait','')
   add('answer',t('Answer','建議'),'wait','')
  }
  if(working||stop){
@@ -39,7 +40,11 @@ function progressSteps(c,t){
  }
  if(!advice)add('manual',t('Manual page','手冊頁面'),'wait',t('Found after you say what is damaged','確認損壞部分後配對'))
  else add('manual',t('Manual page','手冊頁面'),advice.page?'done':'none',advice.page?'“'+advice.page.quote+'”':t('This app has no manual page for this answer','本系統沒有適用的手冊頁面'),{page:advice.page})
- add('answer',t('Answer','建議'),advice?'done':'wait',advice?advice.place:t('Shown after your answers','回答後顯示'),advice?{note:[advice.who,advice.level].filter(Boolean).join(' · ')}:{})
+ const who=t('Who to send?','派誰處理？')
+ if(c.finding)add('person',who,'now',t('The AI is choosing from the qualified people…','AI 正從合資格人員中挑選…'))
+ else if(c.person)add('person',who,'done',c.person.name,{note:(c.person.by==='ai'?t('Picked by AI from ','由 AI 從 '):t('Picked by fixed rules from ','由固定規則從 '))+c.person.able+t(' qualified people. Demo, not real.',' 名合資格人員中選出。示範，非真實。')})
+ else add('person',who,advice?'none':'wait',advice?t('Nobody from the index is needed for this answer','此建議毋須從名冊派員'):t('Chosen after you say what is damaged','確認損壞部分後挑選'))
+ add('answer',t('Answer','建議'),advice&&!c.finding?'done':'wait',advice&&!c.finding?advice.place:t('Shown after your answers','回答後顯示'),advice&&!c.finding?{note:[advice.who,advice.level].filter(Boolean).join(' · ')}:{})
  if(c.tech)add('tech',t('Technician review','技術審查'),c.tech.blocked?'stop':'done',c.tech.text)
  return steps
 }

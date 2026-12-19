@@ -117,3 +117,10 @@ h3+.saw{border-top:0;padding-top:2px}.saw b{font-size:17px;color:var(--ink)}.saw
 @media(max-width:590px){.progressTop{flex-direction:column;align-items:flex-start}.steps>li{gap:12px}.steps p{font-size:16px}.steps .tag{display:none}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 .chips small:before,.steps>li>.dot:before{content:none!important}
+.person{border:1px solid var(--line);border-radius:14px;background:#262927;padding:14px 16px;margin:14px 0}.person .label{color:var(--muted);font-size:14px}
+.personHead{display:flex;align-items:center;gap:13px;margin:8px 0 10px}.personHead b{display:block;font-size:19px}.personHead div>span{color:var(--muted);font-size:15px}
+.face{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#b2e4c8;color:#14312b;font-size:19px;font-weight:700}
+.when{margin-left:auto;text-align:right}.when small{color:var(--muted);font-size:13px}.person ul{margin:0 0 10px;padding-left:20px}.person li{font-size:16px;margin:4px 0}
+.person .meta{margin:0 0 6px}.person .demo{margin:10px 0 0;font-size:14px;color:#ffce8a}.people .wide{white-space:normal;min-width:170px}.people .no{white-space:normal}
+@media(max-width:590px){.personHead{flex-wrap:wrap}.when{margin-left:57px;text-align:left}}
+.person ul{list-style:none;padding:0}.person li{display:block;padding:0 0 0 24px;position:relative}.person li:before{content:'✓';position:absolute;left:2px;top:0;width:auto;height:auto;margin:0;border:0;background:none;color:var(--accent);font-weight:700;animation:none}

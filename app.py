@@ -11,13 +11,14 @@ from photo_check import compare
 from workflow import process
 import v4
 import questions
+import dispatch
 from providers import PROFILES as PROVIDERS
 
 ROOT=Path(__file__).parent
 HOST='127.0.0.1'
 PORT=8765
 ORIGIN=f'http://{HOST}:{PORT}'
-FILES={'/':('index.html','text/html'),'/farm.js':('farm.js','text/javascript'),'/why.js':('why.js','text/javascript'),'/progress.js':('progress.js','text/javascript'),
+FILES={'/':('index.html','text/html'),'/farm.js':('farm.js','text/javascript'),'/why.js':('why.js','text/javascript'),'/progress.js':('progress.js','text/javascript'),'/people.js':('people.js','text/javascript'),
        '/farm.css':('farm.css','text/css'),'/technician':('technician.html','text/html'),
        '/ui.js':('ui.js','text/javascript'),'/style.css':('style.css','text/css')}
 FILES['/index.html']=FILES['/farmer.html']=FILES['/']
@@ -56,6 +57,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(diagnostics.read(case))
         if self.path=='/profiles':
             return self.reply(PROVIDERS)
+        if self.path=='/technicians':
+            return self.reply(dispatch.INDEX)
         if self.path=='/kb':
             return self.reply(dict(**KB,gates=GATES,times=TIMES,profiles=PROFILES,caac=CAAC))
         if self.path not in FILES:
@@ -76,6 +79,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(diagnostics.run(self.headers.get('X-Case'),bool(data.get('image')),v4.process if self.path=='/v4' else process,data,True))
             if self.path=='/ask' and data.get('consent') is True:
                 return self.reply(diagnostics.run(self.headers.get('X-Case'),False,questions.ask,data,kind='Question'))
+            if self.path=='/dispatch' and data.get('consent') is True:
+                return self.reply(diagnostics.run(self.headers.get('X-Case'),False,dispatch.choose,data,kind='Dispatch'))
             if self.path=='/visual' and data.get('consent') is True:
                 return self.reply(diagnostics.run(self.headers.get('X-Case'),True,compare,data['image']))
             if self.path=='/assess':

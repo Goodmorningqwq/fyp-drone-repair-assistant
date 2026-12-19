@@ -7,7 +7,7 @@ Final-year project, AAE21.
 > **Research prototype.** It does not diagnose damage, authorise maintenance or confirm that an aircraft is safe to fly.
 
 <p align="center">
-  <img src="docs/images/chat.png" alt="Chat recommending a repair workshop for a cracked arm" width="720">
+  <img src="docs/images/chat.png" alt="Chat sending a badly damaged drone to base maintenance and naming a fictional technician" width="720">
 </p>
 
 ## Contents
@@ -15,6 +15,7 @@ Final-year project, AAE21.
 - [Features](#features)
 - [How it works](#how-it-works)
 - [Repair levels](#repair-levels)
+- [Technician index](#technician-index)
 - [Getting started](#getting-started)
 - [Project structure](#project-structure)
 - [Testing](#testing)
@@ -28,7 +29,8 @@ Final-year project, AAE21.
 - **Photo and text reports** in English and Traditional Chinese.
 - **Cross-checked photo analysis.** Three separate visual checks are followed by a final review.
 - **Follow-up questions written for each case,** answered by tapping a button.
-- **Rule-based repair advice.** The AI model does not write the advice or choose the repair location.
+- **Rule-based repair advice.** The AI model does not write the advice.
+- **Technician matching (demonstration).** Fixed rules remove anyone who is not qualified. The AI model then chooses between a farm visit and base maintenance from the people who remain.
 - **Traceable answers.** Each repair rule links to a passage and page in the manufacturer's manual.
 - **Battery safety rule.** Reports of a damaged battery lead directly to advice to stop using it and contact the manufacturer.
 - **Debug view** showing each step, what every check found and why the recommendation was made.
@@ -43,7 +45,9 @@ flowchart TD
     C --> D[Farmer confirms the drone model]
     D --> E[Up to two questions about the damage]
     E --> F[Fixed rules matched to manual pages]
-    F --> G[Next step and level of repair]
+    F --> H[Rules remove unqualified technicians]
+    H --> I[AI model picks a person]
+    I --> G[Next step and level of repair]
 ```
 
 | Task | Carried out by |
@@ -51,9 +55,10 @@ flowchart TD
 | Suggest parts that may be damaged | AI model |
 | Write the follow-up questions | AI model, checked by the software |
 | Confirm the damage | Farmer |
-| Select the advice and level of repair | Fixed rules |
+| Select the advice and the places allowed | Fixed rules |
+| Choose a technician from those who qualify | AI model, checked by the software |
 
-A text-only report skips the photo checks. A battery warning skips the questions.
+A text-only report skips the photo checks. A battery warning skips the questions and the technician choice.
 
 ## Repair levels
 
@@ -65,6 +70,10 @@ A text-only report skips the photo checks. A battery warning skips the questions
 | L3 | By the manufacturer or its service centre |
 
 The guide holds 16 findings for the XAG P100 and P100 Pro. Reports for the DJI Agras T40 and T50 are referred to the manufacturer or an authorised dealer. Other models are referred for inspection.
+
+## Technician index
+
+The index in [data/technicians.json](data/technicians.json) is **fictional**. It shows how the system could work if manufacturers shared information about their technicians. No manufacturer takes part in this project, and nobody is contacted or booked.
 
 ## Getting started
 
@@ -96,9 +105,9 @@ The application runs at http://127.0.0.1:8765 and accepts connections from the s
 | Path | Contents |
 |---|---|
 | [app.py](app.py) | Local web server and entry point |
-| [core/](core) | Photo checks, follow-up questions, repair rules and provider comparison |
+| [core/](core) | Photo checks, follow-up questions, repair rules, technician choice and provider comparison |
 | [web/](web) | Chat, Debug and technician pages |
-| [data/](data) | Manual references, repair rules and example providers |
+| [data/](data) | Manual references, repair rules, example providers and the fictional technician index |
 | [tests/](tests) | Automated tests |
 | [evaluation/](evaluation) | Study scripts and recorded [results](evaluation/results) |
 | [docs/](docs) | Technical notes and evaluation reports |
@@ -112,7 +121,7 @@ node tests/progress-test.cjs
 node tests/why-test.cjs
 ```
 
-These commands make no AI calls. The suite has 70 unit tests. Some of them need the manuals and fail without them. Browser tests also need the running application, Chrome and Playwright. See the [technical notes](docs/DETAILS.md#reproduce).
+These commands make no AI calls. The suite has 83 unit tests. Some of them need the manuals and fail without them. Browser tests also need the running application, Chrome and Playwright. See the [technical notes](docs/DETAILS.md#reproduce).
 
 ## Evaluation
 
@@ -121,16 +130,17 @@ These commands make no AI calls. The suite has 70 unit tests. Some of them need 
 | Maintenance rules, 15 development scenarios | All 15 matched the expected outcome |
 | Photo checks, two documented accidents, first run | 1 of 4 reported damage categories flagged for inspection and none accepted |
 | Photo checks, same accidents, repeat run | 3 of 4 flagged for inspection and none accepted |
+| Technician choice, 12 written cases | A qualified person in all 12, and the expected place in all 12 |
 | Eight photos with no visible damage | 6 produced no flag and 2 produced a false warning |
 
-The scenarios and rules were written by the same project, so the first result shows only that the rules run as intended. The photo samples are too small to estimate accuracy. Methods and full results are in the [evaluation report](docs/V4-EVALUATION.md).
+The scenarios, rules and technician cases were written by the same project, so those results show only that the system behaves as intended. The photo samples are too small to estimate accuracy. Methods and full results are in the [evaluation report](docs/V4-EVALUATION.md).
 
 ## Limitations
 
 - The photo checks can miss damage and can raise false warnings, including for folded propeller blades.
 - All checks use the same AI model, so agreement between them is not independent confirmation.
 - Repair locations are project assumptions. The manuals do not assign these findings to repair levels.
-- Provider profiles and time estimates are illustrative.
+- Provider profiles, technicians and time estimates are fictional or illustrative.
 - The system has not been tested with farmers or in field service.
 
 ## Documentation
