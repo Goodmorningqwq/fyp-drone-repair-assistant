@@ -54,9 +54,9 @@ Questions are stored with the case for each answer path, so Back and page refres
 
 ## Technician choice
 
-[dispatch.py](../core/dispatch.py) assigns a person from the fictional [index](../data/technicians.json) once the damage is settled. Rules check authorisation, current training, drone model, skill and software, and whether the job may be done at the farm. The model then picks one of the remaining people and gives reasons from a list of checked facts. Only "severe" is its own judgement. An unknown person or an untrue reason is rejected, with one retry. If the model fails, the shortest wait is used, or base maintenance when several parts may be damaged. Battery warnings and operator care skip this step. L1 is shown for a farm visit and L2 for base maintenance.
+[dispatch.py](../core/dispatch.py) assigns a person from the fictional [index](../data/technicians.json) once the damage is settled. Rules check, in order, whether the person may work alone, has current type training (and control-link training for antennas), can work where the job is needed (complex jobs need a CCAR-145 approved workshop), and has the skill and software. The model then picks one of the remaining people and gives reasons from a list of checked facts. Only "severe" is its own judgement. An unknown person or an untrue reason is rejected, with one retry. The model also gives one checked reason for each person it did not choose. `/screen` returns the rule result at once, so the chat can show each check while the model compares the people who passed. If the model fails, the shortest wait is used, or base maintenance when several parts may be damaged. Battery warnings and operator care skip this step. L1 is shown for a farm visit and L2 for base maintenance.
 
-`python -m unittest discover tests -p test_dispatch.py` uses no live calls. `python evaluation/dispatch_pilot.py --live` repeats the 12 written cases and replaces the [saved results](../evaluation/results/dispatch-results.json).
+`python -m unittest discover tests -p test_dispatch.py` uses no live calls. `python evaluation/dispatch_pilot.py --live` repeats the 14 written cases and replaces the [saved results](../evaluation/results/dispatch-results.json).
 
 ## Cross-check in Debug
 
@@ -93,7 +93,7 @@ Check the prefilled entries and manual passage, select the missing information a
 | 3. Web interface | Offline manual route, linked local sources, 14 scenarios, editable inputs and JSON export | Observed usability with real operators |
 | 4. Guided intake | Case memory, mixed photo and text, correction and technician handoff | Broader unseen cases and usability |
 | 5. Photos | [Eight benchmark views and a separate browser case](V3-EVALUATION.md) | Independently labelled aircraft photographs |
-| 6. Verification | 83 unit tests, browser checks, offline handoff test and [independent worksheet](REVIEW.md) | Independent reference answers and discrepancy log |
+| 6. Verification | 89 unit tests, browser checks, offline handoff test and [independent worksheet](REVIEW.md) | Independent reference answers and discrepancy log |
 | 7. Comparison | [15 engineering scenarios](../evaluation/results/development.csv) and [Version 3 comparison](../evaluation/results/v3-results.json) | Independent evaluation on held-out cases |
 
 ## Source audit • 18 December 2026

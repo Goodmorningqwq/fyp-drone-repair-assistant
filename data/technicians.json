@@ -1,6 +1,6 @@
 {
- "version": "1.0",
- "basis": "Fictional people for demonstration. No real person, company, approval or appointment. No manufacturer takes part in this project. Which jobs allow a farm visit, and all times, are project assumptions.",
+ "version": "2.0",
+ "basis": "Fictional people and employers for demonstration. No real person, company, approval or appointment. No manufacturer takes part in this project. The setting is mainland China. Which jobs allow a farm visit, which jobs are treated as complex, and all times are project assumptions.",
  "hours": "Illustrative hours until work could start, including travel or transport and the queue.",
  "skills": {
   "propeller": [
@@ -31,60 +31,75 @@
  "work": {
   "propeller": {
    "skill": "propeller",
-   "field": true
+   "field": true,
+   "complex": false
   },
   "clamp": {
    "skill": "propeller",
-   "field": true
+   "field": true,
+   "complex": false
   },
   "antenna": {
    "skill": "antenna",
-   "field": true
+   "field": true,
+   "complex": false,
+   "link": true
   },
   "tube": {
    "skill": "spray",
-   "field": true
+   "field": true,
+   "complex": false
   },
   "hose": {
    "skill": "spray",
-   "field": true
+   "field": true,
+   "complex": false
   },
   "disc": {
    "skill": "spray",
-   "field": true
+   "field": true,
+   "complex": false
   },
   "rod": {
    "skill": "spray",
-   "field": true
+   "field": true,
+   "complex": false
   },
   "pump": {
    "skill": "spray",
-   "field": false
+   "field": false,
+   "complex": true
   },
   "motor": {
    "skill": "structure",
-   "field": false
+   "field": false,
+   "complex": true
   },
   "arm": {
    "skill": "structure",
-   "field": false
+   "field": false,
+   "complex": true
   },
   "body": {
    "skill": "structure",
-   "field": false
+   "field": false,
+   "complex": true
   },
   "cable": {
    "skill": "electrical",
-   "field": false
+   "field": false,
+   "complex": true
   },
   "controller": {
    "skill": "electrical",
    "field": false,
-   "software": true
+   "software": true,
+   "complex": true
   },
   "inspection": {
    "skill": "inspection",
-   "field": true
+   "field": true,
+   "complex": false
   }
  },
  "people": [
@@ -93,8 +108,8 @@
    "name": "Alex",
    "base": false,
    "role": [
-    "Field technician",
-    "現場技術員"
+    "Field service technician",
+    "現場維修技術員"
    ],
    "models": [
     "P100",
@@ -112,15 +127,32 @@
     "propeller",
     "clamp"
    ],
-   "hours": 3
+   "hours": 3,
+   "employer": "field",
+   "certs": [
+    [
+     "XAG type training: P100, P100 Pro",
+     "極飛機型培訓：P100、P100 Pro"
+    ],
+    [
+     "Control-link training",
+     "控制鏈路專項培訓"
+    ],
+    [
+     "UAV assembly and repair certificate, Grade 4",
+     "無人機裝調檢修工四級／中級工"
+    ]
+   ],
+   "licences": [],
+   "link": true
   },
   {
    "id": "T02",
    "name": "Bo",
    "base": false,
    "role": [
-    "Field technician",
-    "現場技術員"
+    "Spray system technician",
+    "噴灑系統技術員"
    ],
    "models": [
     "P100",
@@ -138,15 +170,28 @@
     "hose",
     "disc"
    ],
-   "hours": 2
+   "hours": 2,
+   "employer": "field",
+   "certs": [
+    [
+     "XAG type training: P100, P100 Pro",
+     "極飛機型培訓：P100、P100 Pro"
+    ],
+    [
+     "UAV assembly and repair certificate, Grade 4",
+     "無人機裝調檢修工四級／中級工"
+    ]
+   ],
+   "licences": [],
+   "link": false
   },
   {
    "id": "T03",
    "name": "Casey",
    "base": false,
    "role": [
-    "Field technician",
-    "現場技術員"
+    "Senior field technician",
+    "高級現場技術員"
    ],
    "models": [
     "P100",
@@ -169,15 +214,32 @@
     "rod",
     "antenna"
    ],
-   "hours": 6
+   "hours": 6,
+   "employer": "field",
+   "certs": [
+    [
+     "XAG type training: P100, P100 Pro",
+     "極飛機型培訓：P100、P100 Pro"
+    ],
+    [
+     "Control-link training",
+     "控制鏈路專項培訓"
+    ],
+    [
+     "UAV assembly and repair certificate, Grade 3",
+     "無人機裝調檢修工三級／高級工"
+    ]
+   ],
+   "licences": [],
+   "link": true
   },
   {
    "id": "T04",
    "name": "Drew",
    "base": false,
    "role": [
-    "Field inspector",
-    "現場檢查員"
+    "Field damage inspector",
+    "現場損壞檢查員"
    ],
    "models": [
     "P100",
@@ -193,15 +255,34 @@
    "software": false,
    "years": 6,
    "parts": [],
-   "hours": 5
+   "hours": 5,
+   "employer": "field",
+   "certs": [
+    [
+     "XAG type training: P100, P100 Pro",
+     "極飛機型培訓：P100、P100 Pro"
+    ],
+    [
+     "DJI type training: T40, T50",
+     "大疆機型培訓：T40、T50"
+    ],
+    [
+     "CCAR-66 licence, PR (piston rotorcraft)",
+     "CCAR-66 執照 PR（活塞旋翼機）"
+    ]
+   ],
+   "licences": [
+    "CCAR-66"
+   ],
+   "link": false
   },
   {
    "id": "T05",
    "name": "Eden",
    "base": false,
    "role": [
-    "Trainee field technician",
-    "見習現場技術員"
+    "Trainee technician",
+    "見習技術員"
    ],
    "models": [
     "P100",
@@ -218,15 +299,25 @@
    "parts": [
     "propeller"
    ],
-   "hours": 1
+   "hours": 1,
+   "employer": "field",
+   "certs": [
+    [
+     "XAG type training: not finished",
+     "極飛機型培訓：未完成",
+     "missing"
+    ]
+   ],
+   "licences": [],
+   "link": false
   },
   {
    "id": "T06",
    "name": "Finley",
    "base": false,
    "role": [
-    "Field technician",
-    "現場技術員"
+    "Field service technician",
+    "現場維修技術員"
    ],
    "models": [
     "P100",
@@ -244,15 +335,29 @@
     "propeller",
     "tube"
    ],
-   "hours": 1
+   "hours": 1,
+   "employer": "field",
+   "certs": [
+    [
+     "XAG type training: expired",
+     "極飛機型培訓：已過期",
+     "missing"
+    ],
+    [
+     "UAV assembly and repair certificate, Grade 4",
+     "無人機裝調檢修工四級／中級工"
+    ]
+   ],
+   "licences": [],
+   "link": false
   },
   {
    "id": "T07",
    "name": "Gray",
    "base": false,
    "role": [
-    "Field technician",
-    "現場技術員"
+    "DJI service technician",
+    "大疆維修技術員"
    ],
    "models": [
     "T40",
@@ -270,14 +375,66 @@
    "parts": [
     "propeller"
    ],
-   "hours": 4
+   "hours": 4,
+   "employer": "field",
+   "certs": [
+    [
+     "DJI type training: T40, T50",
+     "大疆機型培訓：T40、T50"
+    ],
+    [
+     "UAV assembly and repair certificate, Grade 3",
+     "無人機裝調檢修工三級／高級工"
+    ]
+   ],
+   "licences": [],
+   "link": false
+  },
+  {
+   "id": "T08",
+   "name": "Kai",
+   "base": false,
+   "role": [
+    "Aircraft maintenance engineer",
+    "飛機維修工程師"
+   ],
+   "models": [],
+   "skills": [
+    "propeller",
+    "structure",
+    "inspection"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": false,
+   "years": 12,
+   "parts": [
+    "propeller"
+   ],
+   "hours": 1,
+   "employer": "field",
+   "certs": [
+    [
+     "HKAR-66 licence, Category B1.3 (turbine helicopters)",
+     "HKAR-66 執照 B1.3 類（渦輪直升機）"
+    ],
+    [
+     "No drone type training",
+     "未受任何無人機機型培訓",
+     "missing"
+    ]
+   ],
+   "licences": [
+    "HKAR-66"
+   ],
+   "link": false
   },
   {
    "id": "B01",
    "name": "Harper",
    "base": true,
    "role": [
-    "Base maintenance technician",
+    "Base repair technician",
     "基地維修技術員"
    ],
    "models": [
@@ -307,15 +464,34 @@
     "tube",
     "hose"
    ],
-   "hours": 26
+   "hours": 26,
+   "employer": "A",
+   "certs": [
+    [
+     "XAG type training: P100, P100 Pro",
+     "極飛機型培訓：P100、P100 Pro"
+    ],
+    [
+     "Control-link training",
+     "控制鏈路專項培訓"
+    ],
+    [
+     "CCAR-66 licence, TR (turbine rotorcraft)",
+     "CCAR-66 執照 TR（渦輪旋翼機）"
+    ]
+   ],
+   "licences": [
+    "CCAR-66"
+   ],
+   "link": true
   },
   {
    "id": "B02",
    "name": "Indigo",
    "base": true,
    "role": [
-    "Base avionics technician",
-    "基地航電技術員"
+    "Avionics technician",
+    "航電技術員"
    ],
    "models": [
     "P100",
@@ -335,7 +511,26 @@
     "antenna",
     "controller"
    ],
-   "hours": 30
+   "hours": 30,
+   "employer": "A",
+   "certs": [
+    [
+     "XAG type training: P100, P100 Pro",
+     "極飛機型培訓：P100、P100 Pro"
+    ],
+    [
+     "Control-link training",
+     "控制鏈路專項培訓"
+    ],
+    [
+     "HKAR-66 licence, Category B2 (avionics)",
+     "HKAR-66 執照 B2 類（航空電子）"
+    ]
+   ],
+   "licences": [
+    "HKAR-66"
+   ],
+   "link": true
   },
   {
    "id": "B03",
@@ -369,7 +564,115 @@
     "body",
     "cable"
    ],
-   "hours": 50
+   "hours": 50,
+   "employer": "A",
+   "certs": [
+    [
+     "XAG type training: P100, P100 Pro",
+     "極飛機型培訓：P100、P100 Pro"
+    ],
+    [
+     "DJI type training: T40, T50",
+     "大疆機型培訓：T40、T50"
+    ],
+    [
+     "Control-link training",
+     "控制鏈路專項培訓"
+    ],
+    [
+     "CCAR-66 licence, TR (turbine rotorcraft)",
+     "CCAR-66 執照 TR（渦輪旋翼機）"
+    ],
+    [
+     "HKAR-66 licence, Category C (base maintenance)",
+     "HKAR-66 執照 C 類（基地維修）"
+    ]
+   ],
+   "licences": [
+    "CCAR-66",
+    "HKAR-66"
+   ],
+   "link": true
+  },
+  {
+   "id": "B04",
+   "name": "Lane",
+   "base": true,
+   "role": [
+    "Structure repair technician",
+    "結構維修技術員"
+   ],
+   "models": [
+    "P100",
+    "P100 Pro"
+   ],
+   "skills": [
+    "structure"
+   ],
+   "authorised": true,
+   "current": true,
+   "software": false,
+   "years": 6,
+   "parts": [
+    "arm",
+    "body",
+    "motor"
+   ],
+   "hours": 12,
+   "employer": "B",
+   "certs": [
+    [
+     "XAG type training: P100, P100 Pro",
+     "極飛機型培訓：P100、P100 Pro"
+    ],
+    [
+     "UAV assembly and repair certificate, Grade 3",
+     "無人機裝調檢修工三級／高級工"
+    ]
+   ],
+   "licences": [],
+   "link": false
   }
- ]
+ ],
+ "rules": [
+  {
+   "id": "CCAR-92 92.619(c)",
+   "url": "https://xxgk.mot.gov.cn/2020/gz/202401/t20240103_3980656.html",
+   "used": "Mainland China. Non-complex work on a medium drone needs manufacturer-recommended type training, and a CCAR-66 licence also counts. Complex work needs a CCAR-145 approved organisation. Control-link work needs special training."
+  },
+  {
+   "id": "HKCAD AC-014, 5.2",
+   "url": "https://www.cad.gov.hk/documents/AC-014.pdf",
+   "used": "Hong Kong, for comparison. Category C drones (over 25 kg, up to 150 kg) are maintained by the manufacturer, an organisation it authorises, or operator staff it has trained."
+  },
+  {
+   "id": "HKAR-66",
+   "url": "https://www.cad.gov.hk/english/HKAR-66.html",
+   "used": "Licence for conventional aircraft. Neither rule above names it as a drone qualification, so here it only shows background."
+  }
+ ],
+ "stricter": "Everyone must have current type training, including CCAR-66 licence holders. The licence meets the formal rule, but the project also asks for practical competence on the drone.",
+ "employers": {
+  "field": {
+   "name": [
+    "Mobile service team",
+    "流動維修隊"
+   ],
+   "ccar145": false
+  },
+  "A": {
+   "name": [
+    "Base workshop A",
+    "基地維修中心 A"
+   ],
+   "ccar145": true
+  },
+  "B": {
+   "name": [
+    "Base workshop B",
+    "基地維修中心 B"
+   ],
+   "ccar145": false
+  }
+ }
 }

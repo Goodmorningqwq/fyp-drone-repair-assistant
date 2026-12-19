@@ -7,7 +7,7 @@ Final-year project, AAE21.
 > **Research prototype.** It does not diagnose damage, authorise maintenance or confirm that an aircraft is safe to fly.
 
 <p align="center">
-  <img src="docs/images/chat.png" alt="Chat sending a badly damaged drone to base maintenance and naming a fictional technician" width="720">
+  <img src="docs/images/chat.png" alt="Chat comparing fictional technicians, with suitable people ticked and the chosen person highlighted" width="720">
 </p>
 
 ## Contents
@@ -30,7 +30,7 @@ Final-year project, AAE21.
 - **Cross-checked photo analysis.** Three separate visual checks are followed by a final review.
 - **Follow-up questions written for each case,** answered by tapping a button.
 - **Rule-based repair advice.** The AI model does not write the advice.
-- **Technician matching (demonstration).** Fixed rules remove anyone who is not qualified. The AI model then chooses between a farm visit and base maintenance from the people who remain.
+- **Technician matching (demonstration).** Fixed rules based on CCAR-92 remove anyone who is not qualified. The AI model then chooses between a farm visit and base maintenance from the people who remain.
 - **Traceable answers.** Each repair rule links to a passage and page in the manufacturer's manual.
 - **Battery safety rule.** Reports of a damaged battery lead directly to advice to stop using it and contact the manufacturer.
 - **Debug view** showing each step, what every check found and why the recommendation was made.
@@ -74,6 +74,16 @@ The guide holds 16 findings for the XAG P100 and P100 Pro. Reports for the DJI A
 ## Technician index
 
 The index in [data/technicians.json](data/technicians.json) is **fictional**. It shows how the system could work if manufacturers shared information about their technicians. No manufacturer takes part in this project, and nobody is contacted or booked.
+
+The checks follow the mainland China rules for medium drones (over 25 kg, up to 150 kg):
+
+| Work | Requirement in [CCAR-92, 92.619(c)](https://xxgk.mot.gov.cn/2020/gz/202401/t20240103_3980656.html) |
+|---|---|
+| Non-complex | Type training recommended by the manufacturer. A CCAR-66 licence also counts. |
+| Complex | An organisation with the relevant CCAR-145 approval |
+| Control link | Special training |
+
+The project is stricter than the regulation: CCAR-66 licence holders must also have the type training. The regulation does not classify individual repairs, so treating base jobs as complex is a project assumption. HKAR-66 licences are shown as background only, because neither CCAR-92 nor Hong Kong's [AC-014](https://www.cad.gov.hk/documents/AC-014.pdf) names them as a drone qualification.
 
 ## Getting started
 
@@ -121,7 +131,7 @@ node tests/progress-test.cjs
 node tests/why-test.cjs
 ```
 
-These commands make no AI calls. The suite has 83 unit tests. Some of them need the manuals and fail without them. Browser tests also need the running application, Chrome and Playwright. See the [technical notes](docs/DETAILS.md#reproduce).
+These commands make no AI calls. The suite has 89 unit tests. Some of them need the manuals and fail without them. Browser tests also need the running application, Chrome and Playwright. See the [technical notes](docs/DETAILS.md#reproduce).
 
 ## Evaluation
 
@@ -130,7 +140,7 @@ These commands make no AI calls. The suite has 83 unit tests. Some of them need 
 | Maintenance rules, 15 development scenarios | All 15 matched the expected outcome |
 | Photo checks, two documented accidents, first run | 1 of 4 reported damage categories flagged for inspection and none accepted |
 | Photo checks, same accidents, repeat run | 3 of 4 flagged for inspection and none accepted |
-| Technician choice, 12 written cases | A qualified person in all 12, and the expected place in all 12 |
+| Technician choice, 14 written cases | A qualified person in all 14, and the expected place in all 13 that had one |
 | Eight photos with no visible damage | 6 produced no flag and 2 produced a false warning |
 
 The scenarios, rules and technician cases were written by the same project, so those results show only that the system behaves as intended. The photo samples are too small to estimate accuracy. Methods and full results are in the [evaluation report](docs/V4-EVALUATION.md).

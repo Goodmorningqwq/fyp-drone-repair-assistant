@@ -288,7 +288,7 @@ const smallShop={
  other:['Ask your drone’s maker first','請先向製造商查詢']}
 // With a chosen technician, the place follows that choice: a farm visit (L1) or base maintenance (L2).
 function advice(s){
- const a=fixedAdvice(s),d=a&&s.dispatch?.[jobOf(s)]
+ const a=fixedAdvice(s),d=a&&dispatched(s)
  if(!d?.chosen||!personOf(d.chosen)||!assignable(a))return a
  return {...a,person:d,...(['L1','L2'].includes(a.level)?{level:d.place==='base'?'L2':'L1',sent:true}:{})}
 }
@@ -297,13 +297,20 @@ const sentPlaces={
  L2:{title:['Send it to base maintenance','送往基地維修中心'],who:['A base maintenance technician trained on your drone','受過此機型訓練的基地維修技術員']}}
 const placeOf=a=>a.sent?sentPlaces[a.level]:places[a.level]
 const jobOf=s=>JSON.stringify([s.pickedModel||s.guide.model,s.finding,(s.asked||[]).map(x=>x.a[0])])
+const dispatched=s=>(d=>usable(d)?d:null)(s.dispatch?.[jobOf(s)])
 const assignable=a=>!!peopleIndex&&!a.other&&!a.unnamed&&a.rule?.level!=='L3'&&(['L1','L2','inspect'].includes(a.level)||a.level==='dji'&&!a.rule)
 async function assign(s,done){
- const c=lastChecks,key=jobOf(s),jobs=assigning.get(s)||new Set()
- assigning.set(s,jobs);jobs.add(key)
+ const c=lastChecks,key=jobOf(s),jobs=assigning.get(s)||new Map(),job={}
+ assigning.set(s,jobs);jobs.set(key,job)
  let found
- try{found=await request('/dispatch',{finding:s.finding,model:s.pickedModel||s.guide.model,messages:history,agreed:c?.agreed||[],review:c?.review||[],
-  notes:c?.passes?.flatMap(p=>p.inventory||[])||[],answers:(s.asked||[]).map(x=>x.a[0])})}catch{found={chosen:null}}
+ const facts={finding:s.finding,model:s.pickedModel||s.guide.model,messages:history,agreed:c?.agreed||[],review:c?.review||[],
+  notes:c?.passes?.flatMap(p=>p.inventory||[])||[],answers:(s.asked||[]).map(x=>x.a[0])}
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms))
+ // The rule checks answer at once and are shown while the AI compares the people who passed.
+ const rules=request('/screen',facts).then(r=>{if(r.checked){job.screen=r;job.shown=Date.now()}}).catch(()=>{})
+ try{found=await request('/dispatch',facts)}catch{found={chosen:null}}
+ await rules
+ if(found.chosen&&job.screen){await sleep(Math.max(0,job.shown+stagesTime(job)-Date.now()));job.found=found;await sleep(HOLD)}
  jobs.delete(key)
  s.dispatch={...s.dispatch,[key]:found}
  if(s===draft)persist()
@@ -426,15 +433,13 @@ function guideCard(parent,s,after){
    return
   }
   // Find the person before naming the place, so the answer does not change while it is being read.
-  if(s===draft&&assignable(a)&&!s.dispatch?.[jobOf(s)]){
+  if(s===draft&&assignable(a)&&!dispatched(s)){
    if(!assigning.get(s)?.has(jobOf(s)))assign(s,()=>{if(box.isConnected){draw();after()}})
    delete box.dataset.level
    node(box,'h2',t('Finding the right person for the job','正在尋找合適的人員'))
-   const ol=node(box,'ol','','plan inner');ol.setAttribute('role','status')
    const what=a.rule?.finding||a.found
-   if(what)node(ol,'li',t('Damage: ','損壞：')+t(...what),'done')
-   node(ol,'li',t('Removing anyone who is not qualified for this job','排除不符合資格的人員'),'done')
-   node(ol,'li',t('The AI is picking the most suitable person (about 5–10 seconds)','AI 正在挑選最合適的人員（約 5 至 10 秒）'),'active')
+   if(what)node(box,'p',t('Damage: ','損壞：')+t(...what),'meta')
+   choosing(box,assigning.get(s).get(jobOf(s)),t,node)
    backButton(t('← Change my last answer','← 更改上一個答案'))
    return
   }
@@ -546,7 +551,7 @@ window.drawProgress=(rows=liveRows)=>{
  if(box.dataset.key===key)return
  box.dataset.key=key
 
- if($('people'))peopleView($('people'),a?s.dispatch?.[jobOf(s)]:null,t,node)
+ if($('people'))peopleView($('people'),a?dispatched(s):null,t,node)
  progressView(box,state,t,node,()=>{switchTab(false);$('notes').focus({preventScroll:true})})
 }
 const manualGap=model=>!model||model==='Unknown'?t('drone model not known yet','未知機型'):

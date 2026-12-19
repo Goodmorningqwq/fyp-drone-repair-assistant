@@ -79,6 +79,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(diagnostics.run(self.headers.get('X-Case'),bool(data.get('image')),v4.process if self.path=='/v4' else process,data,True))
             if self.path=='/ask' and data.get('consent') is True:
                 return self.reply(diagnostics.run(self.headers.get('X-Case'),False,questions.ask,data,kind='Question'))
+            if self.path=='/screen':
+                return self.reply(dispatch.screened(data))
             if self.path=='/dispatch' and data.get('consent') is True:
                 return self.reply(diagnostics.run(self.headers.get('X-Case'),False,dispatch.choose,data,kind='Dispatch'))
             if self.path=='/visual' and data.get('consent') is True:

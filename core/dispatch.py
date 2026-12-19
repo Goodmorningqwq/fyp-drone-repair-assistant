@@ -1,5 +1,8 @@
 """Choose who should handle the repair, from a fictional technician index.
 
+The qualification rules follow CCAR-92 article 92.619(c) for medium drones: type training for non-complex
+work, a CCAR-145 approved organisation for complex work and special training for control links.
+
 Fixed rules decide who is qualified and whether a farm visit is allowed. The model only
 chooses between the people who pass, and its reasons must be facts checked here."""
 import json
@@ -21,11 +24,13 @@ Choose a farm visit when the confirmed job is small and nothing suggests wider d
 Choose base maintenance when the messages or photo notes suggest heavy or wide damage, such as a hard crash with several broken parts.
 Photo notes can be wrong, so one uncertain sign alone is not enough to call the damage wide.
 Between similar candidates, prefer one who has the part, then the shorter wait, then more experience.
+Certificates are background. Every candidate already meets the rules, so a higher licence alone is not a reason to wait longer.
 Give 1 to 3 reasons, using only codes from that candidate's own "facts" list. Use "severe" only when you judge the damage too big for a farm visit.
-Return JSON only: {"choice":"","reasons":[]}"""
+For every other candidate, give the ONE code from the chosen candidate's "compare" list for that id that best explains why they were not chosen.
+Return JSON only: {"choice":"","reasons":[],"others":{"<id>":"<code>"}}"""
 
 # The farmer sees at most three reasons, the most telling first.
-SHOW=['severe','several','software','soonest','part','experience','skill']
+SHOW=['severe','several','approval','software','soonest','part','experience','licence','skill']
 
 def job(finding,model):
     """The work to assign, or None when the fixed advice needs nobody from the index."""
@@ -44,12 +49,15 @@ def screen(task,model,agreed=()):
     """Everyone in the index, with the first rule that excludes them or None if they qualify."""
     need=INDEX['work'][task]
     field=need['field'] and not BASE_ONLY&set(agreed)
+    approved=need['complex'] or not field
     out={}
     for p in INDEX['people']:
         out[p['id']]=('authorised' if not p['authorised'] else 'current' if not p['current'] else
-            'model' if model not in p['models'] else 'skill' if need['skill'] not in p['skills'] else
-            'software' if need.get('software') and not p['software'] else
-            'base' if not p['base'] and not field else None)
+            'licence' if not p['models'] and p['licences'] else 'model' if model not in p['models'] else
+            'link' if need.get('link') and not p['link'] else 'base' if not p['base'] and not field else
+            'approval' if approved and not INDEX['employers'][p['employer']]['ccar145'] else
+            'skill' if need['skill'] not in p['skills'] else
+            'software' if need.get('software') and not p['software'] else None)
     return out
 
 def facts(p,task,able,several):
@@ -60,9 +68,31 @@ def facts(p,task,able,several):
     alike=[x for x in peers if x['base']==p['base']]
     if p['years']==max(x['years'] for x in alike) and len(alike)>1: out.append('experience')
     if INDEX['work'][task].get('software'): out.append('software')
+    if p['licences']: out.append('licence')
+    if INDEX['work'][task]['complex']: out.append('approval')
     if p['base'] and several: out.append('several')
     if p['base'] and any(not x['base'] for x in peers): out.append('severe')
     return out
+
+def against(p,chosen,task):
+    """True reasons why p is the weaker choice, most telling first."""
+    out=[]
+    if p['base'] and not chosen['base']: out.append('travel')
+    if chosen['base'] and not p['base']: out.append('visit')
+    if task in chosen['parts'] and task not in p['parts']: out.append('nopart')
+    if p['hours']>chosen['hours']: out.append('slower')
+    if p['years']<chosen['years']: out.append('newer')
+    return out
+
+def screened(data):
+    """The rule result alone, shown while the model compares the people who passed."""
+    model,task=data.get('model'),job(data.get('finding'),data.get('model'))
+    agreed=[s for s in texts(data.get('agreed',[]),12,20) if s in SIGNS]
+    return dict(task=task,**(stages(task,model,agreed) if task else {}))
+
+def stages(task,model,agreed):
+    checked=screen(task,model,agreed)
+    return dict(checked=checked,complex=INDEX['work'][task]['complex'] or bool(BASE_ONLY&set(agreed)),link=bool(INDEX['work'][task].get('link')))
 
 def fallback(able,task,several):
     """Used when the model gives no valid choice: base if several parts are suspected, else the shortest wait."""
@@ -82,16 +112,19 @@ def choose(data,call=live):
     agreed=[s for s in texts(data.get('agreed',[]),12,20) if s in SIGNS]
     parts=sorted({SIGNS[s] for s in [*agreed,*texts(data.get('review',[]),12,20)] if s in SIGNS})
     several=len(parts)>1
-    checked=screen(task,model,agreed)
+    shown=stages(task,model,agreed)
+    checked=shown['checked']
     able=[i for i,why in checked.items() if why is None]
     if not able:
-        return dict(chosen=None,task=task,checked=checked)
+        return dict(chosen=None,task=task,**shown)
     allowed={i:facts(PEOPLE[i],task,able,several) for i in able}
+    others={}
     by='rule'
     packet=dict(job=task,drone=model,messages=texts(data.get('messages',[]),8,1000),photo_notes=texts(data.get('notes',[]),30,500),
         parts_possibly_damaged=parts,answers=texts(data.get('answers',[]),8,300),
         candidates=[dict(id=i,place='base' if PEOPLE[i]['base'] else 'farm',role=PEOPLE[i]['role'][0],skills=PEOPLE[i]['skills'],
-            years=PEOPLE[i]['years'],has_part=task in PEOPLE[i]['parts'],hours_until_start=PEOPLE[i]['hours'],facts=allowed[i]) for i in able])
+            years=PEOPLE[i]['years'],certificates=[c[0] for c in PEOPLE[i]['certs']],has_part=task in PEOPLE[i]['parts'],hours_until_start=PEOPLE[i]['hours'],facts=allowed[i],
+            compare={j:against(PEOPLE[j],PEOPLE[i],task) for j in able if j!=i}) for i in able])
     for _ in range(2 if len(able)>1 else 0):
         try:
             raw,_status=call([dict(role='developer',content=PROMPT),
@@ -100,7 +133,7 @@ def choose(data,call=live):
             pick,why=obj['choice'],obj['reasons']
             if pick not in able or not isinstance(why,list) or not why or not set(why)<=set(allowed[pick]):
                 raise ValueError('choice')
-            by='ai'
+            by,others='ai',obj.get('others')
             break
         except ValueError:
             continue
@@ -108,4 +141,8 @@ def choose(data,call=live):
             break
     if by=='rule':
         pick,why=fallback(able,task,several)
-    return dict(chosen=pick,reasons=[f for f in SHOW if f in why][:3],by=by,place='base' if PEOPLE[pick]['base'] else 'farm',task=task,checked=checked)
+    # A missing or untrue comparison is replaced by the first true one.
+    others=others if isinstance(others,dict) else {}
+    true={j:against(PEOPLE[j],PEOPLE[pick],task) for j in able if j!=pick}
+    compared={j:others[j] if others.get(j) in codes else codes[0] for j,codes in true.items() if codes}
+    return dict(chosen=pick,reasons=[f for f in SHOW if f in why][:3],by=by,place='base' if PEOPLE[pick]['base'] else 'farm',task=task,compared=compared,**shown)

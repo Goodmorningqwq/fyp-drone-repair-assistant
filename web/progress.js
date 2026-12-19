@@ -41,7 +41,7 @@ function progressSteps(c,t){
  if(!advice)add('manual',t('Manual page','手冊頁面'),'wait',t('Found after you say what is damaged','確認損壞部分後配對'))
  else add('manual',t('Manual page','手冊頁面'),advice.page?'done':'none',advice.page?'“'+advice.page.quote+'”':t('This app has no manual page for this answer','本系統沒有適用的手冊頁面'),{page:advice.page})
  const who=t('Who to send?','派誰處理？')
- if(c.finding)add('person',who,'now',t('The AI is choosing from the qualified people…','AI 正從合資格人員中挑選…'))
+ if(c.finding)add('person',who,'now',t('Checking qualifications, then the AI compares who is left…','先核對資格，再由 AI 比較餘下人員…'))
  else if(c.person)add('person',who,'done',c.person.name,{note:(c.person.by==='ai'?t('Picked by AI from ','由 AI 從 '):t('Picked by fixed rules from ','由固定規則從 '))+c.person.able+t(' qualified people. Demo, not real.',' 名合資格人員中選出。示範，非真實。')})
  else add('person',who,advice?'none':'wait',advice?t('Nobody from the index is needed for this answer','此建議毋須從名冊派員'):t('Chosen after you say what is damaged','確認損壞部分後挑選'))
  add('answer',t('Answer','建議'),advice&&!c.finding?'done':'wait',advice&&!c.finding?advice.place:t('Shown after your answers','回答後顯示'),advice&&!c.finding?{note:[advice.who,advice.level].filter(Boolean).join(' · ')}:{})
