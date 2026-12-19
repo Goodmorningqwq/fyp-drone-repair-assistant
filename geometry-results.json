@@ -1,0 +1,432 @@
+[
+  {
+    "file": "A1-0",
+    "sha": "5d702820c6ceb123745d4b11c58a95e9abbb5056589674057552f789444f6c01",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 5131,
+          "output": 405,
+          "total": 5536,
+          "reasoning": 316,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "blade",
+              "position": "upper left",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "One blade extends toward the left edge; the opposite span is partly outside the image."
+            },
+            {
+              "part": "blade",
+              "position": "upper right",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "One blade extends to the right; the opposite span is partly outside the image."
+            }
+          ]
+        }
+      },
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 7195,
+          "output": 226,
+          "total": 7421,
+          "reasoning": 215,
+          "cached": 4224
+        },
+        "output": {
+          "findings": []
+        }
+      },
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 5138,
+          "output": 301,
+          "total": 5439,
+          "reasoning": 290,
+          "cached": 4224
+        },
+        "output": {
+          "findings": []
+        }
+      }
+    ]
+  },
+  {
+    "file": "B2-1",
+    "sha": "2092577580a7850843a586b31901ff5959e8ae74cd2316a0f00db6c7a8fd64b4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 4936,
+          "output": 404,
+          "total": 5340,
+          "reasoning": 324,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "arm",
+              "position": "lower right",
+              "condition": "detached",
+              "visibility": "clear",
+              "evidence": "Arm with motor and propeller lies separately on the ground."
+            },
+            {
+              "part": "skid",
+              "position": "left",
+              "condition": "detached",
+              "visibility": "clear",
+              "evidence": "A long skid lies separately on the ground beside the aircraft."
+            }
+          ]
+        }
+      },
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 7240,
+          "output": 425,
+          "total": 7665,
+          "reasoning": 299,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "skid",
+              "position": "lower left",
+              "condition": "detached",
+              "visibility": "clear",
+              "evidence": "A long narrow tube lies separately on the ground left of the aircraft."
+            },
+            {
+              "part": "skid",
+              "position": "lower right",
+              "condition": "detached",
+              "visibility": "clear",
+              "evidence": "A tube lies separately on the ground beside the aircraft's lower-right side."
+            },
+            {
+              "part": "arm",
+              "position": "lower right",
+              "condition": "detached",
+              "visibility": "clear",
+              "evidence": "The No. 6 motor arm and propeller assembly lies separately on the ground."
+            }
+          ]
+        }
+      },
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 4943,
+          "output": 620,
+          "total": 5563,
+          "reasoning": 526,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "skid",
+              "position": "left",
+              "condition": "detached",
+              "visibility": "clear",
+              "evidence": "A long narrow rod lies separately on the ground to the left of the aircraft."
+            },
+            {
+              "part": "skid",
+              "position": "lower right",
+              "condition": "detached",
+              "visibility": "clear",
+              "evidence": "A long rod lies separately on the ground, extending diagonally down-left from the right landing strut."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "file": "6174988/5",
+    "sha": "8f205c223738f6272553b1f337ff8706efc0d24c6627130c55379d65be194e69",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 4767,
+          "output": 481,
+          "total": 5248,
+          "reasoning": 321,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "blade",
+              "position": "upper left",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Propeller tip area is cut off at the left image edge."
+            },
+            {
+              "part": "blade",
+              "position": "upper right",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Propeller tips are partly cut off at the top and right image edges."
+            },
+            {
+              "part": "blade",
+              "position": "lower left",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "The outer assembly reaches the left image edge; blade endpoints are not clearly visible."
+            },
+            {
+              "part": "blade",
+              "position": "lower right",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "The outer assembly reaches the right image edge; blade endpoints are not clearly visible."
+            }
+          ]
+        }
+      },
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 7071,
+          "output": 408,
+          "total": 7479,
+          "reasoning": 269,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "blade",
+              "position": "upper left",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Propeller tips are partly outside the photo."
+            },
+            {
+              "part": "blade",
+              "position": "upper right",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Propeller blades extend beyond the right photo edge."
+            },
+            {
+              "part": "blade",
+              "position": "lower left",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Propeller is partly outside the left photo edge."
+            },
+            {
+              "part": "blade",
+              "position": "lower right",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Propeller is partly outside the right photo edge."
+            }
+          ]
+        }
+      },
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 4774,
+          "output": 606,
+          "total": 5380,
+          "reasoning": 450,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "blade",
+              "position": "upper left",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Blade tips are indistinct at this resolution and overlap near the arm end."
+            },
+            {
+              "part": "blade",
+              "position": "upper right",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Blade tips are indistinct at this resolution and overlap near the arm end."
+            },
+            {
+              "part": "blade",
+              "position": "lower left",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Blade ends are difficult to distinguish from the background and arm assembly."
+            },
+            {
+              "part": "blade",
+              "position": "lower right",
+              "condition": "unclear",
+              "visibility": "limited",
+              "evidence": "Blade ends are difficult to distinguish from the background and arm assembly."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "file": "6173667/8",
+    "sha": "9b936bcb2a8c4d404f9aca7c3a8f65c46dd01c5c99c7f001a8fa15100c50b405",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 5592,
+          "output": 623,
+          "total": 6215,
+          "reasoning": 538,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "blade",
+              "position": "center",
+              "condition": "fractured",
+              "visibility": "clear",
+              "evidence": "White blade from the lower-right hub ends abruptly with a jagged edge near the center."
+            },
+            {
+              "part": "wire",
+              "position": "center",
+              "condition": "exposed",
+              "visibility": "clear",
+              "evidence": "Several wires are visible among the uncovered components beside the central frame."
+            }
+          ]
+        }
+      },
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 7896,
+          "output": 397,
+          "total": 8293,
+          "reasoning": 280,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "blade",
+              "position": "upper left",
+              "condition": "truncated",
+              "visibility": "clear",
+              "evidence": "Dark blade ends in a visibly ragged tip."
+            },
+            {
+              "part": "blade",
+              "position": "center",
+              "condition": "truncated",
+              "visibility": "clear",
+              "evidence": "White blade ends abruptly with an irregular edge before the hub-to-tip span seen on the other blades."
+            },
+            {
+              "part": "wire",
+              "position": "left",
+              "condition": "exposed",
+              "visibility": "clear",
+              "evidence": "Red wiring is visible hanging beside the left motor assembly."
+            }
+          ]
+        }
+      },
+      {
+        "meta": {
+          "http": 200,
+          "status": "Receiving",
+          "returned": "gpt-6-luna",
+          "finish": "completed",
+          "input": 5599,
+          "output": 491,
+          "total": 6090,
+          "reasoning": 405,
+          "cached": 4224
+        },
+        "output": {
+          "findings": [
+            {
+              "part": "arm",
+              "position": "upper left",
+              "condition": "fractured",
+              "visibility": "clear",
+              "evidence": "The dark tube ends in a ragged, frayed edge beside the motor."
+            },
+            {
+              "part": "wire",
+              "position": "upper left",
+              "condition": "exposed",
+              "visibility": "limited",
+              "evidence": "A short red-and-black lead hangs beside the motor and arm joint."
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

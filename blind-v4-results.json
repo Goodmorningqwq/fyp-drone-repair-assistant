@@ -1,0 +1,1825 @@
+[
+  {
+    "file": "A1-0",
+    "sha": "5d702820c6ceb123745d4b11c58a95e9abbb5056589674057552f789444f6c01",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Regional inspection",
+        "start": 1797651034.1402676,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 7045,
+        "output": 254,
+        "total": 7299,
+        "reasoning": 128,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Central white body and black frame appear intact; front camera housing is present.\",\"Four arms appear continuous from body to motor mounts.\",\"No.1 and No.4 propellers show overlapping blades; blade outlines are visible.\",\"No.2 propeller blades are visible, with one extending toward the upper right.\",\"No.3 propeller is partly obscured by an object in the background; visible blade portions are present.\",\"Two landing legs are visible and appear intact.\",\"Spray bars extend laterally; their ends and fittings are visible.\"],\"areas\":[],\"signs\":[]}",
+        "elapsed": 8
+      },
+      {
+        "name": "Independent inspection",
+        "start": 1797651034.1402676,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5238,
+        "output": 364,
+        "total": 5602,
+        "reasoning": 201,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Ground: no clearly detached drone component visible; small dark marks and equipment at the image edges are indistinct.\",\"Airframe and arms: central body and four arms are visible; no clear break or deformation is apparent.\",\"Landing gear: two legs are visible and appear attached; lower sections are partly obscured by the body and perspective.\",\"Payload and spray system: central underside assembly and lateral spray booms are visible; fine connections and nozzle details are indistinct.\",\"Antennas and wiring: small protrusions and wiring near the body are partly obscured; condition cannot be determined.\",\"Rotors: four motor and blade assemblies are visible; blade outlines overlap in the image, so individual blade condition is not clear.\"] ,\"areas\":[],\"signs\":[]}",
+        "elapsed": 9.28
+      },
+      {
+        "name": "Whole image",
+        "start": 1797651034.1392677,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5218,
+        "output": 400,
+        "total": 5618,
+        "reasoning": 233,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"inventory\":[\"Central assembly: white upper casing and lower housing visible; no obvious breakage.\",\"Rear-left rotor No.2: hub and two dark blades visible; boom and joint appear connected.\",\"Rear-right rotor No.3: hub and two dark blades visible; boom and joint appear connected.\",\"Front-left rotor No.1: hub and dark blades visible, partly overlapping in this view; boom and joint appear connected.\",\"Front-right rotor No.4: hub and dark blades visible; boom and joint appear connected.\",\"Landing legs: two dark legs visible beneath the central assembly.\",\"Spray booms: thin crosswise bars visible on both sides; small fittings are visible, details partly obscured by perspective.\",\"No detached aircraft pieces are apparent nearby.\"],\"areas\":[],\"signs\":[]}",
+        "elapsed": 9.9
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797651044.0422883,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5640,
+        "output": 260,
+        "total": 5900,
+        "reasoning": 216,
+        "cached": 4224,
+        "answer": "{\"visible\":[],\"relevant\":[],\"gaps\":[\"Individual blade condition at rotor No.3 is unclear because part of it is obscured by the background.\"],\"conflict\":false}",
+        "elapsed": 7.43
+      }
+    ],
+    "answer": "Arrange an inspection before flying again\n\nFirst contact — Qualified inspection service\nRepair level pending inspection\n\nThe cause is uncertain. Share the report with your repair provider.\n\nThe photo does not establish whether there is damage.\nThe view is limited.\n\nIf available, add one close-up of the affected area.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [],
+      "passes": [
+        {
+          "quality": "clear",
+          "inventory": [
+            "Central assembly: white upper casing and lower housing visible; no obvious breakage.",
+            "Rear-left rotor No.2: hub and two dark blades visible; boom and joint appear connected.",
+            "Rear-right rotor No.3: hub and two dark blades visible; boom and joint appear connected.",
+            "Front-left rotor No.1: hub and dark blades visible, partly overlapping in this view; boom and joint appear connected.",
+            "Front-right rotor No.4: hub and dark blades visible; boom and joint appear connected.",
+            "Landing legs: two dark legs visible beneath the central assembly.",
+            "Spray booms: thin crosswise bars visible on both sides; small fittings are visible, details partly obscured by perspective.",
+            "No detached aircraft pieces are apparent nearby."
+          ],
+          "areas": [],
+          "signs": []
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Central white body and black frame appear intact; front camera housing is present.",
+            "Four arms appear continuous from body to motor mounts.",
+            "No.1 and No.4 propellers show overlapping blades; blade outlines are visible.",
+            "No.2 propeller blades are visible, with one extending toward the upper right.",
+            "No.3 propeller is partly obscured by an object in the background; visible blade portions are present.",
+            "Two landing legs are visible and appear intact.",
+            "Spray bars extend laterally; their ends and fittings are visible."
+          ],
+          "areas": [],
+          "signs": []
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Ground: no clearly detached drone component visible; small dark marks and equipment at the image edges are indistinct.",
+            "Airframe and arms: central body and four arms are visible; no clear break or deformation is apparent.",
+            "Landing gear: two legs are visible and appear attached; lower sections are partly obscured by the body and perspective.",
+            "Payload and spray system: central underside assembly and lateral spray booms are visible; fine connections and nozzle details are indistinct.",
+            "Antennas and wiring: small protrusions and wiring near the body are partly obscured; condition cannot be determined.",
+            "Rotors: four motor and blade assemblies are visible; blade outlines overlap in the image, so individual blade condition is not clear."
+          ],
+          "areas": [],
+          "signs": []
+        }
+      ],
+      "agreed": [],
+      "review": [],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna",
+        "skid": "A bent, broken or detached landing leg or skid"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [],
+        "relevant": [],
+        "gaps": [
+          "Individual blade condition at rotor No.3 is unclear because part of it is obscured by the background."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "inspection",
+        "task": "unknown",
+        "reason": "uncertain",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false,
+        "lora": {
+          "contact": null,
+          "repair": null,
+          "removedItem": "Unresolved",
+          "basis": "Illustrative service network",
+          "authorised": false
+        }
+      },
+      "version": 4
+    }
+  },
+  {
+    "file": "B2-1",
+    "sha": "2092577580a7850843a586b31901ff5959e8ae74cd2316a0f00db6c7a8fd64b4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Whole image",
+        "start": 1797651051.756277,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5023,
+        "output": 180,
+        "total": 5203,
+        "reasoning": 0,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"inventory\":[\"Central assembly: white upper cover and exposed lower equipment visible; no obvious break.\",\"Rear-left boom and joint: attached; rotor has a visible blade.\",\"Rear-right boom and joint: attached; rotor has a visible blade.\",\"Left-side boom and joint: attached; rotor has a visible blade.\",\"Right-side boom and joint: attached; rotor has a visible blade.\",\"Front-left landing leg: attached and visible.\",\"Front-right landing leg: attached and visible.\",\"Skid: one detached straight piece lies to the left of the aircraft; another detached piece lies diagonally to the right.\",\"Detached rotor assembly: a motor and blade lie near the lower-right edge; its matching attachment is not visibly broken.\",\"Rotor blades and tips: visible blades are present; some overlap in the rear view.\"],\"areas\":[\"airframe\",\"propulsion\"],\"signs\":[]}",
+        "elapsed": 6.42
+      },
+      {
+        "name": "Regional inspection",
+        "start": 1797651051.756277,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 6106,
+        "output": 408,
+        "total": 6514,
+        "reasoning": 301,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"inventory\":[\"Airframe: white central shell appears intact; lower frame and wiring are partly obscured.\",\"Propulsion: five motor-and-blade assemblies are attached; blades appear present, with some folded or overlapping. No. 6 arm, motor and blades lie detached beside the aircraft; the attachment area is partly obscured.\",\"Landing gear: one long skid lies detached beside the aircraft; the opposite skid or its attachment is partly obscured.\"],\"areas\":[],\"signs\":[]}",
+        "elapsed": 10.49
+      },
+      {
+        "name": "Independent inspection",
+        "start": 1797651051.756277,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5043,
+        "output": 664,
+        "total": 5707,
+        "reasoning": 512,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"inventory\":[\"Ground, left: a detached landing skid lies beside the drone.\",\"Ground, lower right: a detached rotor-arm assembly with motor and two visible blades; the arm is separated from the airframe.\",\"Airframe: the corresponding arm position is unoccupied; the remaining visible arms and rotor blades appear present.\",\"Landing gear: remaining legs and crossbar are attached; one skid is detached.\",\"Payload and central housing: visible, with no obvious casing damage.\",\"Antennas, power components, spray hardware and wiring: no obvious visible abnormality; some central components are obscured by the frame.\"],\"areas\":[\"airframe\",\"propulsion\",\"flight control\"],\"signs\":[\"frame\",\"skid\"]}",
+        "elapsed": 14.87
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797651066.6283298,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5439,
+        "output": 470,
+        "total": 5909,
+        "reasoning": 404,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"skid\"],\"relevant\":[],\"gaps\":[\"The No. 6 arm is detached, but its attachment condition is partly obscured.\",\"The detached piece on the right is identified inconsistently as a skid and as the No. 6 arm.\"],\"conflict\":true}",
+        "elapsed": 11.64
+      }
+    ],
+    "answer": "Arrange an inspection before flying again\n\nFirst contact — Qualified inspection service\nRepair level pending inspection\n\nSome checks failed or the evidence conflicts. Ask the service provider to verify the original report.\n\nNeeds a closer look\n• A snapped or splintered arm or structural tube\n• A bent, broken or detached landing leg or skid\n\nIf available, add one close-up of the affected area.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [
+        "airframe",
+        "flight control",
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "clear",
+          "inventory": [
+            "Central assembly: white upper cover and exposed lower equipment visible; no obvious break.",
+            "Rear-left boom and joint: attached; rotor has a visible blade.",
+            "Rear-right boom and joint: attached; rotor has a visible blade.",
+            "Left-side boom and joint: attached; rotor has a visible blade.",
+            "Right-side boom and joint: attached; rotor has a visible blade.",
+            "Front-left landing leg: attached and visible.",
+            "Front-right landing leg: attached and visible.",
+            "Skid: one detached straight piece lies to the left of the aircraft; another detached piece lies diagonally to the right.",
+            "Detached rotor assembly: a motor and blade lie near the lower-right edge; its matching attachment is not visibly broken.",
+            "Rotor blades and tips: visible blades are present; some overlap in the rear view."
+          ],
+          "areas": [
+            "airframe",
+            "propulsion"
+          ],
+          "signs": []
+        },
+        {
+          "quality": "clear",
+          "inventory": [
+            "Airframe: white central shell appears intact; lower frame and wiring are partly obscured.",
+            "Propulsion: five motor-and-blade assemblies are attached; blades appear present, with some folded or overlapping. No. 6 arm, motor and blades lie detached beside the aircraft; the attachment area is partly obscured.",
+            "Landing gear: one long skid lies detached beside the aircraft; the opposite skid or its attachment is partly obscured."
+          ],
+          "areas": [],
+          "signs": []
+        },
+        {
+          "quality": "clear",
+          "inventory": [
+            "Ground, left: a detached landing skid lies beside the drone.",
+            "Ground, lower right: a detached rotor-arm assembly with motor and two visible blades; the arm is separated from the airframe.",
+            "Airframe: the corresponding arm position is unoccupied; the remaining visible arms and rotor blades appear present.",
+            "Landing gear: remaining legs and crossbar are attached; one skid is detached.",
+            "Payload and central housing: visible, with no obvious casing damage.",
+            "Antennas, power components, spray hardware and wiring: no obvious visible abnormality; some central components are obscured by the frame."
+          ],
+          "areas": [
+            "airframe",
+            "flight control",
+            "propulsion"
+          ],
+          "signs": [
+            "frame",
+            "skid"
+          ]
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "frame",
+        "skid"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna",
+        "skid": "A bent, broken or detached landing leg or skid"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [
+          "skid"
+        ],
+        "relevant": [],
+        "gaps": [
+          "The No. 6 arm is detached, but its attachment condition is partly obscured.",
+          "The detached piece on the right is identified inconsistently as a skid and as the No. 6 arm."
+        ],
+        "conflict": true
+      },
+      "errors": [],
+      "quality": true,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "inspection",
+        "task": "unknown",
+        "reason": "conflict",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false,
+        "lora": {
+          "contact": null,
+          "repair": null,
+          "removedItem": "Unresolved",
+          "basis": "Illustrative service network",
+          "authorised": false
+        }
+      },
+      "version": 4
+    }
+  },
+  {
+    "file": "6173667/8",
+    "sha": "9b936bcb2a8c4d404f9aca7c3a8f65c46dd01c5c99c7f001a8fa15100c50b405",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Regional inspection",
+        "start": 1797651078.5497682,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 8027,
+        "output": 272,
+        "total": 8299,
+        "reasoning": 153,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Central tank: dirty, open filler neck; casing appears intact.\",\"Airframe: several dark arms and tubes visible; no clear break seen, some joints obscured.\",\"Propulsion: multiple motor assemblies visible; at least one motor hub has no visible propeller blade, while other white blades are present.\",\"Landing gear: black tubular skids visible; no clear break seen.\",\"Wiring and internal components: exposed around the open central assembly; some connections are obscured.\"],\"areas\":[\"propulsion\"],\"signs\":[\"blade\"]}",
+        "elapsed": 10.52
+      },
+      {
+        "name": "Whole image",
+        "start": 1797651078.5497682,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5679,
+        "output": 477,
+        "total": 6156,
+        "reasoning": 278,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Upper-left rotor: motor present; boom end is ragged and visibly truncated, with no blade visible at the hub.\",\"Upper rotor, partly cropped: motor and white blades visible; remaining blade and boom details are obscured.\",\"Right-side rotor: motor and circular hub present; blades are absent at the visible attachment points.\",\"Foreground rotor: motor and circular hub present; blades are absent at the visible attachment points; a loose white blade-like piece lies on the pallet nearby.\",\"Several black booms cross the frame; overlaps and the central tank obscure their joints and full lengths.\",\"Central assembly: tank and exposed framework present; some components are open or uncovered.\",\"Landing legs: dark tubular legs are visible beneath the frame; portions are obscured by booms and the pallet.\",\"Other rotor and blade details are obscured by overlap or outside the image.\"],\"areas\":[\"propulsion\",\"airframe\"],\"signs\":[\"frame\",\"blade\"]}",
+        "elapsed": 12.51
+      },
+      {
+        "name": "Independent inspection",
+        "start": 1797651078.5507724,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5699,
+        "output": 433,
+        "total": 6132,
+        "reasoning": 279,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Ground/pallet: white propeller blades lie across the drone and pallet; several rotor hubs have no blades attached.\",\"Airframe: the left-side arm/tube near its motor has a visibly ragged, frayed end.\",\"Propulsion: multiple motor and rotor assemblies are visible; several blade attachment hubs are bare.\",\"Payload: tank is present with its top opening exposed; surrounding spray components are partly obscured.\",\"Landing gear: black legs/skids are present, with some portions obscured by the frame and pallet.\",\"Flight control: upright cylindrical antenna-like component is visible; wiring and other components are partly obscured.\"],\"areas\":[\"airframe\",\"propulsion\"],\"signs\":[\"frame\",\"blade\"]}",
+        "elapsed": 13.43
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797651091.9796004,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 6125,
+        "output": 306,
+        "total": 6431,
+        "reasoning": 257,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"blade\",\"frame\",\"wires\"],\"relevant\":[],\"gaps\":[\"Extent of arm damage is obscured by overlap.\",\"Some rotor and wiring details are obscured.\"],\"conflict\":false}",
+        "elapsed": 8.52
+      }
+    ],
+    "answer": "Arrange a specialist inspection before flying again\n\nFirst contact — L2 · Specialist workshop\nRepair level pending inspection\n\nAsk the service provider to check the areas below and confirm whether an on-site visit is suitable.\n\nNeeds a closer look\n• A broken propeller blade or a bare blade attachment with a missing blade\n• A snapped or splintered arm or structural tube\n• Loose wire ends or wiring exposed at a break or open housing\nThe view is limited.\n\nIf available, add one close-up of the affected area.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [
+        "airframe",
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "inventory": [
+            "Upper-left rotor: motor present; boom end is ragged and visibly truncated, with no blade visible at the hub.",
+            "Upper rotor, partly cropped: motor and white blades visible; remaining blade and boom details are obscured.",
+            "Right-side rotor: motor and circular hub present; blades are absent at the visible attachment points.",
+            "Foreground rotor: motor and circular hub present; blades are absent at the visible attachment points; a loose white blade-like piece lies on the pallet nearby.",
+            "Several black booms cross the frame; overlaps and the central tank obscure their joints and full lengths.",
+            "Central assembly: tank and exposed framework present; some components are open or uncovered.",
+            "Landing legs: dark tubular legs are visible beneath the frame; portions are obscured by booms and the pallet.",
+            "Other rotor and blade details are obscured by overlap or outside the image."
+          ],
+          "areas": [
+            "airframe",
+            "propulsion"
+          ],
+          "signs": [
+            "blade",
+            "frame"
+          ]
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Central tank: dirty, open filler neck; casing appears intact.",
+            "Airframe: several dark arms and tubes visible; no clear break seen, some joints obscured.",
+            "Propulsion: multiple motor assemblies visible; at least one motor hub has no visible propeller blade, while other white blades are present.",
+            "Landing gear: black tubular skids visible; no clear break seen.",
+            "Wiring and internal components: exposed around the open central assembly; some connections are obscured."
+          ],
+          "areas": [
+            "propulsion"
+          ],
+          "signs": [
+            "blade"
+          ]
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Ground/pallet: white propeller blades lie across the drone and pallet; several rotor hubs have no blades attached.",
+            "Airframe: the left-side arm/tube near its motor has a visibly ragged, frayed end.",
+            "Propulsion: multiple motor and rotor assemblies are visible; several blade attachment hubs are bare.",
+            "Payload: tank is present with its top opening exposed; surrounding spray components are partly obscured.",
+            "Landing gear: black legs/skids are present, with some portions obscured by the frame and pallet.",
+            "Flight control: upright cylindrical antenna-like component is visible; wiring and other components are partly obscured."
+          ],
+          "areas": [
+            "airframe",
+            "propulsion"
+          ],
+          "signs": [
+            "blade",
+            "frame"
+          ]
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "blade",
+        "frame",
+        "wires"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna",
+        "skid": "A bent, broken or detached landing leg or skid"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [
+          "blade",
+          "frame",
+          "wires"
+        ],
+        "relevant": [],
+        "gaps": [
+          "Extent of arm damage is obscured by overlap.",
+          "Some rotor and wiring details are obscured."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "specialist",
+        "task": "unknown",
+        "reason": "damage",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false,
+        "lora": {
+          "contact": "L2",
+          "repair": null,
+          "removedItem": "Unresolved",
+          "basis": "Illustrative service network",
+          "authorised": false
+        }
+      },
+      "version": 4
+    }
+  },
+  {
+    "file": "5033163/4",
+    "sha": "03ce9460942a63495135fc24d020c7d6d7ce33e145eea4f38a42242d8cfac139",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Regional inspection",
+        "start": 1797651100.8073764,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 8027,
+        "output": 227,
+        "total": 8254,
+        "reasoning": 128,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"inventory\":[\"Center: black circular motor-like assembly mounted to a pale metal bracket; surface is scuffed.\",\"Left and lower area: several routed cables and braided sleeves, with colored connectors visible; no obvious loose wire ends.\",\"Surrounding structure: gray ribbed casing and black vented panel are visible; edges appear intact in this view.\",\"Lower right: corrugated tubing and connector ends are visible.\"],\"areas\":[],\"signs\":[]}",
+        "elapsed": 7.22
+      },
+      {
+        "name": "Whole image",
+        "start": 1797651100.8073764,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5679,
+        "output": 421,
+        "total": 6100,
+        "reasoning": 304,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Central rotor assembly: hub and one broad blade visible; opposite blade position and full rotor are obscured or outside the image.\",\"Nearby boom, joints, other rotors, blade tips and landing legs are not fully visible; aircraft symmetry cannot be assessed from this close-up.\",\"Central housing and adjacent structural parts are visible, with surrounding components obscured by wiring and the tight view.\",\"Several loose wire leads and plug connectors hang beside the central assembly; no broken wire ends are clearly visible.\"],\"areas\":[],\"signs\":[]}",
+        "elapsed": 10.39
+      },
+      {
+        "name": "Independent inspection",
+        "start": 1797651100.8073764,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5699,
+        "output": 518,
+        "total": 6217,
+        "reasoning": 390,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Lower area: several disconnected-looking wire connectors and cable ends are visible; no wire break is clearly shown.\",\"Center-right: motor and circular mounting assembly are visible; no rotor blade is visible in the crop.\",\"Left and lower areas: bundled and exposed wiring is visible; the full routing and attachment points are obscured.\",\"Landing gear, payload, battery case, and spray hardware are not fully visible.\",\"The image is a close-up of a disassembled assembly; other arms, rotors, and antennas are outside the frame.\"],\"areas\":[\"propulsion\"],\"signs\":[]}",
+        "elapsed": 13.11
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797651113.915549,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5982,
+        "output": 324,
+        "total": 6306,
+        "reasoning": 257,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"wires\"],\"relevant\":[],\"gaps\":[\"The visible cable-end connectors appear to be hanging; whether they are disconnected from their mating components is unclear.\",\"The close-up does not show enough of the assembly to assess the full wiring routing or surrounding structure.\"],\"conflict\":false}",
+        "elapsed": 8.94
+      }
+    ],
+    "answer": "Arrange a specialist inspection before flying again\n\nFirst contact — L2 · Specialist workshop\nRepair level pending inspection\n\nAsk the service provider to check the areas below and confirm whether an on-site visit is suitable.\n\nNeeds a closer look\n• Loose wire ends or wiring exposed at a break or open housing\nThe view is limited.\n\nIf available, add one close-up of the affected area.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "inventory": [
+            "Central rotor assembly: hub and one broad blade visible; opposite blade position and full rotor are obscured or outside the image.",
+            "Nearby boom, joints, other rotors, blade tips and landing legs are not fully visible; aircraft symmetry cannot be assessed from this close-up.",
+            "Central housing and adjacent structural parts are visible, with surrounding components obscured by wiring and the tight view.",
+            "Several loose wire leads and plug connectors hang beside the central assembly; no broken wire ends are clearly visible."
+          ],
+          "areas": [],
+          "signs": []
+        },
+        {
+          "quality": "clear",
+          "inventory": [
+            "Center: black circular motor-like assembly mounted to a pale metal bracket; surface is scuffed.",
+            "Left and lower area: several routed cables and braided sleeves, with colored connectors visible; no obvious loose wire ends.",
+            "Surrounding structure: gray ribbed casing and black vented panel are visible; edges appear intact in this view.",
+            "Lower right: corrugated tubing and connector ends are visible."
+          ],
+          "areas": [],
+          "signs": []
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Lower area: several disconnected-looking wire connectors and cable ends are visible; no wire break is clearly shown.",
+            "Center-right: motor and circular mounting assembly are visible; no rotor blade is visible in the crop.",
+            "Left and lower areas: bundled and exposed wiring is visible; the full routing and attachment points are obscured.",
+            "Landing gear, payload, battery case, and spray hardware are not fully visible.",
+            "The image is a close-up of a disassembled assembly; other arms, rotors, and antennas are outside the frame."
+          ],
+          "areas": [
+            "propulsion"
+          ],
+          "signs": []
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "wires"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna",
+        "skid": "A bent, broken or detached landing leg or skid"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [
+          "wires"
+        ],
+        "relevant": [],
+        "gaps": [
+          "The visible cable-end connectors appear to be hanging; whether they are disconnected from their mating components is unclear.",
+          "The close-up does not show enough of the assembly to assess the full wiring routing or surrounding structure."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "specialist",
+        "task": "unknown",
+        "reason": "damage",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false,
+        "lora": {
+          "contact": "L2",
+          "repair": null,
+          "removedItem": "Unresolved",
+          "basis": "Illustrative service network",
+          "authorised": false
+        }
+      },
+      "version": 4
+    }
+  },
+  {
+    "file": "5033163/9",
+    "sha": "8b57e40f345647a88ce95278fe04aa4e587820561377a370846ac3f3ca8409e3",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Whole image",
+        "start": 1797651123.1375186,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5679,
+        "output": 206,
+        "total": 5885,
+        "reasoning": 121,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Central assembly: open housing with spring and internal components visible; a connector and wires hang loose below it.\",\"Booms, rotors, blade tips, joints, and landing legs: not visible enough to map or compare.\",\"Nearby disconnected pieces: no matching detached rotor or blade assembly is visible.\"],\"areas\":[\"airframe\"],\"signs\":[\"wires\"]}",
+        "elapsed": 6.9
+      },
+      {
+        "name": "Independent inspection",
+        "start": 1797651123.1385193,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5699,
+        "output": 282,
+        "total": 5981,
+        "reasoning": 168,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Central assembly: casing is open with internal wiring and connectors exposed; several cables hang below it.\",\"Landing assembly: spring and surrounding brackets are visible; the view is partial.\",\"Payload and spray hardware: gray components and a hose are visible, but their attachments are partly obscured.\",\"Rotors and most of the airframe: not visible; blade condition cannot be assessed.\",\"Antennas and power unit: not clearly identifiable in this view.\"],\"areas\":[\"airframe\"],\"signs\":[\"wires\"]}",
+        "elapsed": 8.51
+      },
+      {
+        "name": "Regional inspection",
+        "start": 1797651123.1375186,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 8027,
+        "output": 321,
+        "total": 8348,
+        "reasoning": 226,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Central assembly: black ribbed cylindrical component and surrounding bracket are exposed; a beige connector and black cables are visible.\",\"Lower center: red and blue insulated wires run from the ribbed component into a dark sleeve; connector ends are visible at the lower sides.\",\"Gray housing panels and nearby hardware are partially visible around the assembly; other components are obscured by the close view.\"],\"areas\":[],\"signs\":[]}",
+        "elapsed": 9.42
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797651132.5594275,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5933,
+        "output": 112,
+        "total": 6045,
+        "reasoning": 78,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"wires\"],\"relevant\":[],\"gaps\":[\"No report or reported facts were supplied.\"],\"conflict\":false}",
+        "elapsed": 4.92
+      }
+    ],
+    "answer": "Arrange a specialist inspection before flying again\n\nFirst contact — L2 · Specialist workshop\nRepair level pending inspection\n\nAsk the service provider to check the areas below and confirm whether an on-site visit is suitable.\n\nNeeds a closer look\n• Loose wire ends or wiring exposed at a break or open housing\nThe view is limited.\n\nIf available, add one close-up of the affected area.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [
+        "airframe"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "inventory": [
+            "Central assembly: open housing with spring and internal components visible; a connector and wires hang loose below it.",
+            "Booms, rotors, blade tips, joints, and landing legs: not visible enough to map or compare.",
+            "Nearby disconnected pieces: no matching detached rotor or blade assembly is visible."
+          ],
+          "areas": [
+            "airframe"
+          ],
+          "signs": [
+            "wires"
+          ]
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Central assembly: black ribbed cylindrical component and surrounding bracket are exposed; a beige connector and black cables are visible.",
+            "Lower center: red and blue insulated wires run from the ribbed component into a dark sleeve; connector ends are visible at the lower sides.",
+            "Gray housing panels and nearby hardware are partially visible around the assembly; other components are obscured by the close view."
+          ],
+          "areas": [],
+          "signs": []
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Central assembly: casing is open with internal wiring and connectors exposed; several cables hang below it.",
+            "Landing assembly: spring and surrounding brackets are visible; the view is partial.",
+            "Payload and spray hardware: gray components and a hose are visible, but their attachments are partly obscured.",
+            "Rotors and most of the airframe: not visible; blade condition cannot be assessed.",
+            "Antennas and power unit: not clearly identifiable in this view."
+          ],
+          "areas": [
+            "airframe"
+          ],
+          "signs": [
+            "wires"
+          ]
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "wires"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna",
+        "skid": "A bent, broken or detached landing leg or skid"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [
+          "wires"
+        ],
+        "relevant": [],
+        "gaps": [
+          "No report or reported facts were supplied."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "specialist",
+        "task": "unknown",
+        "reason": "damage",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false,
+        "lora": {
+          "contact": "L2",
+          "repair": null,
+          "removedItem": "Unresolved",
+          "basis": "Illustrative service network",
+          "authorised": false
+        }
+      },
+      "version": 4
+    }
+  },
+  {
+    "file": "5590064/4",
+    "sha": "3ec7291019909392573c8b236942f9f87640be016a011d234e4522d8abf2de62",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Regional inspection",
+        "start": 1797651137.8023732,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 8027,
+        "output": 305,
+        "total": 8332,
+        "reasoning": 182,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Airframe: multiple arms and propeller blades are stacked or detached in the crate; the central black arm/bracket has a jagged, irregular end.\",\"Propulsion: several motor assemblies are visible; the lower-right hub has no blade attached. Other parts are partly obscured by the tank and overlapping components.\",\"Spraying: white tank and tubing are visible; the tank surface appears intact.\",\"Battery and flight-control components: not clearly identifiable; partly obscured.\"],\"areas\":[\"airframe\",\"propulsion\"],\"signs\":[\"frame\",\"blade\"]}",
+        "elapsed": 9.83
+      },
+      {
+        "name": "Independent inspection",
+        "start": 1797651137.8023732,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5699,
+        "output": 384,
+        "total": 6083,
+        "reasoning": 261,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Inside crate: drone components are packed and overlapping; several attachments and mounting points are obscured.\",\"Airframe: a black tubular member near the tank ends in a jagged, visibly interrupted bracket.\",\"Payload: white tank is present; hoses and nearby fittings are partly obscured.\",\"Propulsion: multiple motors are visible; broad blades lie overlapped in the foreground, and other rotor attachments are obscured.\",\"Landing gear, antennas, battery and wiring: not clearly assessable in this view.\"],\"areas\":[\"airframe\"],\"signs\":[\"frame\"]}",
+        "elapsed": 10.19
+      },
+      {
+        "name": "Whole image",
+        "start": 1797651137.8023732,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5679,
+        "output": 574,
+        "total": 6253,
+        "reasoning": 358,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Central assembly: white tank and gray equipment housing visible; much of the aircraft is packed together and obscured.\",\"Upper-right rotor: motor and circular hub visible without blades; nearby propeller blades are detached and overlap other parts.\",\"Left-side rotor: motor and hub visible; blade attachment is partly obscured, with no blade clearly visible.\",\"Lower-right rotor: motor and hub visible with two overlapping blades extending leftward; blade tips have orange markings.\",\"Booms and joints: several dark tubes cross the central assembly; a tube near the tank ends at a visibly irregular, interrupted bracket. Other joints are obscured or overlapped.\",\"Landing legs: dark tubular legs are visible along the left and upper portions; their endpoints and opposite-side symmetry are partly obscured.\",\"Loose pieces: several detached blades and tubes lie across the lower part of the crate; matching attachments cannot all be identified.\",\"Antennas and sensors: not clearly visible.\"],\"areas\":[\"propulsion\",\"airframe\"],\"signs\":[\"blade\",\"frame\"]}",
+        "elapsed": 13.37
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797651151.1711574,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 6113,
+        "output": 215,
+        "total": 6328,
+        "reasoning": 172,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"blade\",\"frame\"],\"relevant\":[],\"gaps\":[\"No incident or damage details were supplied.\",\"Packed components obscure some attachments and joints.\"],\"conflict\":false}",
+        "elapsed": 9.55
+      }
+    ],
+    "answer": "Arrange a specialist inspection before flying again\n\nFirst contact — L2 · Specialist workshop\nRepair level pending inspection\n\nAsk the service provider to check the areas below and confirm whether an on-site visit is suitable.\n\nNeeds a closer look\n• A broken propeller blade or a bare blade attachment with a missing blade\n• A snapped or splintered arm or structural tube\nThe view is limited.\n\nIf available, add one close-up of the affected area.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [
+        "airframe",
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "inventory": [
+            "Central assembly: white tank and gray equipment housing visible; much of the aircraft is packed together and obscured.",
+            "Upper-right rotor: motor and circular hub visible without blades; nearby propeller blades are detached and overlap other parts.",
+            "Left-side rotor: motor and hub visible; blade attachment is partly obscured, with no blade clearly visible.",
+            "Lower-right rotor: motor and hub visible with two overlapping blades extending leftward; blade tips have orange markings.",
+            "Booms and joints: several dark tubes cross the central assembly; a tube near the tank ends at a visibly irregular, interrupted bracket. Other joints are obscured or overlapped.",
+            "Landing legs: dark tubular legs are visible along the left and upper portions; their endpoints and opposite-side symmetry are partly obscured.",
+            "Loose pieces: several detached blades and tubes lie across the lower part of the crate; matching attachments cannot all be identified.",
+            "Antennas and sensors: not clearly visible."
+          ],
+          "areas": [
+            "airframe",
+            "propulsion"
+          ],
+          "signs": [
+            "blade",
+            "frame"
+          ]
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Airframe: multiple arms and propeller blades are stacked or detached in the crate; the central black arm/bracket has a jagged, irregular end.",
+            "Propulsion: several motor assemblies are visible; the lower-right hub has no blade attached. Other parts are partly obscured by the tank and overlapping components.",
+            "Spraying: white tank and tubing are visible; the tank surface appears intact.",
+            "Battery and flight-control components: not clearly identifiable; partly obscured."
+          ],
+          "areas": [
+            "airframe",
+            "propulsion"
+          ],
+          "signs": [
+            "blade",
+            "frame"
+          ]
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Inside crate: drone components are packed and overlapping; several attachments and mounting points are obscured.",
+            "Airframe: a black tubular member near the tank ends in a jagged, visibly interrupted bracket.",
+            "Payload: white tank is present; hoses and nearby fittings are partly obscured.",
+            "Propulsion: multiple motors are visible; broad blades lie overlapped in the foreground, and other rotor attachments are obscured.",
+            "Landing gear, antennas, battery and wiring: not clearly assessable in this view."
+          ],
+          "areas": [
+            "airframe"
+          ],
+          "signs": [
+            "frame"
+          ]
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "blade",
+        "frame"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna",
+        "skid": "A bent, broken or detached landing leg or skid"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [
+          "blade",
+          "frame"
+        ],
+        "relevant": [],
+        "gaps": [
+          "No incident or damage details were supplied.",
+          "Packed components obscure some attachments and joints."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "specialist",
+        "task": "unknown",
+        "reason": "damage",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false,
+        "lora": {
+          "contact": "L2",
+          "repair": null,
+          "removedItem": "Unresolved",
+          "basis": "Illustrative service network",
+          "authorised": false
+        }
+      },
+      "version": 4
+    }
+  },
+  {
+    "file": "6174988/5",
+    "sha": "8f205c223738f6272553b1f337ff8706efc0d24c6627130c55379d65be194e69",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Regional inspection",
+        "start": 1797651160.9571986,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5280,
+        "output": 382,
+        "total": 5662,
+        "reasoning": 258,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Airframe: central frame and arms are visible; no clear break is apparent.\",\"Propulsion: two upper motor areas have visible propeller blades; blades are not visible at the lower-left and lower-right motor areas.\",\"Spraying: white tank is mounted beneath the frame; hoses and fittings are partly obscured.\",\"Landing gear: two legs and feet are visible; no clear deformation is apparent.\",\"Flight control: wiring and components around the central frame are partly obscured; image detail is limited.\"],\"areas\":[\"propulsion\"],\"signs\":[\"blade\"]}",
+        "elapsed": 9.36
+      },
+      {
+        "name": "Independent inspection",
+        "start": 1797651160.9571986,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4874,
+        "output": 390,
+        "total": 5264,
+        "reasoning": 234,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Ground: no loose drone parts clearly distinguishable; image resolution limits inspection.\",\"Airframe: central frame and arms appear assembled; several arm ends and attachments are obscured or low-detail.\",\"Landing gear: two legs visible, apparently attached and not visibly bent.\",\"Payload: white tank appears attached; no visible leakage.\",\"Antennas and power: central components are visible but too indistinct to assess; battery condition is not clear.\",\"Spray system and wires: hardware and wiring are partly obscured; no clear break or loose wire end visible.\",\"Rotors: blades at several motor ends appear folded or overlapping; some blade details are obscured, with no definite bare attachment visible.\"],\"areas\":[],\"signs\":[]}",
+        "elapsed": 9.67
+      },
+      {
+        "name": "Whole image",
+        "start": 1797651160.9571986,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4854,
+        "output": 429,
+        "total": 5283,
+        "reasoning": 242,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Upper-left rotor: motor and overlapping/folded dark blades visible; blade tips partly obscured.\",\"Upper-right rotor: motor and overlapping/folded dark blades visible; blade tips partly obscured.\",\"Lower-left rotor: assembly partly cropped at the image edge; red motor housing visible, blades not clearly resolved.\",\"Lower-right rotor: assembly partly cropped at the image edge; dark housing visible, blades not clearly resolved.\",\"Booms and joints: four arms extend from the central frame; visible joints and arm sections show no clear interruption or distortion.\",\"Landing legs: two black legs visible beneath the frame, standing on the ground.\",\"Central assembly: frame, dark upper housing and white tank with red cap visible; no detached pieces apparent.\",\"Opposite-side components are not fully visible because the image is cropped and some rotor details are obscured.\"],\"areas\":[],\"signs\":[]}",
+        "elapsed": 10.22
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797651171.18117,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5289,
+        "output": 163,
+        "total": 5452,
+        "reasoning": 113,
+        "cached": 4224,
+        "answer": "{\"visible\":[],\"relevant\":[],\"gaps\":[\"The image is low-resolution, and some rotor and blade details are obscured or cropped.\",\"No report details or source rules were supplied.\"],\"conflict\":false}",
+        "elapsed": 5.45
+      }
+    ],
+    "answer": "Arrange a specialist inspection before flying again\n\nFirst contact — L2 · Specialist workshop\nRepair level pending inspection\n\nAsk the service provider to check the areas below and confirm whether an on-site visit is suitable.\n\nNeeds a closer look\n• A broken propeller blade or a bare blade attachment with a missing blade\nThe view is limited.\n\nIf available, add one close-up of the affected area.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "inventory": [
+            "Upper-left rotor: motor and overlapping/folded dark blades visible; blade tips partly obscured.",
+            "Upper-right rotor: motor and overlapping/folded dark blades visible; blade tips partly obscured.",
+            "Lower-left rotor: assembly partly cropped at the image edge; red motor housing visible, blades not clearly resolved.",
+            "Lower-right rotor: assembly partly cropped at the image edge; dark housing visible, blades not clearly resolved.",
+            "Booms and joints: four arms extend from the central frame; visible joints and arm sections show no clear interruption or distortion.",
+            "Landing legs: two black legs visible beneath the frame, standing on the ground.",
+            "Central assembly: frame, dark upper housing and white tank with red cap visible; no detached pieces apparent.",
+            "Opposite-side components are not fully visible because the image is cropped and some rotor details are obscured."
+          ],
+          "areas": [],
+          "signs": []
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Airframe: central frame and arms are visible; no clear break is apparent.",
+            "Propulsion: two upper motor areas have visible propeller blades; blades are not visible at the lower-left and lower-right motor areas.",
+            "Spraying: white tank is mounted beneath the frame; hoses and fittings are partly obscured.",
+            "Landing gear: two legs and feet are visible; no clear deformation is apparent.",
+            "Flight control: wiring and components around the central frame are partly obscured; image detail is limited."
+          ],
+          "areas": [
+            "propulsion"
+          ],
+          "signs": [
+            "blade"
+          ]
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Ground: no loose drone parts clearly distinguishable; image resolution limits inspection.",
+            "Airframe: central frame and arms appear assembled; several arm ends and attachments are obscured or low-detail.",
+            "Landing gear: two legs visible, apparently attached and not visibly bent.",
+            "Payload: white tank appears attached; no visible leakage.",
+            "Antennas and power: central components are visible but too indistinct to assess; battery condition is not clear.",
+            "Spray system and wires: hardware and wiring are partly obscured; no clear break or loose wire end visible.",
+            "Rotors: blades at several motor ends appear folded or overlapping; some blade details are obscured, with no definite bare attachment visible."
+          ],
+          "areas": [],
+          "signs": []
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "blade"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna",
+        "skid": "A bent, broken or detached landing leg or skid"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [],
+        "relevant": [],
+        "gaps": [
+          "The image is low-resolution, and some rotor and blade details are obscured or cropped.",
+          "No report details or source rules were supplied."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "specialist",
+        "task": "unknown",
+        "reason": "damage",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false,
+        "lora": {
+          "contact": "L2",
+          "repair": null,
+          "removedItem": "Unresolved",
+          "basis": "Illustrative service network",
+          "authorised": false
+        }
+      },
+      "version": 4
+    }
+  },
+  {
+    "file": "6173667/2",
+    "sha": "ebb20dad6d92e5de9453f5bb73e4c264d2127342368c42a87ac4dd43183a190c",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Regional inspection",
+        "start": 1797651176.9074013,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 8027,
+        "output": 291,
+        "total": 8318,
+        "reasoning": 174,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Central propulsion housing: dark foam-like outer surface with extensive visible cracking and fissures.\",\"Visible white propeller blade: broad blade appears continuous; other blade outlines are obscured.\",\"Arm and ribbed connector at left: visible sections appear continuous; attachment area is partly obscured.\",\"White tank, tubing and spray fittings behind the arm: partly visible, with no clear break discernible.\",\"Right-side motor assembly: housing visible; lower attachment is partly obscured.\"],\"areas\":[\"airframe\"],\"signs\":[\"cover\"]}",
+        "elapsed": 8.99
+      },
+      {
+        "name": "Independent inspection",
+        "start": 1797651176.9074013,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5699,
+        "output": 360,
+        "total": 6059,
+        "reasoning": 215,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"inventory\":[\"Ground: gravel visible; no detached components clearly identifiable.\",\"Airframe: white structural members and visible arm appear continuous; no obvious deformation.\",\"Landing gear: white skids visible and appear continuous.\",\"Payload: white tank and attached dark fittings visible; no obvious break.\",\"Spray system and wires: tubing and wiring are partly visible, with some areas obscured; no loose wire ends clearly visible.\",\"Antennas: none clearly identifiable.\",\"Propulsion: visible propeller blade appears intact; other rotors are obscured.\",\"Motor housing: large dark foam-covered housing has a heavily cracked, rough surface.\"],\"areas\":[\"airframe\"],\"signs\":[\"cover\"]}",
+        "elapsed": 9.86
+      },
+      {
+        "name": "Whole image",
+        "start": 1797651176.9064004,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5679,
+        "output": 425,
+        "total": 6104,
+        "reasoning": 304,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"inventory\":[\"Foreground rotor: one pale blade crosses the upper left and appears continuous; rotor hub is partly obscured by a large dark, heavily cracked and crumbling-looking housing.\",\"Foreground boom: ribbed arm extends left from the housing; its visible section appears continuous.\",\"Right-side rotor assembly: motor and hub are visible; blade tips are outside the frame.\",\"Other booms, joints, landing legs, and central assembly are mostly obscured or cropped; no disconnected pieces are clearly visible.\"],\"areas\":[\"propulsion\"],\"signs\":[\"cover\"]}",
+        "elapsed": 12.56
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797651189.470738,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 6027,
+        "output": 148,
+        "total": 6175,
+        "reasoning": 86,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"cover\"],\"relevant\":[],\"gaps\":[\"The housing’s cracked surface is visible, but whether it is a casing or a foam-like outer covering is unclear.\",\"Other components and attachment points are partly obscured or outside the frame.\"],\"conflict\":false}",
+        "elapsed": 5.89
+      }
+    ],
+    "answer": "Arrange a specialist inspection before flying again\n\nFirst contact — L2 · Specialist workshop\nRepair level pending inspection\n\nAsk the service provider to check the areas below and confirm whether an on-site visit is suitable.\n\nNeeds a closer look\n• A cracked, torn or broken casing or tank\nThe view is limited.\n\nIf available, add one close-up of the affected area.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [
+        "airframe",
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "inventory": [
+            "Foreground rotor: one pale blade crosses the upper left and appears continuous; rotor hub is partly obscured by a large dark, heavily cracked and crumbling-looking housing.",
+            "Foreground boom: ribbed arm extends left from the housing; its visible section appears continuous.",
+            "Right-side rotor assembly: motor and hub are visible; blade tips are outside the frame.",
+            "Other booms, joints, landing legs, and central assembly are mostly obscured or cropped; no disconnected pieces are clearly visible."
+          ],
+          "areas": [
+            "propulsion"
+          ],
+          "signs": [
+            "cover"
+          ]
+        },
+        {
+          "quality": "limited",
+          "inventory": [
+            "Central propulsion housing: dark foam-like outer surface with extensive visible cracking and fissures.",
+            "Visible white propeller blade: broad blade appears continuous; other blade outlines are obscured.",
+            "Arm and ribbed connector at left: visible sections appear continuous; attachment area is partly obscured.",
+            "White tank, tubing and spray fittings behind the arm: partly visible, with no clear break discernible.",
+            "Right-side motor assembly: housing visible; lower attachment is partly obscured."
+          ],
+          "areas": [
+            "airframe"
+          ],
+          "signs": [
+            "cover"
+          ]
+        },
+        {
+          "quality": "clear",
+          "inventory": [
+            "Ground: gravel visible; no detached components clearly identifiable.",
+            "Airframe: white structural members and visible arm appear continuous; no obvious deformation.",
+            "Landing gear: white skids visible and appear continuous.",
+            "Payload: white tank and attached dark fittings visible; no obvious break.",
+            "Spray system and wires: tubing and wiring are partly visible, with some areas obscured; no loose wire ends clearly visible.",
+            "Antennas: none clearly identifiable.",
+            "Propulsion: visible propeller blade appears intact; other rotors are obscured.",
+            "Motor housing: large dark foam-covered housing has a heavily cracked, rough surface."
+          ],
+          "areas": [
+            "airframe"
+          ],
+          "signs": [
+            "cover"
+          ]
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "cover"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna",
+        "skid": "A bent, broken or detached landing leg or skid"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [
+          "cover"
+        ],
+        "relevant": [],
+        "gaps": [
+          "The housing’s cracked surface is visible, but whether it is a casing or a foam-like outer covering is unclear.",
+          "Other components and attachment points are partly obscured or outside the frame."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "specialist",
+        "task": "unknown",
+        "reason": "damage",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false,
+        "lora": {
+          "contact": "L2",
+          "repair": null,
+          "removedItem": "Unresolved",
+          "basis": "Illustrative service network",
+          "authorised": false
+        }
+      },
+      "version": 4
+    }
+  }
+]

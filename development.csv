@@ -1,0 +1,16 @@
+﻿case,variation,expected prefix,actual,field h,workshop h,pass
+tube,Base,Field,Field has the earlier supported restoration time,2.0,4.0,True
+tube,Slow delivery,Workshop,Workshop has the earlier supported restoration time,6.0,4.0,True
+tube,Tie,Equal,Equal times • Field preferred by scenario tie policy,4.0,4.0,True
+tube,No ETA,Workshop is the only,Workshop is the only timed option. No comparative ranking.,,4.0,True
+tube,No permission,Workshop is the only,Workshop is the only timed option. No comparative ranking.,,4.0,True
+tube,Low flow only,Review required,Review required,,,True
+tube,Conflicting evidence,Review required,Review required,,,True
+tube,No times,Eligible alternatives,Eligible alternatives remain unranked,,,True
+fc,Missing software,Workshop is the only,Workshop is the only timed option. No comparative ranking.,,4.0,True
+fc,Missing qualification,Workshop is the only,Workshop is the only timed option. No comparative ranking.,,4.0,True
+fc,Unknown transfer,Review required,Review required,,,True
+fc,Neither eligible,No verified,No verified eligible option,,,True
+fc,Parallel wait,Workshop,Workshop has the earlier supported restoration time,7.0,4.0,True
+battery,Reported damage,Stop using,Stop using the battery immediately. Contact XAG or its after-sales service centre.,,,True
+battery,Unclear evidence,Review required,Review required,,,True

@@ -1,0 +1,318 @@
+[
+  {
+    "file": "sources/N110AG/bf8724f4-241f-46bf-adea-fae22a3c5205_largesize.jpg",
+    "scriptedCaption": "我的 XAG P100 Pro 撞到障礙物，機臂看起來彎了。",
+    "answer": "再次飛行前，請安排專業檢查\n\n待查位置 · 機臂\n\n請服務商檢查以下位置，並確認能否安排現場檢查。\n\n需要進一步檢查\n• 馬達或支架可能移位或破裂\n• 可能有鬆脫或外露的電線\n相片提供的視野有限。\n\n此為初步建議，並非飛行許可。",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Text extraction",
+        "status": "Received",
+        "elapsed": 23.05
+      },
+      {
+        "name": "Whole image",
+        "status": "Received",
+        "elapsed": 23.67
+      },
+      {
+        "name": "Edges and wiring",
+        "status": "Received",
+        "elapsed": 24.09
+      },
+      {
+        "name": "Evidence critique",
+        "status": "Received",
+        "elapsed": 6.56
+      }
+    ],
+    "state": {
+      "component": "arm",
+      "model": "P100 Pro",
+      "finding": "Unknown"
+    },
+    "agreed": [],
+    "review": [
+      "motor",
+      "wires"
+    ],
+    "errors": [],
+    "recommendation": {
+      "route": "specialist",
+      "task": "arm",
+      "reason": "damage",
+      "profiles": {
+        "version": "1.0",
+        "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+        "profiles": {
+          "field": {
+            "provider": "Mobile service team",
+            "capabilities": [
+              "tube",
+              "sprinkler",
+              "hose"
+            ],
+            "permission": "Yes",
+            "licence": "Yes",
+            "skills": "Yes",
+            "supervision": "Yes",
+            "tools": "Yes",
+            "software": "No",
+            "parts": "Yes",
+            "travel": 0,
+            "queue": 0,
+            "supply": 1,
+            "work": 1
+          },
+          "workshop": {
+            "provider": "Specialist workshop",
+            "capabilities": [
+              "tube",
+              "sprinkler",
+              "hose",
+              "fc",
+              "inspection"
+            ],
+            "permission": "Yes",
+            "licence": "Yes",
+            "skills": "Yes",
+            "supervision": "Yes",
+            "tools": "Yes",
+            "software": "Yes",
+            "parts": "Yes",
+            "travel": 2,
+            "queue": 1,
+            "supply": 0,
+            "work": 1
+          },
+          "support": {
+            "provider": "Manufacturer or authorised service centre",
+            "capabilities": [
+              "battery",
+              "referral"
+            ],
+            "role": "Referral only. No repair authority or completion time inferred."
+          }
+        }
+      },
+      "comparison": {},
+      "sourceIds": [
+        "ARM-01",
+        "MNT-01"
+      ],
+      "authorised": false
+    }
+  },
+  {
+    "file": "sources/6173667/7.jpg",
+    "scriptedCaption": "This is a DJI T40 after a crash.",
+    "answer": "Contact manufacturer support\n\nIf parts are damaged, contact DJI Support or an authorised dealer. Do not attempt repairs yourself.\n\nNeeds a closer look\n• A broken propeller blade or a bare blade attachment with a missing blade\n• A cracked, torn or broken casing or tank\n• A snapped or splintered arm or structural tube\n• A displaced motor or fractured motor mount\n• Loose wire ends or wiring exposed at a break or open housing\nThe view is limited.\n\nThis is a preliminary recommendation, not flight clearance.",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Text extraction",
+        "status": "Received",
+        "elapsed": 3.16
+      },
+      {
+        "name": "Whole image",
+        "status": "Received",
+        "elapsed": 6.86
+      },
+      {
+        "name": "Edges and wiring",
+        "status": "Received",
+        "elapsed": 8.56
+      },
+      {
+        "name": "Evidence critique",
+        "status": "Received",
+        "elapsed": 8.8
+      }
+    ],
+    "state": {
+      "model": "T40"
+    },
+    "agreed": [],
+    "review": [
+      "blade",
+      "cover",
+      "frame",
+      "motor",
+      "wires"
+    ],
+    "errors": [],
+    "recommendation": {
+      "route": "support",
+      "task": "unknown",
+      "reason": "dji",
+      "profiles": {
+        "version": "1.0",
+        "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+        "profiles": {
+          "field": {
+            "provider": "Mobile service team",
+            "capabilities": [
+              "tube",
+              "sprinkler",
+              "hose"
+            ],
+            "permission": "Yes",
+            "licence": "Yes",
+            "skills": "Yes",
+            "supervision": "Yes",
+            "tools": "Yes",
+            "software": "No",
+            "parts": "Yes",
+            "travel": 0,
+            "queue": 0,
+            "supply": 1,
+            "work": 1
+          },
+          "workshop": {
+            "provider": "Specialist workshop",
+            "capabilities": [
+              "tube",
+              "sprinkler",
+              "hose",
+              "fc",
+              "inspection"
+            ],
+            "permission": "Yes",
+            "licence": "Yes",
+            "skills": "Yes",
+            "supervision": "Yes",
+            "tools": "Yes",
+            "software": "Yes",
+            "parts": "Yes",
+            "travel": 2,
+            "queue": 1,
+            "supply": 0,
+            "work": 1
+          },
+          "support": {
+            "provider": "Manufacturer or authorised service centre",
+            "capabilities": [
+              "battery",
+              "referral"
+            ],
+            "role": "Referral only. No repair authority or completion time inferred."
+          }
+        }
+      },
+      "comparison": {},
+      "sourceIds": [
+        "T40-CHECK"
+      ],
+      "authorised": false
+    }
+  },
+  {
+    "file": null,
+    "scriptedCaption": "My XAG P100 Pro tubing has elongated due to exposure to potent chemicals. Inspection confirmed this.",
+    "answer": "Ask about on-site service\n\nReported area · tubing\n\nAsk about replacing the affected tubing if chemical deformation is confirmed.\n\nExample only · 2 hours under assumed conditions. Confirm actual availability and approval with the provider.\n\nThis is a preliminary recommendation, not flight clearance.",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Text extraction",
+        "status": "Received",
+        "elapsed": 4.16
+      },
+      {
+        "name": "Evidence critique",
+        "status": "Received",
+        "elapsed": 6.25
+      }
+    ],
+    "state": {
+      "component": "tube",
+      "model": "P100 Pro",
+      "shape": "Yes",
+      "cause": "Yes"
+    },
+    "agreed": [],
+    "review": [],
+    "errors": [],
+    "recommendation": {
+      "route": "field",
+      "task": "tube",
+      "reason": "scenario",
+      "profiles": {
+        "version": "1.0",
+        "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+        "profiles": {
+          "field": {
+            "provider": "Mobile service team",
+            "capabilities": [
+              "tube",
+              "sprinkler",
+              "hose"
+            ],
+            "permission": "Yes",
+            "licence": "Yes",
+            "skills": "Yes",
+            "supervision": "Yes",
+            "tools": "Yes",
+            "software": "No",
+            "parts": "Yes",
+            "travel": 0,
+            "queue": 0,
+            "supply": 1,
+            "work": 1
+          },
+          "workshop": {
+            "provider": "Specialist workshop",
+            "capabilities": [
+              "tube",
+              "sprinkler",
+              "hose",
+              "fc",
+              "inspection"
+            ],
+            "permission": "Yes",
+            "licence": "Yes",
+            "skills": "Yes",
+            "supervision": "Yes",
+            "tools": "Yes",
+            "software": "Yes",
+            "parts": "Yes",
+            "travel": 2,
+            "queue": 1,
+            "supply": 0,
+            "work": 1
+          },
+          "support": {
+            "provider": "Manufacturer or authorised service centre",
+            "capabilities": [
+              "battery",
+              "referral"
+            ],
+            "role": "Referral only. No repair authority or completion time inferred."
+          }
+        }
+      },
+      "comparison": {
+        "field": {
+          "provider": "Mobile service team",
+          "hours": 2,
+          "reasons": [],
+          "status": "Feasible but delayed"
+        },
+        "workshop": {
+          "provider": "Specialist workshop",
+          "hours": 4,
+          "reasons": [],
+          "status": "Feasible but delayed"
+        }
+      },
+      "sourceIds": [
+        "TUB-01"
+      ],
+      "authorised": false,
+      "hours": 2
+    }
+  }
+]

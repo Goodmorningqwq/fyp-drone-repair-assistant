@@ -1,0 +1,489 @@
+{
+ "version": "1.0",
+ "basis": "Finding and quotation come from the manual. Repair level is a project assumption, not a manufacturer classification.",
+ "support": {
+  "P100 Pro": {
+   "independent": {
+    "doc": "pro",
+    "page": 12,
+    "printed": "12",
+    "quote": "Under no circumstances should one attempt to repair the aircraft independently."
+   },
+   "parts": {
+    "doc": "pro",
+    "page": 16,
+    "printed": "16",
+    "quote": "the use of third-party parts or accessories in the maintenance, repair, or operation of your XAG aircraft may lead to the immediate voiding of your warranty"
+   }
+  }
+ },
+ "rules": [
+  {
+   "id": "battery",
+   "signs": [
+    "swelling",
+    "leak"
+   ],
+   "components": [
+    "battery"
+   ],
+   "level": "L3",
+   "finding": [
+    "Battery is swollen, leaking, bent or damaged",
+    "電池脹起、漏液、變形或損壞"
+   ],
+   "do": [
+    "Stop using the battery now and don’t open it. Contact XAG or its service centre.",
+    "立即停用電池，切勿拆開，並聯絡極飛或其售後服務中心。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 66,
+     "printed": "66",
+     "quote": "DO NOT use Batteries with abnormal conditions such as swollen, leaking, or deformed batteries."
+    },
+    "P100": {
+     "doc": "p100",
+     "page": 18,
+     "printed": "15",
+     "quote": "Please stop using the battery swollen, leaking, deformed or with appearance damage immediately"
+    }
+   }
+  },
+  {
+   "id": "propeller",
+   "signs": [
+    "blade"
+   ],
+   "components": [
+    "prop",
+    "blade"
+   ],
+   "level": "L2",
+   "finding": [
+    "Propeller is cracked, chipped, bent or broken",
+    "螺旋槳有裂紋、缺口、彎曲或斷裂"
+   ],
+   "do": [
+    "Have the propeller checked and replaced if the damage is confirmed.",
+    "安排檢查螺旋槳，確認損壞後更換。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 169,
+     "printed": "169",
+     "quote": "Ensure the Propeller is free from damage, cracks, softening, or deformation."
+    },
+    "P100": {
+     "doc": "p100",
+     "page": 28,
+     "printed": "25",
+     "quote": "Check by sight if propeller clamps are cracked or deformed and if the blades are loosening, damaged, bent out of shape or softened."
+    }
+   }
+  },
+  {
+   "id": "clamp",
+   "signs": [
+    "blade"
+   ],
+   "components": [
+    "clamp"
+   ],
+   "level": "L2",
+   "finding": [
+    "The part holding the propeller is cracked or bent",
+    "固定螺旋槳的零件有裂紋或彎曲"
+   ],
+   "do": [
+    "Have the propeller clamp checked.",
+    "安排檢查槳夾。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 169,
+     "printed": "169",
+     "quote": "Ensure the Clamp is free from damage, cracks, or deformation."
+    },
+    "P100": {
+     "doc": "p100",
+     "page": 28,
+     "printed": "25",
+     "quote": "Check by sight if propeller clamps are cracked or deformed and if the blades are loosening, damaged, bent out of shape or softened."
+    }
+   }
+  },
+  {
+   "id": "motor",
+   "signs": [
+    "motor"
+   ],
+   "components": [
+    "mount"
+   ],
+   "level": "L2",
+   "finding": [
+    "Motor is loose, cracked or out of place",
+    "馬達鬆動、有裂紋或移位"
+   ],
+   "do": [
+    "Have the motor and its mount checked.",
+    "安排檢查馬達及支架。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 166,
+     "printed": "166",
+     "quote": "Ensure the Motor Brackets are free from deformations or damages."
+    },
+    "P100": {
+     "doc": "p100",
+     "page": 28,
+     "printed": "25",
+     "quote": "Gently rock the motors and see if they are firmly fixed on the motor mounts."
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "signs": [
+    "frame"
+   ],
+   "components": [
+    "arm",
+    "tail"
+   ],
+   "level": "L2",
+   "finding": [
+    "Arm is bent, cracked or broken",
+    "機臂彎曲、有裂紋或斷裂"
+   ],
+   "do": [
+    "Have the arm checked.",
+    "安排檢查機臂。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 166,
+     "printed": "166",
+     "quote": "Ensure the Arms are free from damages or deformation."
+    },
+    "P100": {
+     "doc": "p100",
+     "page": 27,
+     "printed": "24",
+     "quote": "if the arms are bent and twisted"
+    }
+   }
+  },
+  {
+   "id": "body",
+   "signs": [
+    "cover"
+   ],
+   "components": [],
+   "level": "L2",
+   "finding": [
+    "Body shell is cracked or dented",
+    "機身外殼有裂紋或凹陷"
+   ],
+   "do": [
+    "Have the body checked.",
+    "安排檢查機身。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 166,
+     "printed": "166",
+     "quote": "Ensure the Main Fuselages are intact, free from cracks or dents"
+    },
+    "P100": {
+     "doc": "p100",
+     "page": 27,
+     "printed": "24",
+     "quote": "Check breakages and cracks on the airframe and components."
+    }
+   }
+  },
+  {
+   "id": "cable",
+   "signs": [
+    "wires"
+   ],
+   "components": [],
+   "level": "L2",
+   "finding": [
+    "A wire is cut or damaged",
+    "電線斷裂或破損"
+   ],
+   "do": [
+    "Have the cable checked.",
+    "安排檢查電線。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 167,
+     "printed": "167",
+     "quote": "Ensure the Cables are free from damage, fraying, or kinks."
+    }
+   }
+  },
+  {
+   "id": "antenna",
+   "signs": [
+    "sensor"
+   ],
+   "components": [],
+   "level": "L2",
+   "finding": [
+    "Antenna is broken or loose",
+    "天線破損或鬆動"
+   ],
+   "do": [
+    "Have the antenna checked.",
+    "安排檢查天線。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 168,
+     "printed": "168",
+     "quote": "Ensure the Antennas are free from physical damage and securely mounted."
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "signs": [
+    "spray"
+   ],
+   "components": [
+    "tube"
+   ],
+   "level": "L1",
+   "finding": [
+    "Spray tube is stretched, swollen or out of shape",
+    "噴藥管伸長、脹起或變形"
+   ],
+   "do": [
+    "Have the tube checked and replaced if the manual’s condition is confirmed.",
+    "安排檢查管道，確認符合手冊所述情況後更換。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 167,
+     "printed": "167",
+     "quote": "If the tubing has expanded or elongated due to the effects of potent chemicals, replace it"
+    },
+    "P100": {
+     "doc": "p100",
+     "page": 29,
+     "printed": "26",
+     "quote": "Replace them in time if they shrivel, lose their elasticity or are out of shape."
+    }
+   }
+  },
+  {
+   "id": "hose",
+   "signs": [
+    "spray"
+   ],
+   "components": [
+    "hose"
+   ],
+   "level": "L1",
+   "finding": [
+    "Hose connector is damaged",
+    "喉管接頭損壞"
+   ],
+   "do": [
+    "Have the connector replaced.",
+    "安排更換接頭。"
+   ],
+   "sources": {
+    "P100": {
+     "doc": "service",
+     "page": 628,
+     "printed": "15-6",
+     "quote": "If damaged, replace them immediately, or air will enter the hoses and cause malfunctioning."
+    }
+   }
+  },
+  {
+   "id": "pump",
+   "signs": [
+    "spray"
+   ],
+   "components": [
+    "pump"
+   ],
+   "level": "L2",
+   "finding": [
+    "Pump is cracked or damaged",
+    "水泵有裂紋或損壞"
+   ],
+   "do": [
+    "Have the pump checked before spraying again.",
+    "再次噴灑前，請安排檢查水泵。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 170,
+     "printed": "170",
+     "quote": "Ensure the pump's housing is free from cracks or damage."
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "signs": [
+    "spray"
+   ],
+   "components": [
+    "disc"
+   ],
+   "level": "L2",
+   "finding": [
+    "Spinning disc on the nozzle is worn, cracked or bent",
+    "噴頭的轉盤磨損、有裂紋或彎曲"
+   ],
+   "do": [
+    "Have the nozzle disc checked before spraying again.",
+    "再次噴灑前，請安排檢查噴盤。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 170,
+     "printed": "170",
+     "quote": "Check for any signs of wear, cracks, or deformations that might affect the spray pattern."
+    }
+   }
+  },
+  {
+   "id": "rod",
+   "signs": [
+    "spray"
+   ],
+   "components": [
+    "rod"
+   ],
+   "level": "L2",
+   "finding": [
+    "Rod holding the nozzle is bent or damaged",
+    "連接噴頭的長桿彎曲或損壞"
+   ],
+   "do": [
+    "Have the nozzle rod checked before spraying again.",
+    "再次噴灑前，請安排檢查延長桿。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 170,
+     "printed": "170",
+     "quote": "Inspect the Extension Rod for straightness and ensure it's free from bends, dents, or damage."
+    }
+   }
+  },
+  {
+   "id": "nozzle",
+   "signs": [
+    "spray"
+   ],
+   "components": [
+    "sprinkler"
+   ],
+   "level": "care",
+   "finding": [
+    "Nozzle is dirty or blocked",
+    "噴頭骯髒或堵塞"
+   ],
+   "do": [
+    "Rinse the nozzle with soapy water, then test the spray in the app.",
+    "用肥皂水沖洗噴頭，再於應用程式測試噴灑效果。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 170,
+     "printed": "170",
+     "quote": "Use a mixture of soapy water to thoroughly rinse through the nozzle"
+    }
+   }
+  },
+  {
+   "id": "flow",
+   "signs": [
+    "spray"
+   ],
+   "components": [
+    "tube",
+    "pump",
+    "sprinkler"
+   ],
+   "level": "care",
+   "finding": [
+    "Little or no spray, but nothing looks damaged",
+    "噴水很少或沒有噴水，但看不到損壞"
+   ],
+   "do": [
+    "Check the tube’s shape first. Low flow alone is not enough reason to replace it. If it stays low, ask for an inspection.",
+    "先檢查管道有否變形。單憑流量偏低，不足以決定更換。如問題持續，請安排檢查。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "pro",
+     "page": 167,
+     "printed": "167",
+     "quote": "Ensure the Tubing retains its original shape and elasticity."
+    },
+    "P100": {
+     "doc": "p100",
+     "page": 29,
+     "printed": "26",
+     "quote": "In case the health index remains unusual after calibration, check whether the peristaltic pump tubes or spray tubes are in good condition."
+    }
+   }
+  },
+  {
+   "id": "controller",
+   "signs": [],
+   "components": [
+    "fc"
+   ],
+   "level": "L2",
+   "finding": [
+    "Fitting a flight computer from another drone model",
+    "換上另一機型的飛行控制器"
+   ],
+   "do": [
+    "Choose a workshop with the right configuration software and staff trained to use it.",
+    "選擇具備適用設定軟件及受訓人員的維修中心。"
+   ],
+   "sources": {
+    "P100 Pro": {
+     "doc": "service",
+     "page": 606,
+     "printed": "14-55",
+     "quote": "This operation is required only when replacing FC of different drone"
+    },
+    "P100": {
+     "doc": "service",
+     "page": 606,
+     "printed": "14-55",
+     "quote": "This operation is required only when replacing FC of different drone"
+    }
+   }
+  }
+ ]
+}

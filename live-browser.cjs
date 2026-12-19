@@ -1,0 +1,25 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+if(!process.argv.includes('--live'))throw Error('Include --live for one gateway call')
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome'})
+ try{
+ const p=await b.newPage()
+ await p.goto('http://127.0.0.1:8765/technician')
+ await p.waitForSelector('#steps li')
+ await p.fill('#notes','My P100 Pro needs an X4 PRO flight controller transferred from a different model. Support has confirmed target configuration is required.')
+ await p.check('#consent')
+ const pending=p.waitForResponse(r=>r.url().endsWith('/suggest'),{timeout:190000})
+ await p.click('#ai')
+ const r=await pending
+ assert.equal(r.status(),200)
+ console.log((await r.json()).state)
+ await p.waitForSelector('#transfer',{timeout:5000})
+ assert.equal(await p.inputValue('#model'),'P100 Pro')
+ assert.equal(await p.inputValue('#transfer'),'Yes')
+ assert.equal(await p.inputValue('#config'),'Yes')
+ assert.equal(await p.inputValue('#scope'),'Unknown')
+ assert.equal(await p.inputValue('#Fieldpermission'),'Unknown')
+ assert.equal(await p.isChecked('#confirmed'),false)
+ console.log('Live single-request handoff passed')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

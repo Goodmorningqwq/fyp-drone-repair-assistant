@@ -1,0 +1,993 @@
+[
+  {
+    "name": "6173667/7",
+    "sha256": "f134a7c9a94fcd93b3474b310b42cfbda78431d996f10570ae19051bb29fbb1d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": {
+      "Whole image": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5572,
+        "output": 223,
+        "total": 5795,
+        "reasoning": 187,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[\"frame\",\"cover\",\"wires\",\"blade\"],\"areas\":[\"airframe\",\"propulsion\",\"flight control\"]}",
+        "seconds": 9.28
+      },
+      "Edges and wiring": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5584,
+        "output": 219,
+        "total": 5803,
+        "reasoning": 186,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"signs\":[\"frame\",\"cover\",\"wires\",\"blade\"],\"areas\":[\"airframe\",\"propulsion\"]}",
+        "seconds": 9.2
+      },
+      "Evidence critique": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5739,
+        "output": 335,
+        "total": 6074,
+        "reasoning": 274,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"blade\",\"cover\",\"frame\",\"wires\"],\"relevant\":[],\"gaps\":[\"The right-side propeller blade may be absent or simply out of view.\",\"The tank edge damage is difficult to distinguish from a seam or shadow.\"],\"conflict\":false}",
+        "seconds": 11.98
+      }
+    },
+    "result": {
+      "state": {
+        "model": "T40"
+      },
+      "component": "unknown",
+      "areas": [
+        "airframe",
+        "flight control",
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "signs": [
+            "blade",
+            "cover",
+            "frame",
+            "wires"
+          ],
+          "areas": [
+            "airframe",
+            "flight control",
+            "propulsion"
+          ]
+        },
+        {
+          "quality": "clear",
+          "signs": [
+            "blade",
+            "cover",
+            "frame",
+            "wires"
+          ],
+          "areas": [
+            "airframe",
+            "propulsion"
+          ]
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "blade",
+        "cover",
+        "frame",
+        "wires"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [
+        {
+          "rule": "T40-CHECK",
+          "document": "DJI AGRAS T40/T20 P Flight Manual v1.4 \u2022 July 2023",
+          "doc": "t40",
+          "page": 63,
+          "printed": "61",
+          "quote": "DO NOT attempt to repair the aircraft if any parts are damaged.",
+          "guard": {
+            "page": 63,
+            "quote": "Contact DJI Support or a DJI authorized dealer for professional maintenance services."
+          },
+          "criteria": {},
+          "scope": "Reference only. No allocation rule."
+        }
+      ],
+      "critique": {
+        "visible": [
+          "blade",
+          "cover",
+          "frame",
+          "wires"
+        ],
+        "relevant": [],
+        "gaps": [
+          "The right-side propeller blade may be absent or simply out of view.",
+          "The tank edge damage is difficult to distinguish from a seam or shadow."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required"
+    }
+  },
+  {
+    "name": "6173667/3",
+    "sha256": "57abfc9cff609ff8c79f5f8d68bc38e4d33c4540065fc22a3f8d0c2a9c6fc0f4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": {
+      "Whole image": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5572,
+        "output": 45,
+        "total": 5617,
+        "reasoning": 26,
+        "cached": 4224,
+        "answer": "{\"quality\":\"unusable\",\"signs\":[],\"areas\":[]}",
+        "seconds": 5.47
+      },
+      "Edges and wiring": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5584,
+        "output": 42,
+        "total": 5626,
+        "reasoning": 23,
+        "cached": 4224,
+        "answer": "{\"quality\":\"unusable\",\"signs\":[],\"areas\":[]}",
+        "seconds": 5.25
+      },
+      "Evidence critique": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5622,
+        "output": 139,
+        "total": 5761,
+        "reasoning": 83,
+        "cached": 4224,
+        "answer": "{\"visible\":[],\"relevant\":[],\"gaps\":[\"No condition is described in the report.\",\"Observations are marked unusable and list no signs or areas.\",\"The photograph shows a controller, but no condition is reported.\"],\"conflict\":false}",
+        "seconds": 6.83
+      }
+    },
+    "result": {
+      "state": {
+        "model": "T40"
+      },
+      "component": "unknown",
+      "areas": [],
+      "passes": [
+        {
+          "quality": "unusable",
+          "signs": [],
+          "areas": []
+        },
+        {
+          "quality": "unusable",
+          "signs": [],
+          "areas": []
+        }
+      ],
+      "agreed": [],
+      "review": [],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [
+        {
+          "rule": "T40-CHECK",
+          "document": "DJI AGRAS T40/T20 P Flight Manual v1.4 \u2022 July 2023",
+          "doc": "t40",
+          "page": 63,
+          "printed": "61",
+          "quote": "DO NOT attempt to repair the aircraft if any parts are damaged.",
+          "guard": {
+            "page": 63,
+            "quote": "Contact DJI Support or a DJI authorized dealer for professional maintenance services."
+          },
+          "criteria": {},
+          "scope": "Reference only. No allocation rule."
+        }
+      ],
+      "critique": {
+        "visible": [],
+        "relevant": [],
+        "gaps": [
+          "No condition is described in the report.",
+          "Observations are marked unusable and list no signs or areas.",
+          "The photograph shows a controller, but no condition is reported."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required"
+    }
+  },
+  {
+    "name": "5033163/2",
+    "sha256": "90681718f2d987a6f866f10c26b74c9b6bd6aa263f31ec89e7437555e685b134",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": {
+      "Whole image": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5572,
+        "output": 173,
+        "total": 5745,
+        "reasoning": 144,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"signs\":[\"cover\",\"wires\"],\"areas\":[\"airframe\",\"propulsion\"]}",
+        "seconds": 7.86
+      },
+      "Edges and wiring": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5584,
+        "output": 227,
+        "total": 5811,
+        "reasoning": 201,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"signs\":[\"cover\",\"wires\"],\"areas\":[\"airframe\"]}",
+        "seconds": 8.78
+      },
+      "Evidence critique": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5678,
+        "output": 150,
+        "total": 5828,
+        "reasoning": 118,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"cover\",\"wires\"],\"relevant\":[],\"gaps\":[\"Report is empty.\"],\"conflict\":false}",
+        "seconds": 7.88
+      }
+    },
+    "result": {
+      "state": {
+        "model": "T50"
+      },
+      "component": "unknown",
+      "areas": [
+        "airframe",
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "clear",
+          "signs": [
+            "cover",
+            "wires"
+          ],
+          "areas": [
+            "airframe",
+            "propulsion"
+          ]
+        },
+        {
+          "quality": "clear",
+          "signs": [
+            "cover",
+            "wires"
+          ],
+          "areas": [
+            "airframe"
+          ]
+        }
+      ],
+      "agreed": [
+        "cover",
+        "wires"
+      ],
+      "review": [],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [
+        {
+          "rule": "T50-CHECK",
+          "document": "DJI AGRAS T50/T25 Flight Manual v1.0 \u2022 December 2023",
+          "doc": "t50",
+          "page": 75,
+          "printed": "73",
+          "quote": "DO NOT attempt to repair the aircraft if any parts are damaged.",
+          "guard": {
+            "page": 75,
+            "quote": "Contact DJI Support or a DJI authorized dealer for professional maintenance services."
+          },
+          "criteria": {},
+          "scope": "Reference only. No allocation rule."
+        }
+      ],
+      "critique": {
+        "visible": [
+          "cover",
+          "wires"
+        ],
+        "relevant": [],
+        "gaps": [
+          "Report is empty."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": true,
+      "warning": "",
+      "observation": "",
+      "status": "Review required"
+    }
+  },
+  {
+    "name": "5033163/6",
+    "sha256": "4e114b9627a5cece9df1c710043696ab316d157dd0f6711204be17a95d891ac7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": {
+      "Whole image": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5572,
+        "output": 217,
+        "total": 5789,
+        "reasoning": 186,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"signs\":[\"frame\",\"cover\",\"wires\"],\"areas\":[\"airframe\",\"propulsion\"]}",
+        "seconds": 8.09
+      },
+      "Edges and wiring": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5584,
+        "output": 143,
+        "total": 5727,
+        "reasoning": 114,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"signs\":[\"cover\",\"wires\"],\"areas\":[\"airframe\",\"propulsion\"]}",
+        "seconds": 8.42
+      },
+      "Evidence critique": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5703,
+        "output": 216,
+        "total": 5919,
+        "reasoning": 166,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"cover\"],\"relevant\":[],\"gaps\":[\"No report text was supplied.\",\"The photo does not establish whether the damaged casing is a cracked, torn, or broken part.\"],\"conflict\":false}",
+        "seconds": 8.44
+      }
+    },
+    "result": {
+      "state": {
+        "model": "T50"
+      },
+      "component": "unknown",
+      "areas": [
+        "airframe",
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "clear",
+          "signs": [
+            "cover",
+            "frame",
+            "wires"
+          ],
+          "areas": [
+            "airframe",
+            "propulsion"
+          ]
+        },
+        {
+          "quality": "clear",
+          "signs": [
+            "cover",
+            "wires"
+          ],
+          "areas": [
+            "airframe",
+            "propulsion"
+          ]
+        }
+      ],
+      "agreed": [
+        "cover"
+      ],
+      "review": [
+        "frame",
+        "wires"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [
+        {
+          "rule": "T50-CHECK",
+          "document": "DJI AGRAS T50/T25 Flight Manual v1.0 \u2022 December 2023",
+          "doc": "t50",
+          "page": 75,
+          "printed": "73",
+          "quote": "DO NOT attempt to repair the aircraft if any parts are damaged.",
+          "guard": {
+            "page": 75,
+            "quote": "Contact DJI Support or a DJI authorized dealer for professional maintenance services."
+          },
+          "criteria": {},
+          "scope": "Reference only. No allocation rule."
+        }
+      ],
+      "critique": {
+        "visible": [
+          "cover"
+        ],
+        "relevant": [],
+        "gaps": [
+          "No report text was supplied.",
+          "The photo does not establish whether the damaged casing is a cracked, torn, or broken part."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": true,
+      "warning": "",
+      "observation": "",
+      "status": "Review required"
+    }
+  },
+  {
+    "name": "5590064/1",
+    "sha256": "484b7ab3bc2584f558c68bb2868ebcc6ed527be3da3d2a6e4716bc6b526bf579",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": {
+      "Whole image": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5572,
+        "output": 253,
+        "total": 5825,
+        "reasoning": 224,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[\"wires\",\"blade\"],\"areas\":[\"propulsion\",\"flight control\"]}",
+        "seconds": 9.73
+      },
+      "Edges and wiring": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5584,
+        "output": 284,
+        "total": 5868,
+        "reasoning": 255,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[\"wires\",\"blade\"],\"areas\":[\"flight control\",\"propulsion\"]}",
+        "seconds": 9.78
+      },
+      "Evidence critique": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5687,
+        "output": 147,
+        "total": 5834,
+        "reasoning": 100,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"blade\",\"wires\"],\"relevant\":[],\"gaps\":[\"No condition details were supplied in the report.\",\"The photograph does not independently confirm the reported model.\"],\"conflict\":false}",
+        "seconds": 7.09
+      }
+    },
+    "result": {
+      "state": {
+        "model": "T50"
+      },
+      "component": "unknown",
+      "areas": [
+        "flight control",
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "signs": [
+            "blade",
+            "wires"
+          ],
+          "areas": [
+            "flight control",
+            "propulsion"
+          ]
+        },
+        {
+          "quality": "limited",
+          "signs": [
+            "blade",
+            "wires"
+          ],
+          "areas": [
+            "flight control",
+            "propulsion"
+          ]
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "blade",
+        "wires"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [
+        {
+          "rule": "T50-CHECK",
+          "document": "DJI AGRAS T50/T25 Flight Manual v1.0 \u2022 December 2023",
+          "doc": "t50",
+          "page": 75,
+          "printed": "73",
+          "quote": "DO NOT attempt to repair the aircraft if any parts are damaged.",
+          "guard": {
+            "page": 75,
+            "quote": "Contact DJI Support or a DJI authorized dealer for professional maintenance services."
+          },
+          "criteria": {},
+          "scope": "Reference only. No allocation rule."
+        }
+      ],
+      "critique": {
+        "visible": [
+          "blade",
+          "wires"
+        ],
+        "relevant": [],
+        "gaps": [
+          "No condition details were supplied in the report.",
+          "The photograph does not independently confirm the reported model."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required"
+    }
+  },
+  {
+    "name": "5590064/2",
+    "sha256": "625c5ef42f947dee1de06f89e4500d4f1c9047874aa4da7b99a65957f1ccdafc",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": {
+      "Whole image": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5572,
+        "output": 185,
+        "total": 5757,
+        "reasoning": 161,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[\"wires\"],\"areas\":[\"flight control\"]}",
+        "seconds": 8.31
+      },
+      "Edges and wiring": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5584,
+        "output": 168,
+        "total": 5752,
+        "reasoning": 144,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[\"wires\"],\"areas\":[\"flight control\"]}",
+        "seconds": 8.45
+      },
+      "Evidence critique": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5651,
+        "output": 202,
+        "total": 5853,
+        "reasoning": 154,
+        "cached": 4224,
+        "answer": "{\"visible\":[\"wires\"],\"relevant\":[],\"gaps\":[\"The report is empty.\",\"The photo does not establish whether the exposed wires are loose ends or normally routed wiring.\"],\"conflict\":false}",
+        "seconds": 8.8
+      }
+    },
+    "result": {
+      "state": {
+        "model": "T50"
+      },
+      "component": "unknown",
+      "areas": [
+        "flight control"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "signs": [
+            "wires"
+          ],
+          "areas": [
+            "flight control"
+          ]
+        },
+        {
+          "quality": "limited",
+          "signs": [
+            "wires"
+          ],
+          "areas": [
+            "flight control"
+          ]
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "wires"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [
+        {
+          "rule": "T50-CHECK",
+          "document": "DJI AGRAS T50/T25 Flight Manual v1.0 \u2022 December 2023",
+          "doc": "t50",
+          "page": 75,
+          "printed": "73",
+          "quote": "DO NOT attempt to repair the aircraft if any parts are damaged.",
+          "guard": {
+            "page": 75,
+            "quote": "Contact DJI Support or a DJI authorized dealer for professional maintenance services."
+          },
+          "criteria": {},
+          "scope": "Reference only. No allocation rule."
+        }
+      ],
+      "critique": {
+        "visible": [
+          "wires"
+        ],
+        "relevant": [],
+        "gaps": [
+          "The report is empty.",
+          "The photo does not establish whether the exposed wires are loose ends or normally routed wiring."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required"
+    }
+  },
+  {
+    "name": "6174988/8",
+    "sha256": "156c8f0c9d3445553b2d55451fb4488f3f95a753f21b7e74ea030ff2647f8305",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": {
+      "Whole image": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4747,
+        "output": 130,
+        "total": 4877,
+        "reasoning": 112,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[],\"areas\":[]}",
+        "seconds": 5.61
+      },
+      "Edges and wiring": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4759,
+        "output": 170,
+        "total": 4929,
+        "reasoning": 152,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[],\"areas\":[]}",
+        "seconds": 7.78
+      },
+      "Evidence critique": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4791,
+        "output": 144,
+        "total": 4935,
+        "reasoning": 107,
+        "cached": 4224,
+        "answer": "{\"visible\":[],\"relevant\":[],\"gaps\":[\"No condition is described in the report.\",\"The observations are marked limited.\"],\"conflict\":false}",
+        "seconds": 5.86
+      }
+    },
+    "result": {
+      "state": {
+        "model": "P150"
+      },
+      "component": "unknown",
+      "areas": [],
+      "passes": [
+        {
+          "quality": "limited",
+          "signs": [],
+          "areas": []
+        },
+        {
+          "quality": "limited",
+          "signs": [],
+          "areas": []
+        }
+      ],
+      "agreed": [],
+      "review": [],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [
+        {
+          "rule": "P150-CHECK",
+          "document": "XAG P150 2024 User Manual v1.2.2 EN",
+          "doc": "p150",
+          "page": 40,
+          "printed": "36",
+          "quote": "Check breakages and cracks on the airframe and its components.",
+          "guard": {
+            "page": 40,
+            "quote": "Check by sight if the propeller clamps are cracked or deformed"
+          },
+          "criteria": {},
+          "scope": "Reference only. No allocation rule."
+        }
+      ],
+      "critique": {
+        "visible": [],
+        "relevant": [],
+        "gaps": [
+          "No condition is described in the report.",
+          "The observations are marked limited."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required"
+    }
+  },
+  {
+    "name": "6174988/9",
+    "sha256": "46a7fa1b1c92f8b70c81fd405a5b9968525ed03447d4f5b32d455970f1eaa23b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": {
+      "Whole image": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4747,
+        "output": 124,
+        "total": 4871,
+        "reasoning": 106,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[],\"areas\":[]}",
+        "seconds": 5.25
+      },
+      "Edges and wiring": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4759,
+        "output": 21,
+        "total": 4780,
+        "reasoning": 0,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[\"blade\"],\"areas\":[\"propulsion\"]}",
+        "seconds": 3.97
+      },
+      "Evidence critique": {
+        "http": 200,
+        "status": "Receiving",
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4816,
+        "output": 44,
+        "total": 4860,
+        "reasoning": 0,
+        "cached": 4224,
+        "answer": "{\"visible\":[],\"relevant\":[\"P150-CHECK\"],\"gaps\":[\"Report is empty.\",\"The photo does not clearly establish whether a blade is broken or missing.\"],\"conflict\":false}",
+        "seconds": 4.53
+      }
+    },
+    "result": {
+      "state": {
+        "model": "P150"
+      },
+      "component": "unknown",
+      "areas": [
+        "propulsion"
+      ],
+      "passes": [
+        {
+          "quality": "limited",
+          "signs": [],
+          "areas": []
+        },
+        {
+          "quality": "limited",
+          "signs": [
+            "blade"
+          ],
+          "areas": [
+            "propulsion"
+          ]
+        }
+      ],
+      "agreed": [],
+      "review": [
+        "blade"
+      ],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [
+        {
+          "rule": "P150-CHECK",
+          "document": "XAG P150 2024 User Manual v1.2.2 EN",
+          "doc": "p150",
+          "page": 40,
+          "printed": "36",
+          "quote": "Check breakages and cracks on the airframe and its components.",
+          "guard": {
+            "page": 40,
+            "quote": "Check by sight if the propeller clamps are cracked or deformed"
+          },
+          "criteria": {},
+          "scope": "Reference only. No allocation rule."
+        }
+      ],
+      "critique": {
+        "visible": [],
+        "relevant": [
+          "P150-CHECK"
+        ],
+        "gaps": [
+          "Report is empty.",
+          "The photo does not clearly establish whether a blade is broken or missing."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required"
+    }
+  }
+]

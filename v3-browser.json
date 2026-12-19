@@ -1,0 +1,147 @@
+[
+  {
+    "state": {
+      "component": "arm",
+      "model": "P100 Pro",
+      "finding": "Unknown"
+    },
+    "component": "arm",
+    "areas": [
+      "airframe",
+      "propulsion"
+    ],
+    "passes": [
+      {
+        "quality": "limited",
+        "signs": [
+          "wires"
+        ],
+        "areas": [
+          "propulsion"
+        ]
+      },
+      {
+        "quality": "limited",
+        "signs": [
+          "wires"
+        ],
+        "areas": [
+          "propulsion"
+        ]
+      }
+    ],
+    "agreed": [],
+    "review": [
+      "wires"
+    ],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+      "swelling": "A visibly distorted battery case",
+      "leak": "Visible leakage at the battery",
+      "motor": "A displaced motor or fractured motor mount",
+      "spray": "Broken or disconnected spray hardware",
+      "sensor": "A visibly displaced or broken sensor or antenna"
+    },
+    "sources": [
+      {
+        "rule": "ARM-01",
+        "document": "[14] XAG P100 Pro • AU V1.0 EN • 3WWDZ-50AH",
+        "doc": "pro",
+        "page": 166,
+        "printed": "166",
+        "quote": "Ensure the Arms are free from damages or deformation.",
+        "guard": {
+          "page": 12,
+          "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+          "note": "Use approved parts and verify provider permission at each site."
+        },
+        "criteria": {
+          "scope": "Does this edition cover the aircraft and exact part?",
+          "finding": "Has inspection confirmed arm damage or deformation?"
+        },
+        "scope": "Every 300 ha. Inspection criterion only. The source does not decide repair location or disposition."
+      }
+    ],
+    "critique": {
+      "visible": [
+        "wires"
+      ],
+      "relevant": [
+        "ARM-01"
+      ],
+      "gaps": [
+        "Arm damage or deformation has not been confirmed by inspection."
+      ],
+      "conflict": false
+    },
+    "errors": [],
+    "quality": false,
+    "warning": "",
+    "observation": "You’re looking at an XAG P100 Pro arm that appears bent after the impact, but it hasn’t been inspected.",
+    "status": "Review required"
+  },
+  {
+    "state": {
+      "component": "arm",
+      "model": "P100 Pro",
+      "finding": "Yes"
+    },
+    "component": "arm",
+    "areas": [
+      "airframe"
+    ],
+    "passes": [],
+    "agreed": [],
+    "review": [],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+      "swelling": "A visibly distorted battery case",
+      "leak": "Visible leakage at the battery",
+      "motor": "A displaced motor or fractured motor mount",
+      "spray": "Broken or disconnected spray hardware",
+      "sensor": "A visibly displaced or broken sensor or antenna"
+    },
+    "sources": [
+      {
+        "rule": "ARM-01",
+        "document": "[14] XAG P100 Pro • AU V1.0 EN • 3WWDZ-50AH",
+        "doc": "pro",
+        "page": 166,
+        "printed": "166",
+        "quote": "Ensure the Arms are free from damages or deformation.",
+        "guard": {
+          "page": 12,
+          "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+          "note": "Use approved parts and verify provider permission at each site."
+        },
+        "criteria": {
+          "scope": "Does this edition cover the aircraft and exact part?",
+          "finding": "Has inspection confirmed arm damage or deformation?"
+        },
+        "scope": "Every 300 ha. Inspection criterion only. The source does not decide repair location or disposition."
+      }
+    ],
+    "critique": {
+      "visible": [],
+      "relevant": [
+        "ARM-01"
+      ],
+      "gaps": [
+        "The packet does not include a photograph.",
+        "The report does not identify which arm or provide inspection details."
+      ],
+      "conflict": false
+    },
+    "errors": [],
+    "quality": true,
+    "warning": "",
+    "observation": "Understood, the technician confirmed the arm is deformed.",
+    "status": "Awaiting technician confirmation"
+  }
+]

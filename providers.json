@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+  "profiles": {
+    "field": {
+      "provider": "Mobile service team",
+      "capabilities": [
+        "tube",
+        "sprinkler",
+        "hose"
+      ],
+      "permission": "Yes",
+      "licence": "Yes",
+      "skills": "Yes",
+      "supervision": "Yes",
+      "tools": "Yes",
+      "software": "No",
+      "parts": "Yes",
+      "travel": 0,
+      "queue": 0,
+      "supply": 1,
+      "work": 1
+    },
+    "workshop": {
+      "provider": "Specialist workshop",
+      "capabilities": [
+        "tube",
+        "sprinkler",
+        "hose",
+        "fc",
+        "inspection"
+      ],
+      "permission": "Yes",
+      "licence": "Yes",
+      "skills": "Yes",
+      "supervision": "Yes",
+      "tools": "Yes",
+      "software": "Yes",
+      "parts": "Yes",
+      "travel": 2,
+      "queue": 1,
+      "supply": 0,
+      "work": 1
+    },
+    "support": {
+      "provider": "Manufacturer or authorised service centre",
+      "capabilities": [
+        "battery",
+        "referral"
+      ],
+      "role": "Referral only. No repair authority or completion time inferred."
+    }
+  }
+}

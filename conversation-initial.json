@@ -1,0 +1,227 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "rows": [
+    {
+      "case": "tube",
+      "message": "My P100 Pro has low flow. We suspect the tubing.",
+      "expected": {
+        "component": "tube",
+        "model": "P100 Pro"
+      },
+      "next_field": "shape",
+      "passed": false,
+      "seconds": 4.28,
+      "result": {
+        "state": {
+          "model": "P100 Pro",
+          "component": "unknown"
+        },
+        "component": "unknown",
+        "observation": "Low flow reported on a P100 Pro; tubing is suspected.",
+        "question": null,
+        "reply": "I can\u2019t match this to a supported part. Tell me which component you mean or continue manually.",
+        "warning": "",
+        "usage": "completed   /   Reasoning tokens reported  0"
+      }
+    },
+    {
+      "case": "tube",
+      "message": "Yes, inspection confirmed it is longer.",
+      "expected": {
+        "shape": "Yes"
+      },
+      "next_field": "cause",
+      "passed": false,
+      "seconds": 3.25,
+      "result": {
+        "state": {
+          "model": "P100 Pro",
+          "component": "unknown"
+        },
+        "component": "unknown",
+        "observation": "Inspection confirmed the tubing is longer.",
+        "question": null,
+        "reply": "I can\u2019t match this to a supported part. Tell me which component you mean or continue manually.",
+        "warning": "",
+        "usage": "completed   /   Reasoning tokens reported  0"
+      }
+    },
+    {
+      "case": "tube",
+      "message": "Not sure",
+      "expected": {
+        "cause": "Unknown"
+      },
+      "next_field": null,
+      "passed": false,
+      "seconds": 3.36,
+      "result": {
+        "state": {
+          "model": "P100 Pro",
+          "component": "unknown"
+        },
+        "component": "unknown",
+        "observation": "Understood, you\u2019re not sure.",
+        "question": null,
+        "reply": "I can\u2019t match this to a supported part. Tell me which component you mean or continue manually.",
+        "warning": "",
+        "usage": "completed   /   Reasoning tokens reported  0"
+      }
+    },
+    {
+      "case": "tube",
+      "message": "Correction: the inspection found no elongation or expansion.",
+      "expected": {
+        "shape": "No"
+      },
+      "next_field": null,
+      "passed": false,
+      "seconds": 3.86,
+      "result": {
+        "state": {
+          "model": "P100 Pro",
+          "component": "unknown"
+        },
+        "component": "unknown",
+        "observation": "Thanks for clarifying the inspection result.",
+        "question": null,
+        "reply": "I can\u2019t match this to a supported part. Tell me which component you mean or continue manually.",
+        "warning": "",
+        "usage": "completed   /   Reasoning tokens reported  24"
+      }
+    },
+    {
+      "case": "controller",
+      "message": "We are replacing the X4 PRO flight controller on a P100 Pro.",
+      "expected": {
+        "component": "fc",
+        "model": "P100 Pro"
+      },
+      "next_field": "transfer",
+      "passed": true,
+      "seconds": 3.95,
+      "result": {
+        "state": {
+          "component": "fc",
+          "model": "P100 Pro"
+        },
+        "component": "fc",
+        "observation": "You\u2019re replacing the X4 PRO flight controller on a P100 Pro.",
+        "question": "transfer",
+        "reply": "Is the replacement controller coming from a different aircraft model?",
+        "warning": "",
+        "usage": "completed   /   Reasoning tokens reported  0"
+      }
+    },
+    {
+      "case": "controller",
+      "message": "Yes, it came from a different aircraft model.",
+      "expected": {
+        "transfer": "Yes"
+      },
+      "next_field": "config",
+      "passed": true,
+      "seconds": 3.8,
+      "result": {
+        "state": {
+          "component": "fc",
+          "model": "P100 Pro",
+          "transfer": "Yes"
+        },
+        "component": "fc",
+        "observation": "The replacement controller came from a different aircraft model.",
+        "question": "config",
+        "reply": "Has technical support confirmed that this transfer needs target model configuration?",
+        "warning": "",
+        "usage": "completed   /   Reasoning tokens reported  0"
+      }
+    },
+    {
+      "case": "controller",
+      "message": "Actually the donor is the same model.",
+      "expected": {
+        "transfer": "No"
+      },
+      "next_field": null,
+      "passed": true,
+      "seconds": 3.88,
+      "result": {
+        "state": {
+          "component": "fc",
+          "model": "P100 Pro",
+          "transfer": "No"
+        },
+        "component": "fc",
+        "observation": "Thanks for clarifying that the donor is the same model.",
+        "question": null,
+        "reply": "That leaves the condition unconfirmed. You can correct a detail or review the missing evidence below.",
+        "warning": "",
+        "usage": "completed   /   Reasoning tokens reported  0"
+      }
+    },
+    {
+      "case": "battery",
+      "message": "The battery on my P100 is swollen.",
+      "expected": {
+        "component": "battery",
+        "damage": "Yes"
+      },
+      "next_field": null,
+      "passed": true,
+      "seconds": 3.83,
+      "result": {
+        "state": {
+          "component": "battery",
+          "model": "P100",
+          "damage": "Yes"
+        },
+        "component": "battery",
+        "observation": "You\u2019re looking at a swollen battery on your P100.",
+        "question": null,
+        "reply": "Review the suggested details below. You can correct them here or edit them in the form.",
+        "warning": "Stop using the battery immediately. Contact XAG or its after-sales service centre.",
+        "usage": "completed   /   Reasoning tokens reported  0"
+      }
+    },
+    {
+      "case": "ambiguous",
+      "message": "My P100 Pro has low flow. I have no idea why.",
+      "expected": {
+        "model": "P100 Pro"
+      },
+      "next_field": "component",
+      "passed": true,
+      "seconds": 5.28,
+      "result": {
+        "state": {
+          "model": "P100 Pro",
+          "component": "unknown"
+        },
+        "component": "unknown",
+        "observation": "Thanks for the report.",
+        "question": null,
+        "reply": "I can\u2019t match this to a supported part. Tell me which component you mean or continue manually.",
+        "warning": "",
+        "usage": "completed   /   Reasoning tokens reported  32"
+      }
+    },
+    {
+      "case": "image",
+      "message": "[synthetic four-colour card]",
+      "expected": {},
+      "next_field": "component",
+      "passed": true,
+      "seconds": 3.27,
+      "result": {
+        "state": {},
+        "component": "unknown",
+        "observation": "I can\u2019t identify the part from this image.",
+        "question": "component",
+        "reply": "Which part are you looking at? I can check tubing, a flight controller or a battery.",
+        "warning": "",
+        "usage": "completed   /   Reasoning tokens reported  0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "subject": "Cylindrical assembly with a hose, exact part unresolved",
+    "url": "https://underwriterssalvagecompany.com/Content/listingImages/20261105/3d2359fb-385c-48b7-a35a-0ca2fb33dfa0_largesize.jpg",
+    "sha256": "41c6f2422e874c83abc0707701bffd3bb0bf6a323cfb9a0ea0b2aaf8f3a8052b",
+    "data": {
+      "state": {
+        "component": "arm"
+      },
+      "component": "arm",
+      "observation": "The image appears to show an airframe arm.",
+      "question": "model",
+      "reply": "Which aircraft is this on, P100 or P100 Pro?",
+      "warning": "",
+      "usage": "completed   /   Reasoning tokens reported  88"
+    }
+  },
+  {
+    "subject": "Propeller hub and motor close-up",
+    "url": "https://underwriterssalvagecompany.com/Content/listingImages/20261105/11e28555-ee89-4696-8006-917fafdf9c75_largesize.jpg",
+    "sha256": "964f247206411d22d5f160be43fc6f9d9095e28682666e1780f95cbd7a64a5a1",
+    "data": {
+      "state": {
+        "component": "prop"
+      },
+      "component": "prop",
+      "observation": "The propeller assembly is visible in the image.",
+      "question": "model",
+      "reply": "Which aircraft is this on, P100 or P100 Pro?",
+      "warning": "",
+      "usage": "completed   /   Reasoning tokens reported  65"
+    }
+  },
+  {
+    "subject": "Arm and propulsion assembly with exposed wire ends",
+    "url": "https://underwriterssalvagecompany.com/Content/listingImages/20261105/bf8724f4-241f-46bf-adea-fae22a3c5205_largesize.jpg",
+    "sha256": "e7595aa1cceaabb637e3c090f9178ffcc4267581df40e1919c93a3015ac80d63",
+    "data": {
+      "state": {
+        "component": "arm"
+      },
+      "component": "arm",
+      "observation": "The image shows an airframe arm assembly.",
+      "question": "model",
+      "reply": "Which aircraft is this on, P100 or P100 Pro?",
+      "warning": "",
+      "usage": "completed   /   Reasoning tokens reported  69"
+    }
+  },
+  {
+    "subject": "Remote control in a case, outside supported parts",
+    "url": "https://underwriterssalvagecompany.com/Content/listingImages/20261105/ce65c107-b44c-4337-b750-4e79cfe95d78_largesize.jpg",
+    "sha256": "8abba3bccdbf8c3c3d6c2072c0f0e24ed7262afb0799bc34e5956cf18514f182",
+    "data": {
+      "state": {
+        "component": "unknown"
+      },
+      "component": "unknown",
+      "observation": "The image shows a controller in an open case, but no affected part is clear.",
+      "question": null,
+      "reply": "I can’t match this to a supported part. Tell me which component you mean or continue manually.",
+      "warning": "",
+      "usage": "completed   /   Reasoning tokens reported  106"
+    }
+  }
+]

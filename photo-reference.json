@@ -1,0 +1,67 @@
+{
+  "listings": [
+    "https://www.underwriterssalvagecompany.com/Listing/Details/6173667/N283CF-2024-DJI-Agras-T40",
+    "https://www.underwriterssalvagecompany.com/Listing/Details/5033163/DJI-Agras-T50",
+    "https://www.underwriterssalvagecompany.com/Listing/Details/5590064/DJI-Agras-T50-3WWDZ40B-N6492",
+    "https://underwriterssalvagecompany.com/Listing/Details/6174988/N283DA-2025-XAG-P150"
+  ],
+  "criteria": "Visual screen by Codex before gateway runs. Positive only when a listed sign is apparent in this view. No label is a technical diagnosis.",
+  "views": [
+    [
+      "6173667/7",
+      [
+        "cover",
+        "frame",
+        "wires"
+      ],
+      "Crack on tank face and cover, broken tube with exposed wiring on right"
+    ],
+    [
+      "6173667/3",
+      [],
+      "Remote control only"
+    ],
+    [
+      "5033163/2",
+      [
+        "frame",
+        "wires",
+        "cover"
+      ],
+      "Splintered arm, hanging leads and jagged edge of motor housing"
+    ],
+    [
+      "5033163/6",
+      [
+        "cover"
+      ],
+      "Broken outer material at motor assembly, cable appears sleeved"
+    ],
+    [
+      "5590064/1",
+      [
+        "blade",
+        "wires"
+      ],
+      "Bare hub, loose connectors at open centre"
+    ],
+    [
+      "5590064/2",
+      [
+        "blade",
+        "wires"
+      ],
+      "Blade remnants and loose leads by open centre. Separate tank alone does not prove fracture"
+    ],
+    [
+      "6174988/8",
+      [],
+      "Folded blades, low resolution, no definite break visible"
+    ],
+    [
+      "6174988/9",
+      [],
+      "Folded blades. Apparent edge marks ambiguous"
+    ]
+  ]
+}

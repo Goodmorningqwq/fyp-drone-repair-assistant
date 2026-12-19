@@ -1,0 +1,389 @@
+[
+ {
+  "file": "1_whole_front.jpg",
+  "subject": {
+   "kind": "farm_drone",
+   "seen": "Large multirotor agricultural drone with spray equipment",
+   "stop": false
+  },
+  "passes": [
+   [
+    "limited",
+    [],
+    [
+     "Central assembly: red cover and black body appear intact; lower central component is visible beneath the frame.",
+     "Left and right upper booms: folded inward with motor assemblies attached; visible blades appear folded or overlapping.",
+     "Left and right lower booms: extend outward to motor assemblies; visible blade areas are partly obscured, with red end pieces at the cropped image edges.",
+     "Joints: visible boom connections appear joined; some are obscured by overlapping components.",
+     "Landing legs: two black legs descend from the central frame and appear intact.",
+     "Aircraft sides: left and right visible assemblies appear broadly symmetrical; outer rotor tips and parts of the blades are cropped or obscured.",
+     "Nearby pieces: no clearly disconnected aircraft assembly is visible."
+    ]
+   ],
+   [
+    "clear",
+    [
+     "blade"
+    ],
+    [
+     "Propulsion: propeller blades are absent at the visible motor attachments; arms are folded inward.",
+     "Airframe: visible arms and central shell appear continuous; no obvious cracks or breaks.",
+     "Landing gear: visible skids appear intact."
+    ]
+   ],
+   [
+    "limited",
+    [],
+    [
+     "Ground level: no clearly identifiable loose drone parts; lower frame and some components are obscured by the person and crop.",
+     "Airframe: central red-and-black body and visible arms appear present; no obvious break or deformation.",
+     "Landing gear: visible black supports appear attached; lower portions are partly cropped.",
+     "Payload and spray hardware: white panel beneath the body and nearby hardware are visible, but partly obscured; no clear disconnection seen.",
+     "Antennas, power and wiring: partly obscured; no clear distortion, exposed wire ends or battery abnormality seen.",
+     "Rotors: several motors and folded or overlapping blades are visible; some rotor details are obscured or cropped, with no clear broken blade visible."
+    ]
+   ]
+  ],
+  "visible": [
+   "blade"
+  ],
+  "conflict": true,
+  "agreed": [],
+  "review": [
+   "blade"
+  ],
+  "errors": [],
+  "route": "inspection",
+  "says": "Don’t fly yet | May be damaged: | Propeller | Answer below to see who can fix it."
+ },
+ {
+  "file": "2_whole_folded.jpg",
+  "subject": {
+   "kind": "farm_drone",
+   "seen": "Large agricultural multirotor drone with spray tank and landing gear",
+   "stop": false
+  },
+  "passes": [
+   [
+    "limited",
+    [
+     "frame",
+     "motor"
+    ],
+    [
+     "Central assembly: black body with red upper cover, white tank, and lower white housing; visible surfaces appear intact, some fittings obscured by the viewing angle.",
+     "Upper-left boom and joint: extend to a motor assembly; blades are folded or overlapping and partly obscured.",
+     "Upper-right boom and joint: extend to a motor assembly; blades are folded or overlapping and partly obscured.",
+     "Lower-right boom: extends out of frame; rotor, blade tips, and joint are not fully visible.",
+     "Lower-left boom: extends toward the left edge and appears to end before a rotor is visible; a separate black assembly lies nearby on the floor.",
+     "Landing legs: two loop-shaped legs visible beneath the body; both appear attached, with portions obscured.",
+     "Battery and wiring: not clearly visible.",
+     "Spray hardware: tank and some fittings visible; the rest is obscured."
+    ]
+   ],
+   [
+    "limited",
+    [],
+    [
+     "Airframe: central body and visible arms are present; several arms and blades overlap in perspective.",
+     "Propulsion: a black assembly lies detached on the floor beside the front-left arm; its attachment is not clearly visible.",
+     "Spraying: white tank and lower rectangular tank are visible; no obvious break is discernible.",
+     "Landing gear: two loop-shaped skids are visible and appear intact.",
+     "Flight control: visible antenna-like parts are upright; detail is limited."
+    ]
+   ],
+   [
+    "limited",
+    [
+     "blade"
+    ],
+    [
+     "Ground, lower left: detached elongated black component; its exact attachment is unclear.",
+     "Rotor assemblies: several blade areas are folded or obscured; individual blades are not all clearly visible.",
+     "Landing gear: both loop-shaped skids appear attached and intact.",
+     "Payload tank and visible spray hardware appear attached; no visible leakage.",
+     "Power cover and visible antenna-like components appear present; wiring is mostly obscured."
+    ]
+   ]
+  ],
+  "visible": [
+   "motor"
+  ],
+  "conflict": false,
+  "agreed": [],
+  "review": [
+   "blade",
+   "frame",
+   "motor"
+  ],
+  "errors": [],
+  "route": "specialist",
+  "says": "Don’t fly yet | May be damaged: | Propeller | Arm | Motor | Answer below to see who can fix it."
+ },
+ {
+  "file": "3_propeller.jpg",
+  "subject": {
+   "kind": "farm_drone",
+   "seen": "Close-up of a multirotor drone propeller and motor",
+   "stop": false
+  },
+  "passes": [
+   [
+    "limited",
+    [],
+    [
+     "Propulsion: two opposing rotor blades visible; both extend from the hub and have visible tips, with no obvious truncation.",
+     "Propulsion: rotor hub and blade attachments are visible; no detached pieces are apparent in the frame.",
+     "Airframe: part of the central assembly is visible below the rotor; the rest of the aircraft, including booms and landing legs, is outside the frame."
+    ]
+   ],
+   [
+    "limited",
+    [],
+    [
+     "Propulsion: one long dark propeller blade is attached at the hub and appears continuous to its rounded tip; a second blade extends from the opposite side of the hub and is partly outside the image.",
+     "Propulsion: central blade hub and visible fasteners are present; the hub is closely shown, but other propellers and arms are not visible.",
+     "Airframe: a portion of the body and a ribbed rectangular component are visible below the hub; remaining airframe is outside the image."
+    ]
+   ],
+   [
+    "limited",
+    [],
+    [
+     "Propulsion: one rotor assembly is visible; the left blade appears continuous, and the opposite blade extends beyond the image edge.",
+     "Motor: housing and blade attachment are visible; no obvious displacement is apparent.",
+     "Other drone components, including landing gear, payload, antennas, power, spray hardware, and wiring, are not visible."
+    ]
+   ]
+  ],
+  "visible": [],
+  "conflict": false,
+  "agreed": [],
+  "review": [],
+  "errors": [],
+  "route": "inspection",
+  "says": "Don’t fly yet | Answer below to see what to do. A photo also helps."
+ },
+ {
+  "file": "4_motor_folded_blades.jpg",
+  "subject": {
+   "kind": "farm_drone",
+   "seen": "Close-up of a multirotor drone arm, motor, and propeller",
+   "stop": false
+  },
+  "passes": [
+   [
+    "limited",
+    [],
+    [
+     "One rotor and motor assembly are visible; the hub and motor housing appear attached, with part of the motor perimeter exposed.",
+     "Two blades are attached at the hub and extend out of frame; their tips are not visible.",
+     "The boom, opposite-side rotors, central assembly and landing legs are not visible. No disconnected aircraft pieces can be assessed in this view."
+    ]
+   ],
+   [
+    "clear",
+    [],
+    [
+     "Propulsion, close-up: motor housing and mount appear intact; two overlapping propeller blades are visible with no apparent breaks.",
+     "Propeller attachment: fasteners are visible; parts of the hub and blade roots are obscured by overlap.",
+     "Airframe: surrounding arms and body are outside the view."
+    ]
+   ],
+   [
+    "limited",
+    [],
+    [
+     "Rotor close-up: two blades are attached and visible; they overlap in perspective, with no visible break or deformation.",
+     "Motor housing and blade attachment plate appear intact in the visible area.",
+     "Airframe, landing gear, payload, antennas, battery, spray hardware and wiring are not visible. Image edges crop the surrounding assembly."
+    ]
+   ]
+  ],
+  "visible": [],
+  "conflict": false,
+  "agreed": [],
+  "review": [],
+  "errors": [],
+  "route": "inspection",
+  "says": "Don’t fly yet | Answer below to see what to do. A photo also helps."
+ },
+ {
+  "file": "5_pumps_fitted.jpg",
+  "subject": {
+   "kind": "farm_drone",
+   "seen": "Two black liquid pumps with white hoses mounted on a drone frame",
+   "stop": false
+  },
+  "passes": [
+   [
+    "limited",
+    [],
+    [
+     "Central underside: two black spray assemblies mounted side by side; housings appear intact.",
+     "Spraying: white hoses and elbow fittings connect to both assemblies; no visible disconnection or break.",
+     "Upper and side edges: portions of dark booms or frame members are visible, but their joints and ends are cropped.",
+     "Rotors and blade tips: not visible.",
+     "Landing legs and skids: not visible.",
+     "No detached pieces are visible in the photographed area."
+    ]
+   ],
+   [
+    "limited",
+    [],
+    [
+     "Spraying: two motor and pump assemblies with white hoses and fittings; visible connections appear attached.",
+     "Airframe: upper frame and some tubing are partially out of view; propeller blades are not visible."
+    ]
+   ],
+   [
+    "limited",
+    [],
+    [
+     "Lower frame and payload area: two dark pump-like units with white hoses are attached; the view is cropped, so the full payload and opposite-side components are not visible.",
+     "Spray plumbing: several white hoses and fittings are visible; no clear break or leak is visible.",
+     "Arms and rotors: one dark arm extends to the right edge without a visible rotor; other rotor attachments are outside the frame or obscured.",
+     "Landing gear, antennas, battery, and wiring: not clearly visible in this close-up."
+    ]
+   ]
+  ],
+  "visible": [],
+  "conflict": false,
+  "agreed": [],
+  "review": [],
+  "errors": [],
+  "route": "inspection",
+  "says": "Don’t fly yet | Answer below to see what to do. A photo also helps."
+ },
+ {
+  "file": "6_new_frame.jpg",
+  "subject": {
+   "kind": "farm_drone",
+   "seen": "Black agricultural drone frame component with metal side clips",
+   "stop": false
+  },
+  "passes": [
+   [
+    "limited",
+    [],
+    [
+     "Central assembly: black molded rectangular frame with four corner extensions; appears intact and symmetrical.",
+     "Left and right side joints: matching silver clips and molded mounting points; no visible breakage.",
+     "Rotors, blades, booms, landing legs, battery, and spray hardware are not shown."
+    ]
+   ],
+   [
+    "clear",
+    [],
+    [
+     "Center: black structural frame is intact, with continuous rails and shell edges; no visible cracks or breaks.",
+     "Left and right sides: metal brackets and molded mounting points are present and appear intact.",
+     "Propellers, motors, battery, wiring, sensors, and landing gear are not shown."
+    ]
+   ],
+   [
+    "clear",
+    [],
+    [
+     "Airframe: isolated black structural frame with intact-looking perimeter rails, mounting points and two metal side clamps; no drone assemblies, wires, battery, landing gear, payload, antennas, spray hardware or rotors are visible."
+    ]
+   ]
+  ],
+  "visible": [],
+  "conflict": false,
+  "agreed": [],
+  "review": [],
+  "errors": [],
+  "route": "inspection",
+  "says": "Don’t fly yet | Answer below to see what to do. A photo also helps."
+ },
+ {
+  "file": "7_new_motor.jpg",
+  "subject": {
+   "kind": "farm_drone",
+   "seen": "Large circular drone motor with three colored electrical leads",
+   "stop": false
+  },
+  "passes": [
+   [
+    "limited",
+    [],
+    [
+     "Central: intact-looking round housing with a central hub and fasteners; no visible cracks or deformation.",
+     "Upper edge: three attached leads with terminal connectors; no visible loose wire ends.",
+     "Left and right sides: small recessed openings show internal colored components; no obvious breakage.",
+     "Rotors, blade tips, booms, joints, landing legs, and nearby detached pieces are not visible."
+    ]
+   ],
+   [
+    "clear",
+    [],
+    [
+     "Circular black assembly with intact-looking outer casing and central mounting plate",
+     "Three colored attached cables with intact-looking connectors at the top",
+     "Two recessed side openings expose copper-colored components",
+     "No blades, arms, battery, landing gear, or spraying hardware visible"
+    ]
+   ],
+   [
+    "limited",
+    [],
+    [
+     "Center: standalone circular propulsion assembly with an intact-looking housing and central mounting opening.",
+     "Upper edge: three attached colored leads with end connectors; no visible exposed wire ends.",
+     "No frame, landing gear, payload, antennas, spray hardware, battery, or propeller blades are visible."
+    ]
+   ]
+  ],
+  "visible": [],
+  "conflict": false,
+  "agreed": [],
+  "review": [],
+  "errors": [],
+  "route": "inspection",
+  "says": "Don’t fly yet | Answer below to see what to do. A photo also helps."
+ },
+ {
+  "file": "8_new_pump.jpg",
+  "subject": {
+   "kind": "farm_drone",
+   "seen": "Black XAG agricultural drone pump component with hose fittings.",
+   "stop": false
+  },
+  "passes": [
+   [
+    "unusable",
+    [],
+    [
+     "Central assembly: black XAG housing shown as a standalone component; aircraft frame and rotor layout are not visible.",
+     "Upper housing: circular cover and two upper mounting loops visible; no obvious break.",
+     "Lower housing: ribbed fitting on the left and tubular fitting on the right are visible.",
+     "Rotors, blade tips, booms, joints, landing legs, battery, wiring, spray hardware, and sensors: not visible."
+    ]
+   ],
+   [
+    "clear",
+    [],
+    [
+     "Central black XAG component with a round top cover marked A; casing edges and cover appear intact.",
+     "Two lower hose connections are visible: a ribbed connector on the left and a hollow tube on the right; both appear intact.",
+     "Two upper mounting loops and a central pin are visible and appear intact."
+    ]
+   ],
+   [
+    "limited",
+    [],
+    [
+     "Isolated black component centered on a white background; outer casing and visible fittings appear intact. No drone, loose parts, or attachment points are visible."
+    ]
+   ]
+  ],
+  "visible": [],
+  "conflict": false,
+  "agreed": [],
+  "review": [],
+  "errors": [],
+  "route": "inspection",
+  "says": "Don’t fly yet | Answer below to see what to do. A photo also helps."
+ }
+]

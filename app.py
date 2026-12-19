@@ -1,0 +1,105 @@
+"""Loopback-only prototype. Explicit allowlist prevents serving credentials."""
+import json, webbrowser, sys
+import diagnostics,base64
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from engine import KB,GATES,TIMES
+from execution import assess,PROFILES,CAAC
+from conversation import turn
+from photo_check import compare
+from workflow import process
+import v4
+import questions
+from providers import PROFILES as PROVIDERS
+
+ROOT=Path(__file__).parent
+HOST='127.0.0.1'
+PORT=8765
+ORIGIN=f'http://{HOST}:{PORT}'
+FILES={'/':('index.html','text/html'),'/farm.js':('farm.js','text/javascript'),'/why.js':('why.js','text/javascript'),'/progress.js':('progress.js','text/javascript'),
+       '/farm.css':('farm.css','text/css'),'/technician':('technician.html','text/html'),
+       '/ui.js':('ui.js','text/javascript'),'/style.css':('style.css','text/css')}
+FILES['/index.html']=FILES['/farmer.html']=FILES['/']
+FILES.update({'/debug':('debug.html','text/html'),'/debug.js':('debug.js','text/javascript')})
+for doc in KB['documents']:
+    FILES[f'/{doc}.pdf']=(f'sources/{doc}.pdf','application/pdf')
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        # pythonw has no stderr. Avoid retaining per-case request logs.
+        if sys.stderr is not None:
+            super().log_message(format,*args)
+
+    def reply(self,data,mime='application/json',code=200):
+        if not isinstance(data,bytes):
+            data=json.dumps(data).encode()
+        self.send_response(code)
+        self.send_header('Content-Type',mime)
+        self.send_header('Cache-Control','no-store')
+        self.send_header('Content-Length',str(len(data)))
+        self.send_header('X-Frame-Options','SAMEORIGIN')
+        self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self' blob: data:; frame-ancestors 'self'; base-uri 'none'")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if self.headers.get('Host')!=ORIGIN[7:]:
+            return self.send_error(403)
+        if self.path.split('?')[0]=='/ready.gif':
+            return self.reply(base64.b64decode('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='),'image/gif')
+        if self.path=='/events':
+            case=self.headers.get('X-Case')
+            if not diagnostics.valid(case):
+                return self.send_error(403)
+            return self.reply(diagnostics.read(case))
+        if self.path=='/profiles':
+            return self.reply(PROVIDERS)
+        if self.path=='/kb':
+            return self.reply(dict(**KB,gates=GATES,times=TIMES,profiles=PROFILES,caac=CAAC))
+        if self.path not in FILES:
+            return self.send_error(404)
+        path,mime=FILES[self.path]
+        self.reply((ROOT/path).read_bytes(),mime)
+
+    def do_POST(self):
+        if (self.headers.get('Origin')!=ORIGIN or self.headers.get('Host')!=ORIGIN[7:]
+            or self.headers.get_content_type()!='application/json'):
+            return self.send_error(403)
+        try:
+            size=int(self.headers.get('Content-Length','0'))
+            if not 0<size<=6000000:
+                return self.send_error(413)
+            data=json.loads(self.rfile.read(size))
+            if self.path in ('/v3','/v4') and data.get('consent') is True:
+                return self.reply(diagnostics.run(self.headers.get('X-Case'),bool(data.get('image')),v4.process if self.path=='/v4' else process,data,True))
+            if self.path=='/ask' and data.get('consent') is True:
+                return self.reply(diagnostics.run(self.headers.get('X-Case'),False,questions.ask,data,kind='Question'))
+            if self.path=='/visual' and data.get('consent') is True:
+                return self.reply(diagnostics.run(self.headers.get('X-Case'),True,compare,data['image']))
+            if self.path=='/assess':
+                result=assess(data)
+                diagnostics.policy_event(self.headers.get('X-Case'),result)
+                return self.reply(result)
+            if self.path=='/suggest' and data.get('consent') is True:
+                return self.reply(diagnostics.run(self.headers.get('X-Case'),False,turn,data))
+        except Exception:
+            return self.reply({'error':'Request failed. Continue manually.'},code=400)
+        self.send_error(403)
+
+if __name__=='__main__':
+    if '--open' in sys.argv or '--serve' in sys.argv:
+        from urllib.request import urlopen
+        try:
+            with urlopen(ORIGIN+'/index.html',timeout=1) as existing:
+                if existing.read(100000)==(ROOT/'index.html').read_bytes():
+                    if '--open' in sys.argv:
+                        webbrowser.open(ORIGIN)
+                    sys.exit(0)
+        except OSError:
+            pass
+    with ThreadingHTTPServer((HOST,PORT),Handler) as server:
+        print(ORIGIN,flush=True)
+        if '--open' in sys.argv:
+            webbrowser.open(ORIGIN)
+        server.serve_forever()

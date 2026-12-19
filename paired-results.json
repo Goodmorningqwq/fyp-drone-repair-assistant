@@ -1,0 +1,306 @@
+[
+  {
+    "name": "6173667/7",
+    "reference": [
+      "cover",
+      "frame",
+      "wires"
+    ],
+    "source": "Content/listingImages/20261215/a373c2f1-be10-4ad7-8377-895ad983e901_largesize.jpg",
+    "sha256": "f134a7c9a94fcd93b3474b310b42cfbda78431d996f10570ae19051bb29fbb1d",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "passes": [
+      {
+        "signs": [
+          "blade",
+          "cover",
+          "frame",
+          "wires"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  156",
+        "seconds": 28.59
+      },
+      {
+        "signs": [
+          "cover",
+          "frame",
+          "wires"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  83",
+        "seconds": 26.3
+      }
+    ],
+    "completed": 2,
+    "agreed": [
+      "cover",
+      "frame",
+      "wires"
+    ],
+    "review": [
+      "blade"
+    ],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade"
+    }
+  },
+  {
+    "name": "6173667/3",
+    "reference": [],
+    "source": "Content/listingImages/20261215/75ba4746-13e0-42c0-bf95-6ec3f1a6670c_largesize.jpg",
+    "sha256": "57abfc9cff609ff8c79f5f8d68bc38e4d33c4540065fc22a3f8d0c2a9c6fc0f4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "passes": [
+      {
+        "signs": [],
+        "usage": "completed   /   Reasoning tokens reported  22",
+        "seconds": 5.95
+      },
+      {
+        "signs": [],
+        "usage": "completed   /   Reasoning tokens reported  19",
+        "seconds": 6.03
+      }
+    ],
+    "completed": 2,
+    "agreed": [],
+    "review": [],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade"
+    }
+  },
+  {
+    "name": "5033163/2",
+    "reference": [
+      "frame",
+      "wires",
+      "cover"
+    ],
+    "source": "Content/listingImages/20260424/cbf908d7-485c-4102-bb43-dd6df9eb2401_largesize.jpg",
+    "sha256": "90681718f2d987a6f866f10c26b74c9b6bd6aa263f31ec89e7437555e685b134",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "passes": [
+      {
+        "signs": [
+          "cover",
+          "frame",
+          "wires"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  56",
+        "seconds": 5.74
+      },
+      {
+        "signs": [
+          "cover",
+          "frame",
+          "wires"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  48",
+        "seconds": 5.92
+      }
+    ],
+    "completed": 2,
+    "agreed": [
+      "cover",
+      "frame",
+      "wires"
+    ],
+    "review": [],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade"
+    }
+  },
+  {
+    "name": "5033163/6",
+    "reference": [
+      "cover"
+    ],
+    "source": "Content/listingImages/20260424/e28000a0-964c-4f2c-8b92-d5669850c562_largesize.jpg",
+    "sha256": "4e114b9627a5cece9df1c710043696ab316d157dd0f6711204be17a95d891ac7",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "passes": [
+      {
+        "signs": [
+          "cover"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  187",
+        "seconds": 7.89
+      },
+      {
+        "signs": [
+          "blade",
+          "cover"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  274",
+        "seconds": 9.22
+      }
+    ],
+    "completed": 2,
+    "agreed": [
+      "cover"
+    ],
+    "review": [
+      "blade"
+    ],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade"
+    }
+  },
+  {
+    "name": "5590064/1",
+    "reference": [
+      "blade",
+      "wires"
+    ],
+    "source": "Content/listingImages/20260901/c8292254-c0f6-4473-b116-ec31d0bc0470_largesize.jpg",
+    "sha256": "484b7ab3bc2584f558c68bb2868ebcc6ed527be3da3d2a6e4716bc6b526bf579",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "passes": [
+      {
+        "signs": [
+          "wires"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  318",
+        "seconds": 10.74
+      },
+      {
+        "signs": [
+          "blade",
+          "cover",
+          "wires"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  115",
+        "seconds": 6.92
+      }
+    ],
+    "completed": 2,
+    "agreed": [
+      "wires"
+    ],
+    "review": [
+      "blade",
+      "cover"
+    ],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade"
+    }
+  },
+  {
+    "name": "5590064/2",
+    "reference": [
+      "blade",
+      "wires"
+    ],
+    "source": "Content/listingImages/20260901/8d21b5b0-a34d-4695-af7c-2a0fce0e5f62_largesize.jpg",
+    "sha256": "625c5ef42f947dee1de06f89e4500d4f1c9047874aa4da7b99a65957f1ccdafc",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "passes": [
+      {
+        "signs": [
+          "wires"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  116",
+        "seconds": 8.33
+      },
+      {
+        "signs": [
+          "cover",
+          "wires"
+        ],
+        "usage": "completed   /   Reasoning tokens reported  180",
+        "seconds": 9.12
+      }
+    ],
+    "completed": 2,
+    "agreed": [
+      "wires"
+    ],
+    "review": [
+      "cover"
+    ],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade"
+    }
+  },
+  {
+    "name": "6174988/8",
+    "reference": [],
+    "source": "Content/listingImages/20261215/7a780d17-830b-4afb-b39a-e154be0b5cb8_largesize.jpg",
+    "sha256": "156c8f0c9d3445553b2d55451fb4488f3f95a753f21b7e74ea030ff2647f8305",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "passes": [
+      {
+        "signs": [],
+        "usage": "completed   /   Reasoning tokens reported  136",
+        "seconds": 6.28
+      },
+      {
+        "signs": [],
+        "usage": "completed   /   Reasoning tokens reported  145",
+        "seconds": 5.86
+      }
+    ],
+    "completed": 2,
+    "agreed": [],
+    "review": [],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade"
+    }
+  },
+  {
+    "name": "6174988/9",
+    "reference": [],
+    "source": "Content/listingImages/20261215/18afac34-b197-4182-ba21-d2effa1eabb5_largesize.jpg",
+    "sha256": "46a7fa1b1c92f8b70c81fd405a5b9968525ed03447d4f5b32d455970f1eaa23b",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "passes": [
+      {
+        "signs": [],
+        "usage": "completed   /   Reasoning tokens reported  109",
+        "seconds": 5.3
+      },
+      {
+        "signs": [],
+        "usage": "completed   /   Reasoning tokens reported  206",
+        "seconds": 7.22
+      }
+    ],
+    "completed": 2,
+    "agreed": [],
+    "review": [],
+    "labels": {
+      "frame": "A snapped or splintered arm or structural tube",
+      "cover": "A cracked, torn or broken casing or tank",
+      "wires": "Loose wire ends or wiring exposed at a break or open housing",
+      "blade": "A broken propeller blade or a bare blade attachment with a missing blade"
+    }
+  }
+]

@@ -1,0 +1,322 @@
+[
+  {
+    "file": "A1-0",
+    "sha": "5d702820c6ceb123745d4b11c58a95e9abbb5056589674057552f789444f6c01",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Whole image",
+        "start": 1797650807.1707206,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5111,
+        "output": 102,
+        "total": 5213,
+        "reasoning": 84,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"signs\":[],\"areas\":[]}",
+        "elapsed": 4.55
+      },
+      {
+        "name": "Edges and wiring",
+        "start": 1797650807.1707206,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5123,
+        "output": 131,
+        "total": 5254,
+        "reasoning": 113,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"signs\":[],\"areas\":[]}",
+        "elapsed": 6.14
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797650813.313411,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 5049,
+        "output": 30,
+        "total": 5079,
+        "reasoning": 0,
+        "cached": 4224,
+        "answer": "{\"visible\":[],\"relevant\":[],\"gaps\":[\"No report or proposed sign codes were supplied.\"],\"conflict\":false}",
+        "elapsed": 3.12
+      }
+    ],
+    "answer": "Arrange an inspection before flying again\n\nThe exact model or part could not be matched to a repair procedure. Share the model label if available.\n\nThe photo does not establish whether there is damage.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [],
+      "passes": [
+        {
+          "quality": "clear",
+          "signs": [],
+          "areas": []
+        },
+        {
+          "quality": "clear",
+          "signs": [],
+          "areas": []
+        }
+      ],
+      "agreed": [],
+      "review": [],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [],
+        "relevant": [],
+        "gaps": [
+          "No report or proposed sign codes were supplied."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": true,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "inspection",
+        "task": "unknown",
+        "reason": "scope",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false
+      }
+    }
+  },
+  {
+    "file": "B2-1",
+    "sha": "2092577580a7850843a586b31901ff5959e8ae74cd2316a0f00db6c7a8fd64b4",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "calls": [
+      {
+        "name": "Edges and wiring",
+        "start": 1797650816.6436882,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4928,
+        "output": 164,
+        "total": 5092,
+        "reasoning": 146,
+        "cached": 4224,
+        "answer": "{\"quality\":\"limited\",\"signs\":[],\"areas\":[]}",
+        "elapsed": 5.79
+      },
+      {
+        "name": "Whole image",
+        "start": 1797650816.6436882,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4916,
+        "output": 238,
+        "total": 5154,
+        "reasoning": 220,
+        "cached": 4224,
+        "answer": "{\"quality\":\"clear\",\"signs\":[],\"areas\":[]}",
+        "elapsed": 6.89
+      },
+      {
+        "name": "Evidence critique",
+        "start": 1797650823.5294664,
+        "status": "Received",
+        "http": 200,
+        "returned": "gpt-6-luna",
+        "finish": "completed",
+        "input": 4854,
+        "output": 72,
+        "total": 4926,
+        "reasoning": 41,
+        "cached": 4224,
+        "answer": "{\"visible\":[],\"relevant\":[],\"gaps\":[\"No report or proposed signs were supplied.\"],\"conflict\":false}",
+        "elapsed": 3.98
+      }
+    ],
+    "answer": "Arrange an inspection before flying again\n\nThe cause is uncertain. Share the report with your repair provider.\n\nThe photo does not establish whether there is damage.\nThe view is limited.\n\nThis preliminary recommendation does not clear the drone for flight.",
+    "data": {
+      "state": {},
+      "component": "unknown",
+      "areas": [],
+      "passes": [
+        {
+          "quality": "clear",
+          "signs": [],
+          "areas": []
+        },
+        {
+          "quality": "limited",
+          "signs": [],
+          "areas": []
+        }
+      ],
+      "agreed": [],
+      "review": [],
+      "labels": {
+        "frame": "A snapped or splintered arm or structural tube",
+        "cover": "A cracked, torn or broken casing or tank",
+        "wires": "Loose wire ends or wiring exposed at a break or open housing",
+        "blade": "A broken propeller blade or a bare blade attachment with a missing blade",
+        "swelling": "A visibly distorted battery case",
+        "leak": "Visible leakage at the battery",
+        "motor": "A displaced motor or fractured motor mount",
+        "spray": "Broken or disconnected spray hardware",
+        "sensor": "A visibly displaced or broken sensor or antenna"
+      },
+      "sources": [],
+      "critique": {
+        "visible": [],
+        "relevant": [],
+        "gaps": [
+          "No report or proposed signs were supplied."
+        ],
+        "conflict": false
+      },
+      "errors": [],
+      "quality": false,
+      "warning": "",
+      "observation": "",
+      "status": "Review required",
+      "recommendation": {
+        "route": "inspection",
+        "task": "unknown",
+        "reason": "uncertain",
+        "profiles": {
+          "version": "1.0",
+          "basis": "Fictional profiles for scenario comparison only. No verified providers, approvals or appointments.",
+          "profiles": {
+            "field": {
+              "provider": "Mobile service team",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "No",
+              "parts": "Yes",
+              "travel": 0,
+              "queue": 0,
+              "supply": 1,
+              "work": 1
+            },
+            "workshop": {
+              "provider": "Specialist workshop",
+              "capabilities": [
+                "tube",
+                "sprinkler",
+                "hose",
+                "fc",
+                "inspection"
+              ],
+              "permission": "Yes",
+              "licence": "Yes",
+              "skills": "Yes",
+              "supervision": "Yes",
+              "tools": "Yes",
+              "software": "Yes",
+              "parts": "Yes",
+              "travel": 2,
+              "queue": 1,
+              "supply": 0,
+              "work": 1
+            },
+            "support": {
+              "provider": "Manufacturer or authorised service centre",
+              "capabilities": [
+                "battery",
+                "referral"
+              ],
+              "role": "Referral only. No repair authority or completion time inferred."
+            }
+          }
+        },
+        "comparison": {},
+        "sourceIds": [],
+        "authorised": false
+      }
+    }
+  }
+]

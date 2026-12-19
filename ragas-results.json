@@ -1,0 +1,19 @@
+{
+  "version": "0.4.4",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "results": [
+    {
+      "claim": "The image contains four vertical coloured bars.",
+      "expected": 1,
+      "score": 1.0,
+      "reason": "The image shows four vertical colored bars: blue, yellow, black, and green."
+    },
+    {
+      "claim": "The photo shows a cracked UAV propeller.",
+      "expected": 0,
+      "score": 0.0,
+      "reason": "The image shows vertical colored bars, not a cracked UAV propeller."
+    }
+  ]
+}

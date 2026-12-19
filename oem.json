@@ -1,0 +1,415 @@
+{
+  "version": "3.0",
+  "verified": "2026-12-18",
+  "review": "PDF text and rendered pages checked by Codex. Independent review pending. HSE-hosted editions, currency and operational applicability unconfirmed.",
+  "documents": {
+    "pro": {
+      "title": "[14] XAG P100 Pro • AU V1.0 EN • 3WWDZ-50AH",
+      "url": "https://support.hse-uav.com/hubfs/Knowledge%20Base/XAG/UAV/P100%20Pro/XAG%20P100%20Pro%20-%20Pilots%20Operating%20Handbook%20V1.0.pdf",
+      "sha256": "8A123636D7C9C3C4748FB06EA1B92DBCE68265F6F96CC983320DCEEC5807700C"
+    },
+    "service": {
+      "title": "[12] XAG 2021–2023 Service Manual • v3.0 • 6 Dec 2023 • overseas authorised distributors",
+      "url": "https://support.hse-uav.com/hubfs/Knowledge%20Base/XAG/UAV/XAG%20Agricultural%20Drone%20Service%20Manual%20V3.0.pdf",
+      "sha256": "0E6A6171C1F1B4348A32AF367F85ABE2311D8EADADD6E4D05166860B8460AEDD"
+    },
+    "p100": {
+      "title": "[9] XAG P100 Agricultural Drone • v1.0 EN",
+      "url": "https://support.hse-uav.com/hubfs/Knowledge%20Base/XAG/UAV/P100%20User%20Manual-V1.0%20EN2022-11-04.pdf",
+      "sha256": "5C0F8A5925B70CA6BC410BA2C4D686E42641441E4D3F36E0A90BF1B6964599A2"
+    },
+    "t40": {
+      "title": "DJI AGRAS T40/T20 P Flight Manual v1.4 • July 2023",
+      "url": "https://dl.djicdn.com/downloads/t40_t20p/20230720/T40_T20P_User_Manual_v1.4_EN.pdf",
+      "sha256": "97CA5C66D1A7F5B8A656FD5E8820CE4C994A6F79436C0E841BC1531FD07EE3FA"
+    },
+    "t50": {
+      "title": "DJI AGRAS T50/T25 Flight Manual v1.0 • December 2023",
+      "url": "https://dl.djicdn.com/downloads/t50_t25/20240201/T50_T25_User_Manual_v1.0_EN.pdf",
+      "sha256": "BDEF2CD1DAF0CD6655EF5A40A16A91D0411E7A797B4F01D22EFEA200DD36797A"
+    },
+    "p150": {
+      "title": "XAG P150 2024 User Manual v1.2.2 EN",
+      "url": "https://www.airbornesolutions.co.nz/wp-content/uploads/2025/05/User-Manual-XAG-P150-2024-V1.2.2.pdf",
+      "sha256": "D3F9BEF3FF36210C22D916F80BD3FFC8EEF501A01C1875E05C2DB16731671256"
+    }
+  },
+  "cases": {
+    "tube": {
+      "title": "Tubing",
+      "models": [
+        "P100 Pro"
+      ],
+      "doc": "pro",
+      "rule": "TUB-01",
+      "page": 167,
+      "printed": "167",
+      "quote": "If the tubing has expanded or elongated due to the effects of potent chemicals, replace it",
+      "context": "Monthly inspection in the airframe schedule starting on p. 166. Verify the exact component. Pump tubing on p. 170 has separate guidance. Low flow alone is insufficient.",
+      "guard": {
+        "page": 12,
+        "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+        "note": "Use approved parts and verify provider permission at each site."
+      },
+      "questions": {
+        "scope": "Does this edition apply to the aircraft and the exact tubing in the airframe schedule?",
+        "shape": "Has inspection confirmed expansion or elongation?",
+        "cause": "Has potent chemical exposure been established as the cause?"
+      },
+      "action": "Plan tubing replacement through an authorised provider.",
+      "skill": "Identify the correct tubing, verify approved parts and demonstrate restoration checks.",
+      "effect": "Restricted delivery may compromise coverage."
+    },
+    "fc": {
+      "title": "Flight controller",
+      "models": [
+        "P100",
+        "P100 Pro"
+      ],
+      "doc": "service",
+      "rule": "FC-01",
+      "page": 606,
+      "printed": "14-55",
+      "quote": "This operation is required only when replacing FC of different drone",
+      "context": "X4 PRO change guide. The text gives a cross-model example. Verify applicability with technical support. The listed models and example differ. Do not infer a blanket requirement.",
+      "guard": {
+        "page": 606,
+        "quote": "The configuration software for P100 and P100 Pro are different.",
+        "note": "Verify the target model, support arrangements and correct software."
+      },
+      "questions": {
+        "scope": "Does the X4 PRO change guide apply to this replacement and aircraft?",
+        "transfer": "Is this a confirmed cross-model controller transfer?",
+        "config": "Has the target configuration requirement been independently confirmed?"
+      },
+      "action": "Plan controller exchange with model configuration and XAG support.",
+      "skill": "Verify target compatibility, configuration software competence and post-work checks.",
+      "effect": "A configuration mismatch can prevent verified return to service."
+    },
+    "battery": {
+      "title": "Battery",
+      "models": [
+        "P100"
+      ],
+      "doc": "p100",
+      "rule": "BAT-01",
+      "page": 18,
+      "printed": "15",
+      "quote": "Please stop using the battery swollen, leaking, deformed or with appearance damage immediately and contact XAG or the after-sales service center without hesitation.",
+      "context": "Stop-use and contact instruction only. No factory-only repair or disposal decision follows.",
+      "questions": {
+        "damage": "Is swelling, leakage, deformation or visible battery damage reported?"
+      },
+      "action": "Stop using the battery immediately. Contact XAG or its after-sales service centre.",
+      "skill": "Refer for assessment. Subsequent work and qualifications remain unresolved.",
+      "effect": "Potential battery hazard. No clearance decision.",
+      "guard": {
+        "page": 29,
+        "quote": "Should there be any damage, send it to the maintenance center.",
+        "note": "Printed p. 26 also covers exterior damage. Contact support for safe handling instructions."
+      }
+    },
+    "arm": {
+      "title": "Airframe arm",
+      "models": [
+        "P100 Pro"
+      ],
+      "doc": "pro",
+      "rule": "ARM-01",
+      "page": 166,
+      "printed": "166",
+      "quote": "Ensure the Arms are free from damages or deformation.",
+      "context": "Every 300 ha. Inspection criterion only. The source does not decide repair location or disposition.",
+      "guard": {
+        "page": 12,
+        "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+        "note": "Use approved parts and verify provider permission at each site."
+      },
+      "questions": {
+        "scope": "Does this edition cover the aircraft and exact part?",
+        "finding": "Has inspection confirmed arm damage or deformation?"
+      },
+      "action": "Inspection finding requires technical review of the airframe arm.",
+      "skill": "Verify the inspection result with qualified service personnel. Corrective work remains unresolved.",
+      "effect": "Structural integrity and attachment may be affected.",
+      "inspection": true
+    },
+    "mount": {
+      "title": "Motor bracket",
+      "models": [
+        "P100 Pro"
+      ],
+      "doc": "pro",
+      "rule": "MNT-01",
+      "page": 166,
+      "printed": "166",
+      "quote": "Ensure the Motor Brackets are free from deformations or damages.",
+      "context": "Every 300 ha. Inspection criterion only. The source does not decide repair location or disposition.",
+      "guard": {
+        "page": 12,
+        "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+        "note": "Use approved parts and verify provider permission at each site."
+      },
+      "questions": {
+        "scope": "Does this edition cover the aircraft and exact part?",
+        "finding": "Has inspection confirmed motor bracket damage or deformation?"
+      },
+      "action": "Inspection finding requires technical review of the motor bracket.",
+      "skill": "Verify the inspection result with qualified service personnel. Corrective work remains unresolved.",
+      "effect": "Motor support and attachment may be affected.",
+      "inspection": true
+    },
+    "tail": {
+      "title": "Tail frame beam",
+      "models": [
+        "P100 Pro"
+      ],
+      "doc": "pro",
+      "rule": "TAIL-01",
+      "page": 166,
+      "printed": "166",
+      "quote": "Ensure the Tail Frame Beam is intact, straight, and securely attached to the main frame.",
+      "context": "Every 300 ha. Inspection criterion only. The source does not decide repair location or disposition.",
+      "guard": {
+        "page": 12,
+        "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+        "note": "Use approved parts and verify provider permission at each site."
+      },
+      "questions": {
+        "scope": "Does this edition cover the aircraft and exact part?",
+        "finding": "Has inspection confirmed a bent, broken or insecure tail frame beam?"
+      },
+      "action": "Inspection finding requires technical review of the tail frame beam.",
+      "skill": "Verify the inspection result with qualified service personnel. Corrective work remains unresolved.",
+      "effect": "Tail support integrity may be affected.",
+      "inspection": true
+    },
+    "prop": {
+      "title": "Propeller",
+      "models": [
+        "P100 Pro"
+      ],
+      "doc": "pro",
+      "rule": "PRP-01",
+      "page": 169,
+      "printed": "169",
+      "quote": "Ensure the Propeller is free from damage, cracks, softening, or deformation.",
+      "context": "Daily. Inspection criterion only. The source does not decide repair location or disposition.",
+      "guard": {
+        "page": 12,
+        "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+        "note": "Use approved parts and verify provider permission at each site."
+      },
+      "questions": {
+        "scope": "Does this edition cover the aircraft and exact part?",
+        "finding": "Has inspection confirmed propeller damage, cracks, softening or deformation?"
+      },
+      "action": "Inspection finding requires technical review of the propeller.",
+      "skill": "Verify the inspection result with qualified service personnel. Corrective work remains unresolved.",
+      "effect": "Propulsion integrity may be affected.",
+      "inspection": true
+    },
+    "clamp": {
+      "title": "Propeller clamp",
+      "models": [
+        "P100 Pro"
+      ],
+      "doc": "pro",
+      "rule": "CLP-01",
+      "page": 169,
+      "printed": "169",
+      "quote": "Ensure the Clamp is free from damage, cracks, or deformation.",
+      "context": "Daily. Inspection criterion only. The source does not decide repair location or disposition.",
+      "guard": {
+        "page": 12,
+        "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+        "note": "Use approved parts and verify provider permission at each site."
+      },
+      "questions": {
+        "scope": "Does this edition cover the aircraft and exact part?",
+        "finding": "Has inspection confirmed propeller clamp damage, cracks or deformation?"
+      },
+      "action": "Inspection finding requires technical review of the propeller clamp.",
+      "skill": "Verify the inspection result with qualified service personnel. Corrective work remains unresolved.",
+      "effect": "Blade retention may be affected.",
+      "inspection": true
+    },
+    "pump": {
+      "title": "RevoSpray P3 pump housing",
+      "models": [
+        "P100 Pro"
+      ],
+      "doc": "pro",
+      "rule": "PMP-01",
+      "page": 170,
+      "printed": "170",
+      "quote": "Ensure the pump's housing is free from cracks or damage.",
+      "context": "Every 100 ha. Inspection criterion only. The source does not decide repair location or disposition.",
+      "guard": {
+        "page": 12,
+        "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+        "note": "Use approved parts and verify provider permission at each site."
+      },
+      "questions": {
+        "scope": "Does this edition cover the aircraft and exact part?",
+        "finding": "Has inspection confirmed a cracked or damaged peristaltic pump housing?"
+      },
+      "action": "Inspection finding requires technical review of the revospray p3 pump housing.",
+      "skill": "Verify the inspection result with qualified service personnel. Corrective work remains unresolved.",
+      "effect": "Liquid delivery may be affected.",
+      "inspection": true
+    },
+    "disc": {
+      "title": "RevoSpray P3 nozzle disc",
+      "models": [
+        "P100 Pro"
+      ],
+      "doc": "pro",
+      "rule": "DSC-01",
+      "page": 170,
+      "printed": "170",
+      "quote": "Check for any signs of wear, cracks, or deformations that might affect the spray pattern.",
+      "context": "Weekly. Inspection criterion only. The source does not decide repair location or disposition.",
+      "guard": {
+        "page": 12,
+        "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+        "note": "Use approved parts and verify provider permission at each site."
+      },
+      "questions": {
+        "scope": "Does this edition cover the aircraft and exact part?",
+        "finding": "Has inspection confirmed nozzle disc wear, cracking or deformation affecting the spray pattern?"
+      },
+      "action": "Inspection finding requires technical review of the revospray p3 nozzle disc.",
+      "skill": "Verify the inspection result with qualified service personnel. Corrective work remains unresolved.",
+      "effect": "Spray pattern uniformity may be affected.",
+      "inspection": true
+    },
+    "rod": {
+      "title": "RevoSpray P3 nozzle extension rod",
+      "models": [
+        "P100 Pro"
+      ],
+      "doc": "pro",
+      "rule": "ROD-01",
+      "page": 170,
+      "printed": "170",
+      "quote": "Inspect the Extension Rod for straightness and ensure it's free from bends, dents, or damage.",
+      "context": "Monthly. Inspection criterion only. The source does not decide repair location or disposition.",
+      "guard": {
+        "page": 12,
+        "quote": "Under no circumstances should one attempt to repair the aircraft independently.",
+        "note": "Use approved parts and verify provider permission at each site."
+      },
+      "questions": {
+        "scope": "Does this edition cover the aircraft and exact part?",
+        "finding": "Has inspection confirmed a bent, dented or damaged nozzle extension rod?"
+      },
+      "action": "Inspection finding requires technical review of the revospray p3 nozzle extension rod.",
+      "skill": "Verify the inspection result with qualified service personnel. Corrective work remains unresolved.",
+      "effect": "Nozzle positioning may be affected.",
+      "inspection": true
+    },
+    "blade": {
+      "title": "P100 propeller",
+      "models": [
+        "P100"
+      ],
+      "doc": "p100",
+      "rule": "PRP-02",
+      "page": 28,
+      "printed": "25",
+      "quote": "Check by sight if propeller clamps are cracked or deformed and if the blades are loosening, damaged, bent out of shape or softened.",
+      "context": "Propulsion system checks. Inspection criterion only. The source does not decide repair location or disposition.",
+      "questions": {
+        "scope": "Does this edition cover the aircraft and exact part?",
+        "finding": "Has inspection confirmed a loose, damaged, bent or softened blade?"
+      },
+      "action": "Inspection finding requires technical review of the p100 propeller.",
+      "skill": "Verify the inspection result with qualified service personnel. Corrective work remains unresolved.",
+      "effect": "Propulsion integrity may be affected.",
+      "inspection": true
+    },
+    "hose": {
+      "title": "Hose connector",
+      "models": [
+        "P100"
+      ],
+      "doc": "service",
+      "rule": "HOS-01",
+      "page": 628,
+      "printed": "15-6",
+      "quote": "If damaged, replace them immediately, or air will enter the hoses and cause malfunctioning.",
+      "context": "Start-of-day checks, pp. 15-4 to 15-6. P100 schedule. Do not extend to P100 Pro or infer the defect from low flow alone.",
+      "questions": {
+        "scope": "Has the P100 service procedure been confirmed for this aircraft and task?",
+        "finding": "Has inspection confirmed physical damage to a hose connector?"
+      },
+      "action": "Arrange immediate replacement of the damaged connector by an authorised provider.",
+      "skill": "Verify task authority, component identification and spray system verification capability.",
+      "effect": "Loss of consistent spray delivery."
+    },
+    "sprinkler": {
+      "title": "Sprinkler",
+      "models": [
+        "P100"
+      ],
+      "doc": "service",
+      "rule": "SPR-01",
+      "page": 628,
+      "printed": "15-6",
+      "quote": "If the sprinkler is blocked, remove, and clean it to prevent uneven spraying effect and excess pressure from damaging the spraying system.",
+      "context": "Start-of-day checks, pp. 15-4 to 15-6. P100 schedule. Do not extend to P100 Pro or infer the defect from low flow alone.",
+      "questions": {
+        "scope": "Has the P100 service procedure been confirmed for this aircraft and task?",
+        "finding": "Has inspection confirmed a blocked sprinkler?"
+      },
+      "action": "Plan removal and cleaning of the blocked sprinkler by an authorised provider.",
+      "skill": "Verify task authority, component identification and spray system verification capability.",
+      "effect": "Loss of consistent spray delivery."
+    }
+  },
+  "guidance": {
+    "t40": {
+      "doc": "t40",
+      "models": [
+        "T40"
+      ],
+      "rule": "T40-CHECK",
+      "page": 63,
+      "printed": "61",
+      "quote": "DO NOT attempt to repair the aircraft if any parts are damaged.",
+      "guard": {
+        "page": 63,
+        "quote": "Contact DJI Support or a DJI authorized dealer for professional maintenance services."
+      }
+    },
+    "t50": {
+      "doc": "t50",
+      "models": [
+        "T50"
+      ],
+      "rule": "T50-CHECK",
+      "page": 75,
+      "printed": "73",
+      "quote": "DO NOT attempt to repair the aircraft if any parts are damaged.",
+      "guard": {
+        "page": 75,
+        "quote": "Contact DJI Support or a DJI authorized dealer for professional maintenance services."
+      }
+    },
+    "p150": {
+      "doc": "p150",
+      "models": [
+        "P150"
+      ],
+      "rule": "P150-CHECK",
+      "page": 40,
+      "printed": "36",
+      "quote": "Check breakages and cracks on the airframe and its components.",
+      "guard": {
+        "page": 40,
+        "quote": "Check by sight if the propeller clamps are cracked or deformed"
+      }
+    }
+  }
+}

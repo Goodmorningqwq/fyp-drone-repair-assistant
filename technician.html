@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AAE21 · Maintenance planner</title><link rel="stylesheet" href="/style.css">
+<header><strong>✣ &nbsp; AAE21 &nbsp; / &nbsp; Technician review</strong><a href="/#debug">Debug</a><a href="/">Farmer report</a></header>
+<main>
+<div class="row"><h1>Check a UAV fault</h1><button id="reset">New case</button></div>
+<p class="warning">P100 battery swollen, leaking, deformed or visibly damaged? Stop using it immediately and contact XAG or after-sales support. <a href="/p100.pdf#page=18" target="_blank">Manual p. 15 ↗</a></p>
+<div class="grid">
+<div>
+<section id="handoff" hidden><h2>Farmer’s service request</h2>
+<p id="reportText"></p><img id="reportImage" hidden alt="Farmer’s latest attachment">
+<p>Reported observations only. Check the aircraft and evidence independently. This report is not submitted to the gateway.</p></section>
+<section id="intake">
+<div class="row"><h2>What did you notice?</h2><span id="mode">Photo or text</span></div>
+<textarea id="notes" aria-label="Description" placeholder="For example, the left propeller on my P100 Pro has a chipped edge." maxlength="4000"></textarea>
+<div class="row"><label id="upload">＋ Attach photo<input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<img id="preview" hidden alt="Attachment preview"><button hidden id="remove">Remove</button></div>
+<label class="consent"><input type="checkbox" id="consent"> Send this report and photo to gpt-6-luna via the configured AI service. Use permitted material only.</label>
+<div class="row"><button id="ai">Analyse report</button><button id="manual">Enter manually</button></div>
+<p id="advice" role="status"></p>
+<div id="draft" hidden></div>
+<button hidden id="accept">Replace form with suggested details</button>
+</section>
+<section id="facts" hidden>
+<div class="row"><h2>Review details</h2><button id="demo">Load example</button></div>
+<span id="sample"></span>
+<div class="pair"><label>Aircraft<select id="model"><option>Unknown</option><option>P100</option><option>P100 Pro</option><option>Other</option></select></label>
+<label>Component<select id="part"></select></label></div>
+<div id="checks" hidden>
+<div id="questions"></div>
+<div id="policy">
+<label>Maintenance basis verified by reviewer<select id="basis">
+<option value="">Unresolved</option>
+<option value="small">Mainland China · small civil UAV</option>
+<option value="standard">Mainland China · medium/large, non-complex</option>
+<option value="complex">Mainland China · medium/large, complex</option>
+<option value="external">Other basis · manually reviewed</option>
+</select></label>
+<p id="policyText"></p>
+<label>Applicability and evidence reference<input id="evidence" maxlength="400" placeholder="Jurisdiction, task class, clause and review record"></label>
+<label>Review record ID<input id="recordId" maxlength="80" placeholder="Reference from the reviewed record, e.g. ENG-1042"></label>
+<label><input type="checkbox" id="verified"> I checked the source edition, governing clause, aircraft category and task classification.</label>
+</div>
+<label id="resolveRow" hidden><input type="checkbox" id="resolved"> I independently checked the unresolved observations against inspection evidence.</label>
+<label class="consent"><input type="checkbox" id="confirmed"> I have checked these answers, including any unknowns.</label>
+</div></section>
+<section id="resources" hidden><details id="providers"><summary>Compare providers and restoration times</summary>
+<p>Confirm each capability separately. Use No for a restriction and Unknown for missing evidence. Enter known waits in hours below.</p>
+<div id="sites"></div><p>Transport and queue run in sequence while parts travel in parallel. Work begins after both finish. Leave unknown times blank.</p></details></section>
+</div>
+<aside>
+<section id="progress"><div class="row"><h2>Case progress</h2><span id="count"></span></div>
+<ol id="steps" aria-live="polite"></ol>
+<p id="next"></p></section>
+<section class="source" id="record" hidden><h2>Manual evidence</h2><div id="source"></div></section>
+<section id="decision" hidden><h2>Assessment</h2><div id="out" aria-live="polite"></div>
+<button id="save">Export research record (JSON)</button><p>For auditing input values, rule IDs, source versions and calculations. This file stays on your device.</p></section></aside></div>
+<footer>AAE21 · Scenario analysis only · Independent review pending · No case history saved by this application</footer>
+</main><script src="/ui.js"></script></html>
