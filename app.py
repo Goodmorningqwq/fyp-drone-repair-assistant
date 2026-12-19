@@ -1,7 +1,8 @@
 """Loopback-only prototype. Explicit allowlist prevents serving credentials."""
 import json, webbrowser, sys
-import diagnostics,base64
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).parent/'core'))
+import diagnostics,base64
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from engine import KB,GATES,TIMES
 from execution import assess,PROFILES,CAAC
@@ -60,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in FILES:
             return self.send_error(404)
         path,mime=FILES[self.path]
-        self.reply((ROOT/path).read_bytes(),mime)
+        self.reply((ROOT/('' if path.startswith('sources/') else 'web')/path).read_bytes(),mime)
 
     def do_POST(self):
         if (self.headers.get('Origin')!=ORIGIN or self.headers.get('Host')!=ORIGIN[7:]
@@ -92,7 +93,7 @@ if __name__=='__main__':
         from urllib.request import urlopen
         try:
             with urlopen(ORIGIN+'/index.html',timeout=1) as existing:
-                if existing.read(100000)==(ROOT/'index.html').read_bytes():
+                if existing.read(100000)==(ROOT/'web'/'index.html').read_bytes():
                     if '--open' in sys.argv:
                         webbrowser.open(ORIGIN)
                     sys.exit(0)
