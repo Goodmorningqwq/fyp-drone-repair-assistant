@@ -11,13 +11,12 @@ function language(){
  $('brand').textContent=t('Drone support','農用無人機支援')
  $('chat').textContent=t('Chat','對話')
  $('debug').textContent=t('Debug','除錯')
- $('reset').textContent=t('＋ New case','＋ 新個案')
+ $('reset').textContent=t('New case','新個案')
  $('photoLabel').textContent=t('Photo','相片')
  $('remove').textContent=t('Remove photo','移除相片')
  $('make').title=t('Send message (Enter)','傳送訊息 (Enter)')
  $('make').setAttribute('aria-label',$('make').title)
  $('notes').placeholder=t('Say it in your own words, e.g. “it fell and a blade broke”','用自己的說話描述，例如「跌落地，斷咗塊槳」')
- document.querySelector('.eyebrow').textContent=t('AAE21 · Farm drone support','AAE21 · 農用無人機支援')
  document.querySelector('#welcome h1').textContent=t('What happened to your drone?','你的無人機遇到甚麼問題？')
  document.querySelector('#welcome>p').textContent=t('Send a photo or say what happened. You don’t need to know the names of the parts.','上載相片，或說出發生了甚麼事。不用知道零件名稱。')
  document.querySelector('.safety').firstChild.textContent=t('Damaged or swollen P100 battery? Stop using it and contact XAG or after-sales support. ','P100 電池損壞或膨脹？請立即停止使用，並聯絡極飛或售後服務中心。')
@@ -240,6 +239,7 @@ function replyText(s,checks){
 }
 // Short answer first. The full wording stays in the service request.
 const partNames={blade:['Propeller','螺旋槳'],frame:['Arm','機臂'],cover:['Body shell','機身外殼'],wires:['Wires','電線'],swelling:['Battery','電池'],leak:['Battery','電池'],motor:['Motor','馬達'],spray:['Spray parts','噴灑零件'],sensor:['Antenna or sensor','天線或感應器'],skid:['Landing legs','起落架']}
+const drone=(parent,options)=>typeof asciiDrone==='function'&&asciiDrone(parent,options)
 function verdict(box,s,checks){
  box.replaceChildren()
  const rec=s?.recommendation,battery=rec?.reason==='battery'||s?.finding==='battery',known=advice(s)
@@ -253,6 +253,12 @@ function verdict(box,s,checks){
  if(names.length&&!battery){
   const p=node(box,'p','','maybe');node(p,'span',t('May be damaged:','可能損壞：'))
   names.forEach(n=>node(p,'b',n))
+ }
+ const lit=battery?['battery']:[...(checks?[...checks.agreed,...checks.review]:[]),...(known&&s.finding&&s.finding!=='unsure'?[s.finding]:[])]
+ if(lit.length){
+  box.classList.add('drawn')
+  drone(box,{parts:lit,stop:battery,label:t('Drawing of a drone from above with these parts lit: ','無人機俯視圖，標示零件：')+(battery?t('Battery','電池'):names.join(t(', ','、'))||t(...(known.rule?.finding||['reported part','回報的零件']))),
+   note:t('Shows the type of part, not which side.','只標示零件種類，不代表損壞位置。')})
  }
  const line=battery?t('It may be dangerous. Don’t open it.','電池可能有危險，切勿拆開。'):
   known?'':
@@ -597,7 +603,7 @@ async function send(again){
   $('notes').value=''
   const parent=node(messages,'section','','reply')
   const by=node(parent,'div','','by')
-  translated(()=>by.textContent='✣  '+t('Drone support','農用無人機支援'))
+  translated(()=>by.textContent=t('Drone support','農用無人機支援'))
   const pair=Boolean(image)
   const work=[[null,'Read your message'+(pair?' and photo':''),pair?'閱讀訊息及相片':'閱讀訊息'],
    ...(pair&&!again?[['Photo subject','Check that this is a farm drone','確認是否農用無人機']]:[]),
@@ -609,7 +615,8 @@ async function send(again){
   const intro=pair?'I’ll check the whole photo and close-ups and flag anything that needs a closer look.':
    'I’ll check what you described and suggest a next step.'
   const heading=node(parent,'p')
-  const steps=node(parent,'ol','','plan')
+  const bench=node(parent,'div','','bench'),steps=node(bench,'ol','','plan')
+  const scan=drone(bench,{mode:'sweep',label:t('Drone being checked','正在檢查無人機')})
   const items=work.map(()=>node(steps,'li')),states=work.map((w,i)=>[i?'queued':'done',''])
   const drawSteps=()=>{
    heading.textContent=t(intro,pair?'我會檢查整張相片和局部細節，再提出下一步建議。':'我會核對描述，並提出下一步建議。')
@@ -646,7 +653,7 @@ async function send(again){
     stopped=result.subject
     photo=previousPhoto;lastChecks=previousChecks
     if(text)history.pop()
-    heading.remove();steps.remove()
+    heading.remove();bench.remove()
     notDrone(parent,result.subject.kind,()=>send({text,image}))
     $('file').value='';attach();bottom();return
    }
@@ -665,13 +672,14 @@ async function send(again){
    $('notes').value=text;attach()
    $('error').textContent=t('The request failed. Your message is ready to retry.','傳送失敗，請重試。')
    bottom();return
-  }finally{window.clearInterval(pending)}
+  }finally{window.clearInterval(pending);if(scan)scan.remove()}
   persist()
   present(parent,draft,lastChecks)
   step('answer','done')
   heading.hidden=true
   // Keep the finished steps, folded away under the answer.
   fold(parent,['Steps completed','已完成的步驟'],[pair?'Three photo checks, then a cross-check':'Your message was read, then cross-checked',pair?'三項相片檢查，再作交叉核對':'閱讀訊息後再作交叉核對']).append(steps)
+  bench.remove()
   $('file').value='';attach()
   bottom()
  }catch{$('error').textContent=t('Try a readable photo under 10 MB or send text only.','請上載小於 10 MB 的清晰相片，或只傳送文字。')}
@@ -697,7 +705,7 @@ async function restore(){
   if(photo)node(user,'img').src=photo
   const reply=node(messages,'section','','reply')
   const by=node(reply,'div','','by')
-  translated(()=>by.textContent=t('✣  Restored case','✣  已恢復個案'))
+  translated(()=>by.textContent=t('Restored case','已恢復個案'))
   present(reply,draft,lastChecks)
   bottom()
  }
@@ -705,4 +713,5 @@ async function restore(){
 }
 if(!fromDisk)restore()
 if(!fromDisk&&location.hash==='#debug'){window.history.replaceState(null,'','/');switchTab(true)}
+drone($('welcome'),{mode:'hello',label:t('Farm drone seen from above','農用無人機俯視圖')})
 if(!fromDisk)language()

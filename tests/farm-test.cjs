@@ -51,7 +51,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await p.waitForSelector('#notes')
   await p.waitForLoadState()
   assert.equal(await p.title(),'AAE21 · Drone support chat')
-  assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(25, 26, 26)')
+  assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(20, 26, 23)')
   assert.equal(await p.locator('input[type=checkbox]').count(),0)
   assert.equal(await p.locator('.plan').count(),0)
  }

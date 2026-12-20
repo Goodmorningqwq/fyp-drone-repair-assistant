@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AAE21 · Drone support chat</title><link rel="stylesheet" href="./farm.css">
-<body><header><strong><span class="mark">✣</span> <span id="brand">Drone support</span></strong>
+<title>AAE21 · Drone support chat</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2353b98a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='5' cy='5' r='3'/%3E%3Ccircle cx='19' cy='5' r='3'/%3E%3Ccircle cx='5' cy='19' r='3'/%3E%3Ccircle cx='19' cy='19' r='3'/%3E%3Cpath d='m7.2 7.2 2.6 2.6m7-2.6-2.6 2.6m-7 7 2.6-2.6m7 2.6-2.6-2.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./farm.css">
+<body><header><strong><span class="mark" aria-hidden="true"></span><span id="brand">Drone support</span></strong>
 <div id="tabs" role="tablist" aria-label="Workspace"><button id="chat" role="tab" aria-controls="scroll" aria-selected="true">Chat</button><button id="debug" role="tab" aria-controls="monitor" aria-selected="false" tabindex="-1">Debug</button></div>
-<nav><button id="language" lang="zh-Hant">繁體中文</button><button id="reset">＋ New case</button></nav></header>
+<nav><button id="language" lang="zh-Hant">繁體中文</button><button id="reset">New case</button></nav></header>
 <main id="monitor" role="tabpanel" aria-labelledby="debug" hidden></main>
 <main id="scroll" role="tabpanel" aria-labelledby="chat"><div class="width">
-<div id="welcome"><div class="eyebrow">AAE21 &nbsp; / &nbsp; Farm drone support</div>
-<h1>What happened to your drone?</h1>
+<div id="welcome"><h1>What happened to your drone?</h1>
 <p>Describe what you noticed or attach a photo. You don’t need to know which part is damaged.</p>
 <div id="launch" hidden><p id="launchStatus">Connecting to your local AI server…</p>
 <a href="aae21-fyp-chat://start" id="startServer">Start local server</a> · <a href="http://127.0.0.1:8765/">Open live chat</a></div></div>
@@ -17,12 +17,12 @@
 <div class="composer">
 <div id="attachment" hidden><img id="preview" alt="Attached photo"><button id="remove">Remove photo</button></div>
 <textarea id="notes" rows="2" aria-label="Message" maxlength="4000" placeholder="Describe the problem or add a detail…"></textarea>
-<div class="toolbar"><label class="attach"><span>＋</span><span id="photoLabel">Photo</span><input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<button id="make" aria-label="Send message" title="Send message (Enter)">↑</button></div>
+<div class="toolbar"><label class="attach"><span class="cam" aria-hidden="true"></span><span id="photoLabel">Photo</span><input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<button id="make" aria-label="Send message" title="Send message (Enter)"></button></div>
 </div>
 <p id="privacy"></p>
 <p id="error" role="alert"></p>
 <p class="safety">Damaged or swollen P100 battery? Stop using it and contact XAG or after-sales support. <a target="_blank" href="/p100.pdf#page=18">Manual p. 15</a></p>
 </div></footer>
 <article id="paper"></article>
-<script src="./why.js"></script><script src="./progress.js"></script><script src="./people.js"></script><script src="./farm.js"></script></body></html>
+<script src="./why.js"></script><script src="./progress.js"></script><script src="./people.js"></script><script src="./drone.js"></script><script src="./farm.js"></script></body></html>

@@ -72,6 +72,8 @@ If every check finishes, at least two can see the photo and none flags anything,
 
 The advice appears as soon as an answer settles the damage, or after the second question. An unclear case goes to inspection. No typing is needed. Debug starts with a step list ([progress.js](../web/progress.js)) drawn from the same state as Chat: what was sent, the drone check, the damage check, the drone model, the damage answers, the manual page and the answer. `node tests/progress-test.cjs` checks it without a browser.
 
+The text drawing of a drone comes from [drone.js](../web/drone.js). It lights up the type of part that may be damaged, not its position, and it never affects the advice. To remove it, delete the `drone.js` script line in [index.html](../web/index.html); the chat works the same without it.
+
 ## Technician review
 
 Open Technician review at /technician for the separate rule-based workflow. The technician enters case information from the service request and inspection. The technician checks the attached report before selecting a component. The research JSON contains the inputs, applied AI proposal if present, policy profile, manual reference and decision trace. It is for auditing and analysis.
