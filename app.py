@@ -18,13 +18,16 @@ ROOT=Path(__file__).parent
 HOST='127.0.0.1'
 PORT=8765
 ORIGIN=f'http://{HOST}:{PORT}'
-FILES={'/':('index.html','text/html'),'/farm.js':('farm.js','text/javascript'),'/why.js':('why.js','text/javascript'),'/progress.js':('progress.js','text/javascript'),'/people.js':('people.js','text/javascript'),'/ocean.js':('ocean.js','text/javascript'),
+FILES={'/':('index.html','text/html'),'/farm.js':('farm.js','text/javascript'),'/why.js':('why.js','text/javascript'),'/progress.js':('progress.js','text/javascript'),'/people.js':('people.js','text/javascript'),'/field.js':('field.js','text/javascript'),
        '/farm.css':('farm.css','text/css'),'/technician':('technician.html','text/html'),
        '/ui.js':('ui.js','text/javascript'),'/style.css':('style.css','text/css')}
 FILES['/index.html']=FILES['/farmer.html']=FILES['/']
 FILES.update({'/debug':('debug.html','text/html'),'/debug.js':('debug.js','text/javascript')})
 for doc in KB['documents']:
     FILES[f'/{doc}.pdf']=(f'sources/{doc}.pdf','application/pdf')
+
+# The default queue of 5 drops connections when a page asks for all its files at once.
+ThreadingHTTPServer.request_queue_size=128
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):

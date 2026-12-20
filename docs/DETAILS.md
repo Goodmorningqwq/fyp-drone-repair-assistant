@@ -72,7 +72,7 @@ If every check finishes, at least two can see the photo and none flags anything,
 
 The advice appears as soon as an answer settles the damage, or after the second question. An unclear case goes to inspection. No typing is needed. Debug starts with a step list ([progress.js](../web/progress.js)) drawn from the same state as Chat: what was sent, the drone check, the damage check, the drone model, the damage answers, the manual page and the answer. `node tests/progress-test.cjs` checks it without a browser.
 
-The swimming sharks on the start page come from [ocean.js](../web/ocean.js). They are decoration only and stop when a case begins. To remove them, delete the `ocean.js` script line in [index.html](../web/index.html); the chat works the same without it.
+The moving crop field on the start page comes from [field.js](../web/field.js). It is decoration only and stops when a case begins. To remove it, delete the `field.js` script line in [index.html](../web/index.html); the chat works the same without it.
 
 ## Technician review
 
