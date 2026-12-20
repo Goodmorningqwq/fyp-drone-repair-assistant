@@ -32,6 +32,8 @@ def main():
     print('\n2/4  Create or find the project')
     vercel('project','add',PROJECT,must=False)
     vercel('link','--yes','--project',PROJECT)
+    # After this, every push to GitHub updates the website.
+    vercel('git','connect','--yes',must=False)
     print('\n3/4  Save the settings as secrets')
     for name,value in (('FYP_API_KEY',setting('FYP_API_KEY')),('FYP_API_URL',setting('FYP_API_URL')),('FYP_ACCESS_CODE',code)):
         vercel('env','add',name,'--environment','production','--sensitive','--force','--yes',secret=value)

@@ -115,6 +115,8 @@ The application runs at http://127.0.0.1:8765 and accepts connections from the s
 `Deploy-Vercel.cmd` publishes the application to your own Vercel account. It asks you to sign in and choose an access code, then stores the key, service address and code as Vercel secrets. Node.js is required.
 
 - Visitors can open the page, but the AI and repair advice work only after the access code is entered.
+- The project is connected to GitHub, so each push to `main` updates the website.
+- Online limits: 40 AI requests per visitor in 10 minutes, 300 per day in total and 8 wrong codes in 10 minutes. The counts are kept in memory per server, so they are a brake, not an exact quota. Set a spending cap with the AI service as well.
 - The manuals are not uploaded. Links open the publisher's copy, and passages are checked with `tests/verify_sources.py` before release.
 - Live progress and model activity in Debug are kept in memory, so they may be incomplete online.
 
@@ -124,6 +126,7 @@ The application runs at http://127.0.0.1:8765 and accepts connections from the s
 |---|---|
 | [app.py](app.py) | Local web server and entry point |
 | [api/](api) | Entry point for the online version |
+| [public/](public) | File telling search engines to skip the online version |
 | [core/](core) | Photo checks, follow-up questions, repair rules, technician choice and provider comparison |
 | [web/](web) | Chat, Debug and technician pages |
 | [data/](data) | Manual references, repair rules, example providers and the fictional technician index |

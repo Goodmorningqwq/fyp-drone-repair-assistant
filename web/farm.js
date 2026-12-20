@@ -185,7 +185,7 @@ async function regions(image){
 async function request(path,body){
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Case':session},body:JSON.stringify({...body,consent:true})})
  if(r.status===401)access()
- if(!r.ok)throw Error()
+ if(!r.ok)throw Object.assign(Error(),{busy:r.status===429})
  return r.json()
 }
 // Online, the AI needs an access code. The local app is always open.
@@ -202,6 +202,7 @@ $('access').onsubmit=async e=>{
  try{
   const r=await fetch('/access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('code').value})})
   if(r.ok){$('code').value='';await access();$('notes').focus()}
+  else if(r.status===429)$('codeError').textContent=t('Too many wrong codes. Please wait 10 minutes.','錯誤次數太多，請等 10 分鐘。')
   else $('codeError').textContent=t('That code is not right. Please try again.','存取碼不正確，請再試一次。')
  }catch{$('codeError').textContent=t('No connection. Please try again.','未能連線，請再試一次。')}
  $('unlock').disabled=false
@@ -676,14 +677,14 @@ async function send(again){
    if(image)lastChecks=draft
    try{follow(await latest())}catch{}
    for(const w of work)if(w[0]&&w[0]!=='answer')step(w[0],draft.errors.includes(w[0])?'fail':'done')
-  }catch{
+  }catch(e){
    for(const w of work)if(w[0])step(w[0],'fail')
    // Retain the previous case on transport failure.
    present(parent,null,null)
    photo=previousPhoto;lastChecks=previousChecks
    if(text)history.pop()
    $('notes').value=text;attach()
-   $('error').textContent=t('The request failed. Your message is ready to retry.','傳送失敗，請重試。')
+   $('error').textContent=e.busy?t('The site has reached its AI limit for now. Please wait 10 minutes, then try again.','網站的 AI 使用次數已達上限，請等 10 分鐘後再試。'):t('The request failed. Your message is ready to retry.','傳送失敗，請重試。')
    bottom();return
   }finally{window.clearInterval(pending)}
   persist()

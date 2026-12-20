@@ -26,6 +26,8 @@ FILES.update({'/debug':('debug.html','text/html'),'/debug.js':('debug.js','text/
 for doc in KB['documents']:
     FILES[f'/{doc}.pdf']=(f'sources/{doc}.pdf','application/pdf')
 
+# These requests use the paid AI service.
+AI={'/v3','/v4','/ask','/dispatch','/visual','/suggest'}
 # The default queue of 5 drops connections when a page asks for all its files at once.
 ThreadingHTTPServer.request_queue_size=128
 
@@ -38,6 +40,10 @@ class Handler(BaseHTTPRequestHandler):
     def trusted(self):
         """The local app answers its own address only. Online, the hosting service sets the address."""
         return hosting.hosted() or self.headers.get('Host')==ORIGIN[7:]
+
+    def visitor(self):
+        # The hosting service sets this header itself, so a visitor cannot fake it.
+        return self.headers.get('X-Real-Ip') or self.client_address[0]
 
     def same_site(self):
         here='https://'+(self.headers.get('Host') or '') if hosting.hosted() else ORIGIN
@@ -52,6 +58,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length',str(len(data)))
         self.send_header('X-Frame-Options','SAMEORIGIN')
         self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('X-Robots-Tag','noindex')
+        self.send_header('Referrer-Policy','same-origin')
         self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self' blob: data:; frame-ancestors 'self'; base-uri 'none'")
         for name,value in extra:
             self.send_header(name,value)
@@ -67,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(base64.b64decode('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='),'image/gif')
         if self.path=='/events':
             case=self.headers.get('X-Case')
-            if not diagnostics.valid(case):
+            if not diagnostics.valid(case) or not hosting.unlocked(self.headers.get('Cookie')):
                 return self.send_error(403)
             return self.reply(diagnostics.read(case))
         if self.path=='/profiles':
@@ -94,12 +102,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_error(413)
             data=json.loads(self.rfile.read(size))
             if self.path=='/access':
+                if hosting.WRONG.full(self.visitor()):
+                    return self.reply({'open':False},code=429)
                 if not hosting.accepts(data.get('code')):
+                    hosting.WRONG.take(self.visitor())
                     time.sleep(1)
                     return self.reply({'open':False},code=401)
                 return self.reply({'open':True},extra=[('Set-Cookie',f'{hosting.COOKIE}={hosting.token()}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Strict')])
             if not hosting.unlocked(self.headers.get('Cookie')):
                 return self.reply({'error':'Enter the access code.'},code=401)
+            if hosting.hosted() and self.path in AI and not (hosting.VISITOR.take(self.visitor()) and hosting.EVERYONE.take('all')):
+                return self.reply({'error':'Too many requests. Wait a few minutes.'},code=429)
             if self.path in ('/v3','/v4') and data.get('consent') is True:
                 return self.reply(diagnostics.run(self.headers.get('X-Case'),bool(data.get('image')),v4.process if self.path=='/v4' else process,data,True))
             if self.path=='/ask' and data.get('consent') is True:

@@ -1,11 +1,39 @@
 """Settings, and the access code used when the app runs online (Vercel). The local app needs no code."""
-import hashlib,hmac,os
+import hashlib,hmac,os,threading,time
 from http.cookies import CookieError,SimpleCookie
 from pathlib import Path
 
 ENV=Path(__file__).parent.parent/'.env'
 COOKIE='fyp_access'
 SHORTEST=8
+
+class Limit:
+    """Allow so many requests per visitor in a time window. Counts are kept in memory, one set per running server."""
+    def __init__(self,most,seconds):
+        self.most,self.seconds,self.seen,self.lock=most,seconds,{},threading.Lock()
+
+    def full(self,who):
+        with self.lock:
+            return len(self.recent(who))>=self.most
+
+    def take(self,who):
+        """Count one request. False means the limit is reached."""
+        with self.lock:
+            if len(self.seen)>5000:
+                self.seen={k:v for k in list(self.seen) if (v:=self.recent(k))}
+            times=self.recent(who)
+            if len(times)>=self.most:
+                return False
+            self.seen[who]=times+[time.time()]
+            return True
+
+    def recent(self,who):
+        return [t for t in self.seen.get(who,[]) if time.time()-t<self.seconds]
+
+# One full case uses about six AI requests.
+VISITOR=Limit(40,600)
+EVERYONE=Limit(300,86400)
+WRONG=Limit(8,600)
 
 def setting(name):
     """Read .env first, then the environment of the hosting service."""

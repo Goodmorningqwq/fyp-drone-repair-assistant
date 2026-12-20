@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
   "functions": {
     "api/index.py": { "maxDuration": 300, "includeFiles": "{app.py,core/**,data/**,web/**}" }
   },

@@ -14,6 +14,8 @@ class Hosting(unittest.TestCase):
         threading.Thread(target=self.server.serve_forever,daemon=True).start()
         self.addCleanup(self.server.server_close);self.addCleanup(self.server.shutdown)
         quiet=patch.object(app.Handler,'log_message',lambda *a:None);quiet.start();self.addCleanup(quiet.stop)
+        for name,most,seconds in (('VISITOR',40,600),('EVERYONE',300,86400),('WRONG',8,600)):
+            fresh=patch.object(hosting,name,hosting.Limit(most,seconds));fresh.start();self.addCleanup(fresh.stop)
         pause=patch.object(app.time,'sleep');pause.start();self.addCleanup(pause.stop)
         nofile=patch.object(hosting,'ENV',Path('missing.env'));nofile.start();self.addCleanup(nofile.stop)
 
@@ -40,6 +42,27 @@ class Hosting(unittest.TestCase):
             self.assertNotIn('test-code-123',held);self.assertIn('HttpOnly',held);self.assertIn('Secure',held)
             self.assertEqual(self.ask('/v4',{'consent':True},cookie=held.split(';')[0])[0].status,200)
             self.assertEqual(self.ask('/v4',{'consent':True},cookie=held.split(';')[0],origin='https://other.example')[0].status,403)
+
+    def test_online_limits(self):
+        with patch.dict(os.environ,ONLINE),patch.object(app.diagnostics,'run',return_value={'ok':1}) as run:
+            cookie='fyp_access='+hosting.token()
+            seen=[self.ask('/v4',{'consent':True},cookie=cookie)[0].status for _ in range(42)]
+            self.assertEqual(seen,[200]*40+[429]*2);self.assertEqual(run.call_count,40)
+            tries=[self.ask('/access',{'code':'wrong-code'})[0].status for _ in range(9)]
+            self.assertEqual(tries,[401]*8+[429])
+            self.assertEqual(self.ask('/access',{'code':'test-code-123'})[0].status,429)
+
+    def test_limit_window_and_total(self):
+        limit=hosting.Limit(2,10)
+        with patch.object(hosting.time,'time',return_value=100):
+            self.assertEqual([limit.take('a'),limit.take('a'),limit.take('a'),limit.take('b')],[True,True,False,True])
+        with patch.object(hosting.time,'time',return_value=111):
+            self.assertTrue(limit.take('a'))
+
+    def test_case_trace_is_locked_too(self):
+        with patch.dict(os.environ,ONLINE):
+            c=http.client.HTTPConnection('127.0.0.1',self.server.server_port,timeout=5)
+            c.request('GET','/events',headers={'X-Case':'0'*36});self.assertEqual(c.getresponse().status,403);c.close()
 
     def test_missing_or_short_code_stays_locked(self):
         for value in ('','short'):

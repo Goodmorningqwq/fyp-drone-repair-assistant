@@ -3,6 +3,7 @@
 !/api
 !/core
 !/data
+!/public
 !/web
 !/app.py
 !/vercel.json
