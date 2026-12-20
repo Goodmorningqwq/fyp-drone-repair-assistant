@@ -5,6 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from chat import ask
 from engine import KB
+from hosting import hosted
 from providers import recommend
 from photo_check import CUES, ANGLES
 from conversation import clean, turn, FIELDS
@@ -39,6 +40,9 @@ def digest(path,stamp,size):
         return hashlib.file_digest(f,'sha256').hexdigest().upper()
 
 def intact(doc):
+    # The manuals are too large to upload. Their passages are verified on the project computer before each release.
+    if hosted():
+        return doc in KB['documents']
     path=Path(__file__).parent.parent/'sources'/(doc+'.pdf')
     try:
         s=path.stat()

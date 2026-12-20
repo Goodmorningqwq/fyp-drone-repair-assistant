@@ -7,11 +7,11 @@ import sys
 import zlib
 from pathlib import Path
 from urllib import request, error
+from hosting import setting
 
 ENV = Path(__file__).parent.parent / ".env"
 # The service address stays in .env with the key, so neither is published.
-URL = next((s.partition("=")[2].strip() for s in (ENV.read_text(encoding="utf-8-sig").splitlines() if ENV.exists() else [])
-            if s.startswith("FYP_API_URL=")), "")
+URL = setting("FYP_API_URL")
 MODEL = "gpt-6-luna"
 EFFORT = "medium"
 

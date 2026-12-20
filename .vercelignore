@@ -1,0 +1,10 @@
+# Upload only what the online app needs. Keys, manuals, photos and the report stay here.
+/*
+!/api
+!/core
+!/data
+!/web
+!/app.py
+!/vercel.json
+__pycache__
+.env*

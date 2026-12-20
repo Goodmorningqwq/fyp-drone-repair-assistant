@@ -110,11 +110,20 @@ The project is stricter than the regulation: CCAR-66 licence holders must also h
 
 The application runs at http://127.0.0.1:8765 and accepts connections from the same computer only. Photos and messages are sent to the configured AI service, which may charge for use.
 
+### Put it online (optional)
+
+`Deploy-Vercel.cmd` publishes the application to your own Vercel account. It asks you to sign in and choose an access code, then stores the key, service address and code as Vercel secrets. Node.js is required.
+
+- Visitors can open the page, but the AI and repair advice work only after the access code is entered.
+- The manuals are not uploaded. Links open the publisher's copy, and passages are checked with `tests/verify_sources.py` before release.
+- Live progress and model activity in Debug are kept in memory, so they may be incomplete online.
+
 ## Project structure
 
 | Path | Contents |
 |---|---|
 | [app.py](app.py) | Local web server and entry point |
+| [api/](api) | Entry point for the online version |
 | [core/](core) | Photo checks, follow-up questions, repair rules, technician choice and provider comparison |
 | [web/](web) | Chat, Debug and technician pages |
 | [data/](data) | Manual references, repair rules, example providers and the fictional technician index |

@@ -2,7 +2,7 @@
 import json, webbrowser, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent/'core'))
-import diagnostics,base64
+import diagnostics,base64,hosting,time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from engine import KB,GATES,TIMES
 from execution import assess,PROFILES,CAAC
@@ -35,7 +35,15 @@ class Handler(BaseHTTPRequestHandler):
         if sys.stderr is not None:
             super().log_message(format,*args)
 
-    def reply(self,data,mime='application/json',code=200):
+    def trusted(self):
+        """The local app answers its own address only. Online, the hosting service sets the address."""
+        return hosting.hosted() or self.headers.get('Host')==ORIGIN[7:]
+
+    def same_site(self):
+        here='https://'+(self.headers.get('Host') or '') if hosting.hosted() else ORIGIN
+        return self.headers.get('Origin')==here
+
+    def reply(self,data,mime='application/json',code=200,extra=()):
         if not isinstance(data,bytes):
             data=json.dumps(data).encode()
         self.send_response(code)
@@ -45,12 +53,16 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Frame-Options','SAMEORIGIN')
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self' blob: data:; frame-ancestors 'self'; base-uri 'none'")
+        for name,value in extra:
+            self.send_header(name,value)
         self.end_headers()
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.headers.get('Host')!=ORIGIN[7:]:
+        if not self.trusted():
             return self.send_error(403)
+        if self.path=='/access':
+            return self.reply(dict(open=hosting.unlocked(self.headers.get('Cookie'))))
         if self.path.split('?')[0]=='/ready.gif':
             return self.reply(base64.b64decode('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='),'image/gif')
         if self.path=='/events':
@@ -67,10 +79,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in FILES:
             return self.send_error(404)
         path,mime=FILES[self.path]
+        if path.startswith('sources/') and hosting.hosted():
+            # Online, the manual opens from its publisher.
+            return self.reply(b'',mime,302,[('Location',KB['documents'][Path(path).stem]['url'])])
         self.reply((ROOT/('' if path.startswith('sources/') else 'web')/path).read_bytes(),mime)
 
     def do_POST(self):
-        if (self.headers.get('Origin')!=ORIGIN or self.headers.get('Host')!=ORIGIN[7:]
+        if (not self.trusted() or not self.same_site()
             or self.headers.get_content_type()!='application/json'):
             return self.send_error(403)
         try:
@@ -78,6 +93,13 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<size<=6000000:
                 return self.send_error(413)
             data=json.loads(self.rfile.read(size))
+            if self.path=='/access':
+                if not hosting.accepts(data.get('code')):
+                    time.sleep(1)
+                    return self.reply({'open':False},code=401)
+                return self.reply({'open':True},extra=[('Set-Cookie',f'{hosting.COOKIE}={hosting.token()}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Strict')])
+            if not hosting.unlocked(self.headers.get('Cookie')):
+                return self.reply({'error':'Enter the access code.'},code=401)
             if self.path in ('/v3','/v4') and data.get('consent') is True:
                 return self.reply(diagnostics.run(self.headers.get('X-Case'),bool(data.get('image')),v4.process if self.path=='/v4' else process,data,True))
             if self.path=='/ask' and data.get('consent') is True:

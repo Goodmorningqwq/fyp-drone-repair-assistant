@@ -2,17 +2,20 @@ import base64
 import json
 import queue
 import threading
-import tkinter as tk
-from tkinter import filedialog, messagebox
-from tkinter.scrolledtext import ScrolledText
+try:
+    import tkinter as tk
+    from tkinter import filedialog, messagebox
+    from tkinter.scrolledtext import ScrolledText
+except ImportError:
+    tk = None  # Only the desktop window below needs it.
 from pathlib import Path
 from urllib import request, error
 from verify_api import MODEL, URL, EFFORT, NoRedirect
+from hosting import setting
 
 
 def ask(history, observe=None):
-    lines = (Path(__file__).parent.parent / ".env").read_text(encoding="utf-8-sig").splitlines()
-    key = next((s.partition("=")[2].strip() for s in lines if s.startswith("FYP_API_KEY=")), "")
+    key = setting("FYP_API_KEY")
     if not key or not key.isascii() or not key.isprintable():
         raise RuntimeError("Check FYP_API_KEY in .env")
     if not URL.startswith("https://"):

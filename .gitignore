@@ -20,3 +20,6 @@ check_bilingual.py
 check_ch3.py
 flow_ch3.py
 read_guide.py
+
+# Vercel link
+.vercel/

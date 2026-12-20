@@ -12,6 +12,8 @@ function language(){
  $('chat').textContent=t('Chat','對話')
  $('debug').textContent=t('Debug','除錯')
  $('reset').textContent=t('New case','新個案')
+ document.querySelector('#access label').textContent=t('Enter the access code to use the AI','請輸入存取碼以使用 AI')
+ $('unlock').textContent=t('Unlock','解鎖')
  $('photoLabel').textContent=t('Photo','相片')
  $('remove').textContent=t('Remove photo','移除相片')
  $('make').title=t('Send message (Enter)','傳送訊息 (Enter)')
@@ -182,8 +184,27 @@ async function regions(image){
 }
 async function request(path,body){
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Case':session},body:JSON.stringify({...body,consent:true})})
+ if(r.status===401)access()
  if(!r.ok)throw Error()
  return r.json()
+}
+// Online, the AI needs an access code. The local app is always open.
+async function access(){
+ let open=true
+ try{open=(await (await fetch('/access')).json()).open}catch{}
+ $('access').hidden=open
+ document.querySelector('.composer').hidden=!open
+}
+$('access').onsubmit=async e=>{
+ e.preventDefault()
+ $('unlock').disabled=true
+ $('codeError').textContent=''
+ try{
+  const r=await fetch('/access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('code').value})})
+  if(r.ok){$('code').value='';await access();$('notes').focus()}
+  else $('codeError').textContent=t('That code is not right. Please try again.','存取碼不正確，請再試一次。')
+ }catch{$('codeError').textContent=t('No connection. Please try again.','未能連線，請再試一次。')}
+ $('unlock').disabled=false
 }
 const chineseSigns={skid:'起落架可能彎曲、斷裂或脫落',frame:'機臂或結構管可能斷裂',cover:'外殼或藥箱可能破裂',wires:'可能有鬆脫或外露的電線',blade:'螺旋槳可能破損或缺失',swelling:'電池外殼可能變形',leak:'電池附近可能漏液',motor:'馬達或支架可能移位或破裂',spray:'噴灑裝置可能斷裂或脫落',sensor:'感應器或天線可能移位或破損'}
 function observations(c){
@@ -702,6 +723,6 @@ async function restore(){
  }
  window.drawProgress()
 }
-if(!fromDisk)restore()
+if(!fromDisk){access();restore()}
 if(!fromDisk&&location.hash==='#debug'){window.history.replaceState(null,'','/');switchTab(true)}
 if(!fromDisk)language()
