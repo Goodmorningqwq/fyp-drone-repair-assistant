@@ -18,7 +18,7 @@ ROOT=Path(__file__).parent
 HOST='127.0.0.1'
 PORT=8765
 ORIGIN=f'http://{HOST}:{PORT}'
-FILES={'/':('index.html','text/html'),'/farm.js':('farm.js','text/javascript'),'/why.js':('why.js','text/javascript'),'/progress.js':('progress.js','text/javascript'),'/people.js':('people.js','text/javascript'),'/drone.js':('drone.js','text/javascript'),
+FILES={'/':('index.html','text/html'),'/farm.js':('farm.js','text/javascript'),'/why.js':('why.js','text/javascript'),'/progress.js':('progress.js','text/javascript'),'/people.js':('people.js','text/javascript'),'/ocean.js':('ocean.js','text/javascript'),
        '/farm.css':('farm.css','text/css'),'/technician':('technician.html','text/html'),
        '/ui.js':('ui.js','text/javascript'),'/style.css':('style.css','text/css')}
 FILES['/index.html']=FILES['/farmer.html']=FILES['/']

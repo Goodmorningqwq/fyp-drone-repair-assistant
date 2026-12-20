@@ -157,16 +157,8 @@ button{transition:background .15s,border-color .15s}.options button:hover{border
 h1,h2,h3{text-wrap:balance}td,.when,.count,.stats{font-variant-numeric:tabular-nums}
 .verdict h2{font-size:29px;letter-spacing:-.015em}.maybe b{color:var(--amber);background:#3a3220}
 
-/* ---- ASCII drone (web/drone.js) ---- */
-.drone{margin:0;width:max-content;max-width:100%}.drone pre{margin:0;font:var(--size,13px)/1.14 Consolas,'Cascadia Mono',Menlo,monospace;white-space:pre;overflow:hidden;color:#7f948a;user-select:none}
-.drone .row{display:block;height:1.14em}.drone i{font-style:normal}.drone figcaption{margin-top:8px;font-size:12.5px;color:var(--muted)}
-.drone .p-blade{color:#b9c9c1}.drone .p-motor{color:#dfe9e3}.drone .p-spray{color:#6fa58b}.drone .p-battery{color:#8fa59a}.drone .p-sensor{color:#9fb2a8}
-.hello .p-blade,.hello .p-battery{color:var(--accent)}
-.drone .hit{color:var(--amber);font-weight:700}.result:has(.hit) i:not(.hit){color:#7b8f85}.danger .hit{color:var(--coral)}
-.sweep .row i{animation:sweeprow 2.4s linear infinite;animation-delay:calc(var(--r)*.11s)}@keyframes sweeprow{0%,16%,100%{color:#566860}5%{color:#d8ffea}}
-#welcome{display:grid;grid-template-columns:1fr auto;column-gap:44px;align-items:center;margin-top:clamp(26px,11vh,120px)}#welcome h1{align-self:end;font-size:38px;letter-spacing:-.025em;margin:0}#welcome>p{align-self:start;margin-top:14px;font-size:17px}#welcome .drone{grid-column:2;grid-row:1/3}#launch{grid-column:1/-1}
-.bench{display:grid;grid-template-columns:1fr auto;align-items:center;gap:26px}.bench .drone{--size:10.5px}.bench:not(:has(.drone)){display:block}
-.drawn{display:grid;grid-template-columns:1fr auto;column-gap:28px;align-content:start}.drawn>:not(.drone){grid-column:1}.drawn .drone{--size:10.5px;grid-column:2;grid-row:1/9}
-@media(max-width:720px){#welcome{display:flex;flex-direction:column;align-items:flex-start;margin-top:18px}#welcome h1{font-size:29px}#welcome .drone{order:-1;align-self:center;--size:11.5px;margin-bottom:24px}
-.bench{display:flex;flex-direction:column;align-items:stretch;gap:0}.bench .drone{order:-1;align-self:center;margin:8px 0}.drawn{display:block}.drawn .drone{--size:10.5px;margin:14px auto 4px}}
-@media(prefers-reduced-motion:reduce){.sweep .row i{animation:none}button{transition:none}}
+/* ---- Start page with the ASCII sharks (web/ocean.js) ---- */
+#ocean{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}header{background:var(--bg)}
+#welcome{margin-top:clamp(48px,21vh,220px);text-align:center}#welcome h1{font-size:40px;letter-spacing:-.025em;margin:0}#welcome>p{margin:14px auto 0;font-size:17px;max-width:46ch;color:#d3ddd7}
+@media(max-width:720px){#welcome h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
