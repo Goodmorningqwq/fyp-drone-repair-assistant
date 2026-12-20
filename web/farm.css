@@ -157,8 +157,9 @@ button{transition:background .15s,border-color .15s}.options button:hover{border
 h1,h2,h3{text-wrap:balance}td,.when,.count,.stats{font-variant-numeric:tabular-nums}
 .verdict h2{font-size:29px;letter-spacing:-.015em}.maybe b{color:var(--amber);background:#3a3220}
 
-/* ---- Start page with the ASCII crop field (web/field.js) ---- */
-#backdrop{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}header{background:var(--bg)}
+/* ---- Start page, with a few still plants above the message box ---- */
+#crops{display:flex;justify-content:space-between;padding:0 22px;user-select:none}#crops pre{margin:0;font:12px/1.1 Consolas,Menlo,monospace;white-space:pre;color:#5f8a75}
+body:has(#welcome[hidden]) #crops{display:none}
 #welcome{margin-top:clamp(40px,14vh,160px);text-align:center}#welcome h1{font-size:40px;letter-spacing:-.025em;margin:0}#welcome>p{margin:14px auto 0;font-size:17px;max-width:46ch;color:#d3ddd7}
 @media(max-width:720px){#welcome h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
